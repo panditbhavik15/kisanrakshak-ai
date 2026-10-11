@@ -1,0 +1,88 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Fraunces", ui-serif, Georgia, serif;
+
+  --color-base: #faf8f3;
+  --color-surface: #ffffff;
+  --color-ink: #23271f;
+  --color-ink-muted: #6b7264;
+  --color-line: #e4e1d6;
+  --color-line-strong: #d3cfc0;
+
+  --color-leaf-50: #f0f6f0;
+  --color-leaf-100: #dcebdd;
+  --color-leaf-200: #bbd8be;
+  --color-leaf-300: #8fbe96;
+  --color-leaf-400: #63a26e;
+  --color-leaf-500: #438651;
+  --color-leaf-600: #326a3f;
+  --color-leaf-700: #295434;
+  --color-leaf-800: #22442b;
+  --color-leaf-900: #1d3a25;
+  --color-leaf-950: #14241a;
+
+  --color-earth-100: #f2ecdd;
+  --color-earth-500: #a98b4f;
+
+  --color-amber-subtle: #b4791c;
+  --color-amber-wash: #fbf1dc;
+  --color-red-subtle: #a93c30;
+  --color-red-wash: #fae9e5;
+  --color-green-subtle: #35703f;
+  --color-green-wash: #e7f2e6;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-base text-ink font-sans antialiased;
+  font-feature-settings: "cv02", "cv03", "cv04";
+}
+
+/* subtle paper grain */
+.grain {
+  position: relative;
+}
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.35;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.04 0'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+::selection {
+  background: var(--color-leaf-200);
+}
+
+/* leaflet popup restyle */
+.leaflet-popup-content-wrapper {
+  border-radius: 10px;
+  border: 1px solid var(--color-line);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.08);
+}
+.leaflet-popup-content {
+  margin: 12px 14px;
+  font-family: var(--font-sans);
+}
+
+@keyframes scan-line {
+  0% {
+    top: 4%;
+  }
+  50% {
+    top: 92%;
+  }
+  100% {
+    top: 4%;
+  }
+}
+.scan-line {
+  animation: scan-line 2.4s ease-in-out infinite;
+}
