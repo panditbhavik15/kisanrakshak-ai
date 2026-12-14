@@ -734,8 +734,8 @@ kisanrakshak-ai/
 └── README.md
 🚀 Getting Started
 1. Clone the repository
-git clone https://github.com/your-username/kisanrakshak-ai.git
-cd kisanrakshak-ai
+git clone https://github.com/panditbhavik15/kisanrakshak-ai-ssip.git
+cd kisanrakshak-ai-ssip
 2. Install dependencies
 npm install
 3. Configure environment variables
@@ -810,7 +810,7 @@ Open a Pull Request
 
 This project is intended for educational, research, and hackathon purposes.
 
-Add your preferred open-source license here if the repository is released publicly.
+This project is licensed under the [MIT License](License).
 
 👨‍💻 Project
 
