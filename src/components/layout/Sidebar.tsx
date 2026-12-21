@@ -74,7 +74,6 @@ export function SidebarBrand() {
       </span>
       <div className="leading-tight">
         <p className="font-display text-sm font-semibold text-ink">KisanRakshak AI</p>
-        <p className="text-[11px] text-ink-muted">SIH 26131</p>
       </div>
     </div>
   );

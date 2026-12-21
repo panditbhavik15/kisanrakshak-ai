@@ -18,7 +18,6 @@
 - 🎨 Design Philosophy
 - 🧪 Example User Journey
 - 🌾 Why KisanRakshak AI?
-- 🏆 Smart India Hackathon
 - 📂 Suggested Project Structure
 - 🚀 Getting Started
 - 🔮 Future Scope

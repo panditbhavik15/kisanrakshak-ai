@@ -150,13 +150,7 @@ function Hero() {
     <section className="grain relative overflow-hidden border-b border-line">
       <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-16 sm:px-6 lg:grid-cols-[1.1fr_1fr] lg:py-24">
         <motion.div initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
-          <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-leaf-600">
-            <span className="relative flex h-2 w-2">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-leaf-400 opacity-60" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-leaf-600" />
-            </span>
-            Smart India Hackathon · Problem 26131
-          </p>
+          
           <h1 className="mt-4 font-display text-4xl font-semibold leading-[1.1] tracking-tight text-ink sm:text-5xl lg:text-[3.4rem]">
             {t("hero.title")}
           </h1>
@@ -452,9 +446,6 @@ function Footer() {
             Dashboard
           </Link>
         </nav>
-        <p className="text-xs text-ink-muted">
-          Built for Smart India Hackathon · Problem Statement 26131
-        </p>
       </div>
     </footer>
   );

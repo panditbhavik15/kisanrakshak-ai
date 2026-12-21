@@ -24,7 +24,6 @@ Instead of relying only on leaf-image classification, the platform combines mult
 
 The goal is to transform raw agricultural data into practical decision-support information for farmers.
 
-The project addresses Smart India Hackathon Problem Statement 26131 — “Early detection and management of crop diseases and pest infestations.”
 
 🎯 Problem Statement
 
@@ -678,9 +677,7 @@ Follow-up Monitoring
 
 This creates a more complete agricultural intelligence workflow.
 
-🏆 Smart India Hackathon
 
-Problem Statement: SIH 26131
 
 Title:
 
@@ -816,6 +813,5 @@ This project is licensed under the [MIT License](License).
 
 KisanRakshak AI
 
-Smart India Hackathon — SIH 26131
 
 Detect Early. Act Smart. Save Crops. 🌾
