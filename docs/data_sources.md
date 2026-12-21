@@ -17,4 +17,3 @@
 | Low-confidence escalation | `src/pages/DiseaseDetection.tsx`, `src/pages/ExpertValidation.tsx` |
 | Hotspot aggregation | `src/pages/HotspotMap.tsx`, `src/pages/AdminDashboard.tsx` |
 | Multilingual surface | `src/i18n/LanguageContext.tsx`, `src/i18n/translations.ts` (en, gu, hi, mr) |
-path"

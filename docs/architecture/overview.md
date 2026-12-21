@@ -52,4 +52,3 @@ flowchart LR
 - There is no field trial, no longitudinal deployment, and no benchmark evaluation.
 - Inference is simulated: `DiseaseDetection` and `PestDetection` return fixed mock results after a timed delay.
 - No accuracy, validation, or field results are claimed anywhere in this repository.
-path"

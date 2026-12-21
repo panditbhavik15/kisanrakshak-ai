@@ -41,4 +41,3 @@ sequenceDiagram
 | 5 | Escalation check | Confidence score | `src/pages/DiseaseDetection.tsx` (threshold 60%), `src/pages/ExpertValidation.tsx` | Route to expert / lab | Threshold is a UI constant, not a validated policy |
 | 6 | Hotspot aggregation | Hotspot list | `src/pages/HotspotMap.tsx`, `src/pages/AdminDashboard.tsx` | Map markers, regional trends | Aggregation is over mock data |
 | 7 | Advisory output | Risk + context + escalation | `src/pages/*`, `src/data/mock.ts` (`advisories`) | Advisory cards, follow-up | Advisories are static mock text |
-path"
