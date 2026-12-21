@@ -1,0 +1,6 @@
+Scenario: twin_stable
+Timesteps: 20 (illustrative, synthetic)
+Pressure min/mean/max: 0.0000 / 0.0000 / 0.0000 (illustrative)
+Rule activations (timesteps with active conditions): 0 (illustrative)
+Top effect distribution: {'no_matching_rules': 20} (illustrative)
+Escalation count (Phase 3): 20 (illustrative)

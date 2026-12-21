@@ -1,0 +1,285 @@
+{
+  "NOTE": "illustrative, synthetic",
+  "explanations": [
+    {
+      "assessment_id": "f6be1a0f9dc04e78beca9dcea5eee0f9",
+      "top_factors": [
+        {
+          "condition": "none",
+          "effect": "no_matching_rules",
+          "weight": 0.0,
+          "source": "illustrative_placeholder_pending_citation"
+        }
+      ],
+      "narrative": "Field field-1 shows no active risk drivers. Risk score is 0.46. Continue monitoring.",
+      "narrative_template_id": "T1",
+      "source_note": "illustrative, synthetic"
+    },
+    {
+      "assessment_id": "e2cf4aa2a3cd4fcc975dbcc534eb9e22",
+      "top_factors": [
+        {
+          "condition": "none",
+          "effect": "no_matching_rules",
+          "weight": 0.0,
+          "source": "illustrative_placeholder_pending_citation"
+        }
+      ],
+      "narrative": "Field field-1 shows no active risk drivers. Risk score is 0.48. Continue monitoring.",
+      "narrative_template_id": "T1",
+      "source_note": "illustrative, synthetic"
+    },
+    {
+      "assessment_id": "054e90dcc930411a8933d27d468e0898",
+      "top_factors": [
+        {
+          "condition": "none",
+          "effect": "no_matching_rules",
+          "weight": 0.0,
+          "source": "illustrative_placeholder_pending_citation"
+        }
+      ],
+      "narrative": "Field field-1 shows no active risk drivers. Risk score is 0.50. Continue monitoring.",
+      "narrative_template_id": "T1",
+      "source_note": "illustrative, synthetic"
+    },
+    {
+      "assessment_id": "f515df3952fd4173bd055e9e45594b2d",
+      "top_factors": [
+        {
+          "condition": "none",
+          "effect": "no_matching_rules",
+          "weight": 0.0,
+          "source": "illustrative_placeholder_pending_citation"
+        }
+      ],
+      "narrative": "Field field-1 shows no active risk drivers. Risk score is 0.52. Continue monitoring.",
+      "narrative_template_id": "T1",
+      "source_note": "illustrative, synthetic"
+    },
+    {
+      "assessment_id": "b2b7654285cd447aa69704bd6ec5be32",
+      "top_factors": [
+        {
+          "condition": "none",
+          "effect": "no_matching_rules",
+          "weight": 0.0,
+          "source": "illustrative_placeholder_pending_citation"
+        }
+      ],
+      "narrative": "Field field-1 shows no active risk drivers. Risk score is 0.54. Continue monitoring.",
+      "narrative_template_id": "T1",
+      "source_note": "illustrative, synthetic"
+    },
+    {
+      "assessment_id": "d29ce65600f34cf78c30877b741819c4",
+      "top_factors": [
+        {
+          "condition": "none",
+          "effect": "no_matching_rules",
+          "weight": 0.0,
+          "source": "illustrative_placeholder_pending_citation"
+        }
+      ],
+      "narrative": "Field field-1 shows no active risk drivers. Risk score is 0.56. Continue monitoring.",
+      "narrative_template_id": "T1",
+      "source_note": "illustrative, synthetic"
+    },
+    {
+      "assessment_id": "db004e261e8d4731baf94f83fa7f07a0",
+      "top_factors": [
+        {
+          "condition": "none",
+          "effect": "no_matching_rules",
+          "weight": 0.0,
+          "source": "illustrative_placeholder_pending_citation"
+        }
+      ],
+      "narrative": "Field field-1 shows no active risk drivers. Risk score is 0.44. Continue monitoring.",
+      "narrative_template_id": "T1",
+      "source_note": "illustrative, synthetic"
+    },
+    {
+      "assessment_id": "1244876afe1d4aea840806338d429377",
+      "top_factors": [
+        {
+          "condition": "none",
+          "effect": "no_matching_rules",
+          "weight": 0.0,
+          "source": "illustrative_placeholder_pending_citation"
+        }
+      ],
+      "narrative": "Field field-1 shows no active risk drivers. Risk score is 0.46. Continue monitoring.",
+      "narrative_template_id": "T1",
+      "source_note": "illustrative, synthetic"
+    },
+    {
+      "assessment_id": "d4ca94b090534623849ce60dd7192e96",
+      "top_factors": [
+        {
+          "condition": "none",
+          "effect": "no_matching_rules",
+          "weight": 0.0,
+          "source": "illustrative_placeholder_pending_citation"
+        }
+      ],
+      "narrative": "Field field-1 shows no active risk drivers. Risk score is 0.48. Continue monitoring.",
+      "narrative_template_id": "T1",
+      "source_note": "illustrative, synthetic"
+    },
+    {
+      "assessment_id": "d6c814db356441ac99ec05655e0265cc",
+      "top_factors": [
+        {
+          "condition": "none",
+          "effect": "no_matching_rules",
+          "weight": 0.0,
+          "source": "illustrative_placeholder_pending_citation"
+        }
+      ],
+      "narrative": "Field field-1 shows no active risk drivers. Risk score is 0.50. Continue monitoring.",
+      "narrative_template_id": "T1",
+      "source_note": "illustrative, synthetic"
+    },
+    {
+      "assessment_id": "c7105aaa4ad545c09aace814954966d3",
+      "top_factors": [
+        {
+          "condition": "none",
+          "effect": "no_matching_rules",
+          "weight": 0.0,
+          "source": "illustrative_placeholder_pending_citation"
+        }
+      ],
+      "narrative": "Field field-1 shows no active risk drivers. Risk score is 0.52. Continue monitoring.",
+      "narrative_template_id": "T1",
+      "source_note": "illustrative, synthetic"
+    },
+    {
+      "assessment_id": "d3770e475b1b4a71b957193d5ed27b91",
+      "top_factors": [
+        {
+          "condition": "none",
+          "effect": "no_matching_rules",
+          "weight": 0.0,
+          "source": "illustrative_placeholder_pending_citation"
+        }
+      ],
+      "narrative": "Field field-1 shows no active risk drivers. Risk score is 0.54. Continue monitoring.",
+      "narrative_template_id": "T1",
+      "source_note": "illustrative, synthetic"
+    },
+    {
+      "assessment_id": "1d8d41e60be84bbdb346c07442632a6d",
+      "top_factors": [
+        {
+          "condition": "none",
+          "effect": "no_matching_rules",
+          "weight": 0.0,
+          "source": "illustrative_placeholder_pending_citation"
+        }
+      ],
+      "narrative": "Field field-1 shows no active risk drivers. Risk score is 0.56. Continue monitoring.",
+      "narrative_template_id": "T1",
+      "source_note": "illustrative, synthetic"
+    },
+    {
+      "assessment_id": "e5e5721835294e08b89e95f038d6d781",
+      "top_factors": [
+        {
+          "condition": "none",
+          "effect": "no_matching_rules",
+          "weight": 0.0,
+          "source": "illustrative_placeholder_pending_citation"
+        }
+      ],
+      "narrative": "Field field-1 shows no active risk drivers. Risk score is 0.44. Continue monitoring.",
+      "narrative_template_id": "T1",
+      "source_note": "illustrative, synthetic"
+    },
+    {
+      "assessment_id": "b1d8c5cb84584bde96a77aa992dac8bd",
+      "top_factors": [
+        {
+          "condition": "none",
+          "effect": "no_matching_rules",
+          "weight": 0.0,
+          "source": "illustrative_placeholder_pending_citation"
+        }
+      ],
+      "narrative": "Field field-1 shows no active risk drivers. Risk score is 0.46. Continue monitoring.",
+      "narrative_template_id": "T1",
+      "source_note": "illustrative, synthetic"
+    },
+    {
+      "assessment_id": "4b9f495033dc40f4ae9f4206fe727ca6",
+      "top_factors": [
+        {
+          "condition": "none",
+          "effect": "no_matching_rules",
+          "weight": 0.0,
+          "source": "illustrative_placeholder_pending_citation"
+        }
+      ],
+      "narrative": "Field field-1 shows no active risk drivers. Risk score is 0.48. Continue monitoring.",
+      "narrative_template_id": "T1",
+      "source_note": "illustrative, synthetic"
+    },
+    {
+      "assessment_id": "2819441cc3da4177a4e5793c74833487",
+      "top_factors": [
+        {
+          "condition": "none",
+          "effect": "no_matching_rules",
+          "weight": 0.0,
+          "source": "illustrative_placeholder_pending_citation"
+        }
+      ],
+      "narrative": "Field field-1 shows no active risk drivers. Risk score is 0.50. Continue monitoring.",
+      "narrative_template_id": "T1",
+      "source_note": "illustrative, synthetic"
+    },
+    {
+      "assessment_id": "78ded1fe242442d1a1f1a71c76fb8f85",
+      "top_factors": [
+        {
+          "condition": "none",
+          "effect": "no_matching_rules",
+          "weight": 0.0,
+          "source": "illustrative_placeholder_pending_citation"
+        }
+      ],
+      "narrative": "Field field-1 shows no active risk drivers. Risk score is 0.52. Continue monitoring.",
+      "narrative_template_id": "T1",
+      "source_note": "illustrative, synthetic"
+    },
+    {
+      "assessment_id": "ed2bed66f5cd46aba778a973a7004d7d",
+      "top_factors": [
+        {
+          "condition": "none",
+          "effect": "no_matching_rules",
+          "weight": 0.0,
+          "source": "illustrative_placeholder_pending_citation"
+        }
+      ],
+      "narrative": "Field field-1 shows no active risk drivers. Risk score is 0.54. Continue monitoring.",
+      "narrative_template_id": "T1",
+      "source_note": "illustrative, synthetic"
+    },
+    {
+      "assessment_id": "8d21f2be7bf34ab6a10a71b71567e6aa",
+      "top_factors": [
+        {
+          "condition": "none",
+          "effect": "no_matching_rules",
+          "weight": 0.0,
+          "source": "illustrative_placeholder_pending_citation"
+        }
+      ],
+      "narrative": "Field field-1 shows no active risk drivers. Risk score is 0.56. Continue monitoring.",
+      "narrative_template_id": "T1",
+      "source_note": "illustrative, synthetic"
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+scenario,timestep,pressure,top_factor,top_effect,source
+twin_onset_extended,1,0.2925,warm_temp,high_rust_pressure,illustrative_synthetic
+twin_onset_extended,2,0.5564812499999999,warm_temp,high_rust_pressure,illustrative_synthetic
+twin_onset_extended,3,0.7947243281249999,warm_temp,high_rust_pressure,illustrative_synthetic
+twin_onset_extended,4,1.0,warm_temp,high_rust_pressure,illustrative_synthetic
+twin_onset_extended,5,1.0,warm_temp,high_rust_pressure,illustrative_synthetic
+twin_onset_extended,6,1.0,warm_temp,high_rust_pressure,illustrative_synthetic
+twin_onset_extended,7,1.0,warm_temp,high_rust_pressure,illustrative_synthetic
+twin_onset_extended,8,1.0,"high_humidity, warm_temp, susceptible_stage",high_blight_pressure,illustrative_synthetic
+twin_onset_extended,9,1.0,"high_humidity, warm_temp, susceptible_stage",high_blight_pressure,illustrative_synthetic
+twin_onset_extended,10,1.0,"high_humidity, leaf_wetness, susceptible_stage",high_blight_pressure,illustrative_synthetic
+twin_onset_extended,11,1.0,"high_humidity, leaf_wetness, susceptible_stage",high_blight_pressure,illustrative_synthetic
+twin_onset_extended,12,1.0,"high_humidity, leaf_wetness, susceptible_stage",high_blight_pressure,illustrative_synthetic
+twin_onset_extended,13,1.0,"high_humidity, leaf_wetness, susceptible_stage",high_blight_pressure,illustrative_synthetic
+twin_onset_extended,14,1.0,"high_humidity, leaf_wetness, susceptible_stage",high_blight_pressure,illustrative_synthetic
+twin_onset_extended,15,1.0,"high_humidity, leaf_wetness, susceptible_stage",high_blight_pressure,illustrative_synthetic
+twin_onset_extended,16,1.0,"high_humidity, leaf_wetness, susceptible_stage",high_blight_pressure,illustrative_synthetic
+twin_onset_extended,17,1.0,"high_humidity, leaf_wetness, susceptible_stage",high_blight_pressure,illustrative_synthetic
+twin_onset_extended,18,1.0,"high_humidity, leaf_wetness, susceptible_stage",high_blight_pressure,illustrative_synthetic
+twin_onset_extended,19,1.0,"high_humidity, leaf_wetness, susceptible_stage",high_blight_pressure,illustrative_synthetic
+twin_onset_extended,20,1.0,"high_humidity, leaf_wetness, susceptible_stage",high_blight_pressure,illustrative_synthetic
+twin_stable,1,0.0,none,no_matching_rules,illustrative_synthetic
+twin_stable,2,0.0,none,no_matching_rules,illustrative_synthetic
+twin_stable,3,0.0,none,no_matching_rules,illustrative_synthetic
+twin_stable,4,0.0,none,no_matching_rules,illustrative_synthetic
+twin_stable,5,0.0,none,no_matching_rules,illustrative_synthetic
+twin_stable,6,0.0,none,no_matching_rules,illustrative_synthetic
+twin_stable,7,0.0,none,no_matching_rules,illustrative_synthetic
+twin_stable,8,0.0,none,no_matching_rules,illustrative_synthetic
+twin_stable,9,0.0,none,no_matching_rules,illustrative_synthetic
+twin_stable,10,0.0,none,no_matching_rules,illustrative_synthetic
+twin_stable,11,0.0,none,no_matching_rules,illustrative_synthetic
+twin_stable,12,0.0,none,no_matching_rules,illustrative_synthetic
+twin_stable,13,0.0,none,no_matching_rules,illustrative_synthetic
+twin_stable,14,0.0,none,no_matching_rules,illustrative_synthetic
+twin_stable,15,0.0,none,no_matching_rules,illustrative_synthetic
+twin_stable,16,0.0,none,no_matching_rules,illustrative_synthetic
+twin_stable,17,0.0,none,no_matching_rules,illustrative_synthetic
+twin_stable,18,0.0,none,no_matching_rules,illustrative_synthetic
+twin_stable,19,0.0,none,no_matching_rules,illustrative_synthetic
+twin_stable,20,0.0,none,no_matching_rules,illustrative_synthetic
