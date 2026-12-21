@@ -1,0 +1,164 @@
+{
+  "NOTE": "illustrative, synthetic",
+  "scenario": "early_blight_onset",
+  "metadata": {
+    "timestep_count": 10
+  },
+  "summary": {
+    "timestep_count": 10,
+    "risk_score": {
+      "min": 0.47350000000000003,
+      "mean": 0.5245,
+      "max": 0.5635
+    },
+    "confidence": {
+      "min": 0.695,
+      "mean": 0.695,
+      "max": 0.695
+    },
+    "escalated_count": 0,
+    "missing_modality_counts": {}
+  },
+  "results": [
+    {
+      "assessment_id": "b8736e0603254a8f8d588cd3ff75a906",
+      "risk_score": 0.47350000000000003,
+      "confidence": 0.695,
+      "inputs_used": [
+        "crop_stage",
+        "leaf_image",
+        "outbreak",
+        "pest_trap",
+        "weather"
+      ],
+      "inputs_missing": [],
+      "escalation_flag": false
+    },
+    {
+      "assessment_id": "658b9e2e207d47beb0b8ee1bf4530421",
+      "risk_score": 0.47850000000000004,
+      "confidence": 0.695,
+      "inputs_used": [
+        "crop_stage",
+        "leaf_image",
+        "outbreak",
+        "pest_trap",
+        "weather"
+      ],
+      "inputs_missing": [],
+      "escalation_flag": false
+    },
+    {
+      "assessment_id": "9fa91da531464a738816d054063c91dd",
+      "risk_score": 0.5135000000000001,
+      "confidence": 0.695,
+      "inputs_used": [
+        "crop_stage",
+        "leaf_image",
+        "outbreak",
+        "pest_trap",
+        "weather"
+      ],
+      "inputs_missing": [],
+      "escalation_flag": false
+    },
+    {
+      "assessment_id": "5c9d634fb84d4f9ba1639c9b96c6ff4f",
+      "risk_score": 0.5185,
+      "confidence": 0.695,
+      "inputs_used": [
+        "crop_stage",
+        "leaf_image",
+        "outbreak",
+        "pest_trap",
+        "weather"
+      ],
+      "inputs_missing": [],
+      "escalation_flag": false
+    },
+    {
+      "assessment_id": "3e2a2a3bb7874db0823b66bdbdeaf046",
+      "risk_score": 0.5535,
+      "confidence": 0.695,
+      "inputs_used": [
+        "crop_stage",
+        "leaf_image",
+        "outbreak",
+        "pest_trap",
+        "weather"
+      ],
+      "inputs_missing": [],
+      "escalation_flag": false
+    },
+    {
+      "assessment_id": "b50937f5ccf642ec92ae726bc81bfd54",
+      "risk_score": 0.5585,
+      "confidence": 0.695,
+      "inputs_used": [
+        "crop_stage",
+        "leaf_image",
+        "outbreak",
+        "pest_trap",
+        "weather"
+      ],
+      "inputs_missing": [],
+      "escalation_flag": false
+    },
+    {
+      "assessment_id": "6cf5886d7b6440afa6a65c1a347f0d5a",
+      "risk_score": 0.5635,
+      "confidence": 0.695,
+      "inputs_used": [
+        "crop_stage",
+        "leaf_image",
+        "outbreak",
+        "pest_trap",
+        "weather"
+      ],
+      "inputs_missing": [],
+      "escalation_flag": false
+    },
+    {
+      "assessment_id": "f07943fd2a4d4e6eb0a03b84cde5a2ff",
+      "risk_score": 0.5235,
+      "confidence": 0.695,
+      "inputs_used": [
+        "crop_stage",
+        "leaf_image",
+        "outbreak",
+        "pest_trap",
+        "weather"
+      ],
+      "inputs_missing": [],
+      "escalation_flag": false
+    },
+    {
+      "assessment_id": "d9955e5c5acd4319a682e8fe0f55624c",
+      "risk_score": 0.5285,
+      "confidence": 0.695,
+      "inputs_used": [
+        "crop_stage",
+        "leaf_image",
+        "outbreak",
+        "pest_trap",
+        "weather"
+      ],
+      "inputs_missing": [],
+      "escalation_flag": false
+    },
+    {
+      "assessment_id": "49a90bf2ff764c859ed59e63a094c897",
+      "risk_score": 0.5335,
+      "confidence": 0.695,
+      "inputs_used": [
+        "crop_stage",
+        "leaf_image",
+        "outbreak",
+        "pest_trap",
+        "weather"
+      ],
+      "inputs_missing": [],
+      "escalation_flag": false
+    }
+  ]
+}

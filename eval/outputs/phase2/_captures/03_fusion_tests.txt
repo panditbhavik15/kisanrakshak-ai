@@ -1,0 +1,30 @@
+============================= test session starts =============================
+platform win32 -- Python 3.14.3, pytest-9.1.1, pluggy-1.6.0 -- C:\Users\Bhavik\AppData\Local\Python\pythoncore-3.14-64\python.exe
+cachedir: .pytest_cache
+rootdir: F:\free\kisanrakshak-ai-ssip
+plugins: anyio-4.14.0, platformdirs-4.12.3, asyncio-1.4.0
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 20 items
+
+tests/test_fusion.py::TestAvailability::test_abstain_handle PASSED       [  5%]
+tests/test_fusion.py::TestAvailability::test_degrade_missing PASSED      [ 10%]
+tests/test_fusion.py::TestAvailability::test_ordering_alphabetical PASSED [ 15%]
+tests/test_fusion.py::TestAvailability::test_reject_raises PASSED        [ 20%]
+tests/test_fusion.py::TestAvailability::test_unknown_policy_raises PASSED [ 25%]
+tests/test_fusion.py::TestLateFusion::test_all_present_score_range PASSED [ 30%]
+tests/test_fusion.py::TestLateFusion::test_empty_records_raises PASSED   [ 35%]
+tests/test_fusion.py::TestLateFusion::test_invalid_weights_raises PASSED [ 40%]
+tests/test_fusion.py::TestLateFusion::test_invalid_weights_sum_zero PASSED [ 45%]
+tests/test_fusion.py::TestLateFusion::test_per_modality_scores PASSED    [ 50%]
+tests/test_fusion.py::TestLateFusion::test_renormalize PASSED            [ 55%]
+tests/test_fusion.py::TestRiskScorer::test_all_present_valid PASSED      [ 60%]
+tests/test_fusion.py::TestRiskScorer::test_deterministic PASSED          [ 65%]
+tests/test_fusion.py::TestRiskScorer::test_inputs_alphabetical PASSED    [ 70%]
+tests/test_fusion.py::TestRiskScorer::test_missing_abstain PASSED        [ 75%]
+tests/test_fusion.py::TestRiskScorer::test_missing_degrade PASSED        [ 80%]
+tests/test_fusion.py::TestRiskScorer::test_missing_reject PASSED         [ 85%]
+tests/test_fusion.py::TestRiskScorer::test_schema_validation_respected PASSED [ 90%]
+tests/test_fusion.py::TestRiskScorer::test_source_mock PASSED            [ 95%]
+tests/test_fusion.py::TestModalityPolicyAbstainAllPresent::test_abstain_all_present_no_escalation PASSED [100%]
+
+============================= 20 passed in 0.14s ==============================
