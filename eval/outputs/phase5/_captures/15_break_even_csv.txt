@@ -1,0 +1,9 @@
+source,crop_stage,risk_score,net_benefit_of_action_inr
+illustrative_synthetic,vegetative,0.0,-2500.0
+illustrative_synthetic,vegetative,0.05,-2050.0
+illustrative_synthetic,vegetative,0.1,-1600.0
+illustrative_synthetic,vegetative,0.15,-1150.0
+...
+illustrative_synthetic,fruiting,0.9,5600.0
+illustrative_synthetic,fruiting,0.95,6050.0
+illustrative_synthetic,fruiting,1.0,6500.0

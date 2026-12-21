@@ -1,0 +1,3 @@
+{'source': 'illustrative_synthetic', 'base_risk': '0.6', 'parameter': 'expected_loss_fraction_if_untreated', 'low_value': '0.15', 'high_value': '0.5', 'net_benefit_at_low': '200.0', 'net_benefit_at_high': '6500.0', 'swing_abs': '6300.0'}
+{'source': 'illustrative_synthetic', 'base_risk': '0.6', 'parameter': 'crop_value_per_hectare_inr', 'low_value': '22000.0', 'high_value': '38000.0', 'net_benefit_at_low': '1460.0', 'net_benefit_at_high': '4340.0', 'swing_abs': '2880.0'}
+{'source': 'illustrative_synthetic', 'base_risk': '0.6', 'parameter': 'treatment_cost_per_hectare_inr', 'low_value': '1500.0', 'high_value': '3500.0', 'net_benefit_at_low': '3900.0', 'net_benefit_at_high': '1900.0', 'swing_abs': '2000.0'}

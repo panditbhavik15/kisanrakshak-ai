@@ -6,7 +6,7 @@
 | P2 | fusion/, sim/ | phase2 figures | In progress |
 | P3 | uncertainty/, sim/p3_runner.py | phase3 figures | In progress |
 | P4 | (planned) | — | Planned |
-| P5 | twin/, sim/p4_runner.py | phase4 figures | In progress |
+| P5 | economics/, sim/p5_runner.py | phase5 figures | Built |
 | P6 | (planned) | — | Planned |
 | R1 | (planned) | — | Planned |
 

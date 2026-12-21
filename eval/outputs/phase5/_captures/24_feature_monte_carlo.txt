@@ -1,0 +1,2 @@
+{'source': 'illustrative_synthetic', 'base_risk': '0.6', 'trials': '1000', 'seed': '42', 'mean': '3368.15', 'p05': '202.85', 'p50': '3220.49', 'p95': '7140.89', 'fraction_positive': '0.965'}
+trials=1000 seed=42 fraction_positive=0.965

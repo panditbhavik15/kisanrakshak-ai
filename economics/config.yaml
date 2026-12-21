@@ -1,0 +1,18 @@
+# ILLUSTRATIVE ECONOMIC PARAMETERS. Every value here has a provenance
+# entry in params_provenance.yaml. No field-validated economic data.
+crop_value_per_hectare_inr: 30000          # illustrative
+treatment_cost_per_hectare_inr: 2500       # illustrative
+expected_loss_fraction_if_untreated: 0.30   # illustrative
+post_treatment_residual_fraction: 1.0      # illustrative (treatment removes all loss in this placeholder)
+scouting_cost_per_visit_inr: 200           # illustrative
+urgency_tier_thresholds:
+  monitor: 0.30    # risk_score below this -> Monitor (illustrative)
+  scout: 0.50      # below this -> Scout (illustrative)
+  treat: 0.75      # below this -> Treat-now; above -> Escalate (illustrative)
+sensitivity:
+  monte_carlo_trials: 1000
+  monte_carlo_seed: 42
+  ranges:
+    crop_value_per_hectare_inr: [22000, 38000]
+    treatment_cost_per_hectare_inr: [1500, 3500]
+    expected_loss_fraction_if_untreated: [0.15, 0.50]

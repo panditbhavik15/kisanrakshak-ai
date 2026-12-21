@@ -1,0 +1,15 @@
+<frozen runpy>:128: RuntimeWarning: 'economics.provenance' found in sys.modules after import of package 'economics', but prior to execution of 'economics.provenance'; this may result in unpredictable behaviour
+PASS
+  crop_value_per_hectare_inr: OK
+  expected_loss_fraction_if_untreated: OK
+  post_treatment_residual_fraction: OK
+  scouting_cost_per_visit_inr: OK
+  sensitivity.monte_carlo_seed: OK
+  sensitivity.monte_carlo_trials: OK
+  sensitivity.ranges.crop_value_per_hectare_inr: OK
+  sensitivity.ranges.expected_loss_fraction_if_untreated: OK
+  sensitivity.ranges.treatment_cost_per_hectare_inr: OK
+  treatment_cost_per_hectare_inr: OK
+  urgency_tier_thresholds.monitor: OK
+  urgency_tier_thresholds.scout: OK
+  urgency_tier_thresholds.treat: OK

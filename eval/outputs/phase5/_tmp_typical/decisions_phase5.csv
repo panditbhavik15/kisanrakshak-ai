@@ -1,0 +1,13 @@
+assessment_id,risk_score,confidence,escalate,urgency_tier,tier_reason,expected_loss_no_action,action_cost,net_benefit,break_even_risk_score
+67404bf3776849deaa053b2d816dd4ea,0.5071,0.6929,False,Scout,positive_net_benefit_but_below_treat_threshold,4564.29,2500.0,2064.29,0.28
+7e15a8be70c346878a549cafeac2602f,0.5321,0.6929,False,Scout,positive_net_benefit_but_below_treat_threshold,4789.29,2500.0,2289.29,0.28
+b5fed669989e4cbe8ac767163739b617,0.6036,0.6929,False,Scout,positive_net_benefit_but_below_treat_threshold,5432.14,2500.0,2932.14,0.28
+326c8b7435fb48e69c091d5b581447b5,0.6393,0.6929,False,Scout,positive_net_benefit_but_below_treat_threshold,5753.57,2500.0,3253.57,0.28
+24fdc885069642ee8a20bdae0a48bfcc,0.6167,0.6333,False,Scout,positive_net_benefit_but_below_treat_threshold,5550.0,2500.0,3050.0,0.28
+dabfa50f31a6484c9d22ee3a708335da,0.7179,0.6929,False,Scout,positive_net_benefit_but_below_treat_threshold,6460.71,2500.0,3960.71,0.28
+08edb8bf8b0c4dc88c2cd3529ef72f70,0.5464,0.6929,False,Scout,positive_net_benefit_but_below_treat_threshold,4917.86,2500.0,2417.86,0.28
+76fa86b9baea40259b359b1785eb02a5,0.6536,0.6929,False,Scout,positive_net_benefit_but_below_treat_threshold,5882.14,2500.0,3382.14,0.28
+d3a6a4ba879943668304c612949d7f26,0.0,0.7,False,Monitor,risk_below_monitor_threshold,0.0,2500.0,-2500.0,0.28
+2af26fc0676f426184a09e94c3b50165,0.55,0.6333,False,Scout,positive_net_benefit_but_below_treat_threshold,4950.0,2500.0,2450.0,0.28
+e887d041f3064686b864622f92c0b8c4,0.7,0.6929,False,Scout,positive_net_benefit_but_below_treat_threshold,6300.0,2500.0,3800.0,0.28
+b400ce9712f143d0ab467cb95fe67536,0.7357,0.6929,False,Scout,positive_net_benefit_but_below_treat_threshold,6621.43,2500.0,4121.43,0.28
