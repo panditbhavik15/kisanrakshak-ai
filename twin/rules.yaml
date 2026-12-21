@@ -1,0 +1,65 @@
+# Rule-based causal attribution for design-level explainability. Not field-validated.
+# All weights and confidences are illustrative.
+# purpose: design-level explainability over a synthetic causal graph.
+
+rules:
+  - id: R1
+    conditions: [high_humidity, leaf_wetness, susceptible_stage]
+    effect: high_blight_pressure
+    weight: 0.6
+    confidence: 0.7
+    source: "Agrios 2005 Plant Pathology, 5th ed."
+  - id: R2
+    conditions: [high_humidity, warm_temp]
+    effect: high_rust_pressure
+    weight: 0.4
+    confidence: 0.6
+    source: "illustrative_placeholder_pending_citation"
+  - id: R3
+    conditions: [high_humidity, susceptible_stage]
+    effect: high_blight_pressure
+    weight: 0.3
+    confidence: 0.5
+    source: "illustrative_placeholder_pending_citation"
+  - id: R4
+    conditions: [warm_temp, leaf_wetness]
+    effect: high_rust_pressure
+    weight: 0.35
+    confidence: 0.55
+    source: "illustrative_placeholder_pending_citation"
+  - id: R5
+    conditions: [high_humidity]
+    effect: high_blight_pressure
+    weight: 0.2
+    confidence: 0.4
+    source: "illustrative_placeholder_pending_citation"
+  - id: R6
+    conditions: [leaf_wetness, susceptible_stage]
+    effect: high_blight_pressure
+    weight: 0.45
+    confidence: 0.65
+    source: "Agrios 2005 Plant Pathology, 5th ed."
+  - id: R7
+    conditions: [warm_temp, susceptible_stage]
+    effect: high_rust_pressure
+    weight: 0.25
+    confidence: 0.5
+    source: "illustrative_placeholder_pending_citation"
+  - id: R8
+    conditions: [high_humidity, warm_temp, susceptible_stage]
+    effect: high_blight_pressure
+    weight: 0.5
+    confidence: 0.7
+    source: "illustrative_placeholder_pending_citation"
+  - id: R9
+    conditions: [high_humidity, leaf_wetness]
+    effect: high_blight_pressure
+    weight: 0.4
+    confidence: 0.6
+    source: "illustrative_placeholder_pending_citation"
+  - id: R10
+    conditions: [warm_temp]
+    effect: high_rust_pressure
+    weight: 0.15
+    confidence: 0.35
+    source: "illustrative_placeholder_pending_citation"

@@ -1,0 +1,1 @@
+Wrote 20 timesteps to eval/outputs/phase4/twin_stable

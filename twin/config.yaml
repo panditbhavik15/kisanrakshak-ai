@@ -1,0 +1,7 @@
+# ILLUSTRATIVE configuration. All parameters are synthetic placeholders.
+# No field calibration has been performed.
+
+weather_window_size: 10             # illustrative
+pressure_decay_per_step: 0.95       # illustrative
+pressure_ceiling: 1.0
+rules_path: "twin/rules.yaml"

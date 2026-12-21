@@ -1,0 +1,6 @@
+Scenario: twin_onset_extended
+Timesteps: 20 (illustrative, synthetic)
+Pressure min/mean/max: 0.2925 / 0.9322 / 1.0000 (illustrative)
+Rule activations (timesteps with active conditions): 20 (illustrative)
+Top effect distribution: {'high_rust_pressure': 7, 'high_blight_pressure': 13} (illustrative)
+Escalation count (Phase 3): 20 (illustrative)

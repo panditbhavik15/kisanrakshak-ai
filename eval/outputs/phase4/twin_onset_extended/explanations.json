@@ -1,0 +1,597 @@
+{
+  "NOTE": "illustrative, synthetic",
+  "explanations": [
+    {
+      "assessment_id": "2774e725ab644be78cd9b77ac3ec9af5",
+      "top_factors": [
+        {
+          "condition": "warm_temp",
+          "effect": "high_rust_pressure",
+          "weight": 0.15,
+          "source": "illustrative_placeholder_pending_citation"
+        }
+      ],
+      "narrative": "Field field-1 shows high_rust_pressure driven by warm_temp. Risk score is 0.47. Expert review may be needed.",
+      "narrative_template_id": "T1",
+      "source_note": "illustrative, synthetic"
+    },
+    {
+      "assessment_id": "a5501b2cdf634a44abd2c7f9bac72079",
+      "top_factors": [
+        {
+          "condition": "warm_temp",
+          "effect": "high_rust_pressure",
+          "weight": 0.15,
+          "source": "illustrative_placeholder_pending_citation"
+        }
+      ],
+      "narrative": "Field field-1 shows high_rust_pressure driven by warm_temp. Risk score is 0.49. Expert review may be needed.",
+      "narrative_template_id": "T1",
+      "source_note": "illustrative, synthetic"
+    },
+    {
+      "assessment_id": "5cb02dc332e4455a846a2b31afcbd03f",
+      "top_factors": [
+        {
+          "condition": "warm_temp",
+          "effect": "high_rust_pressure",
+          "weight": 0.15,
+          "source": "illustrative_placeholder_pending_citation"
+        }
+      ],
+      "narrative": "Field field-1 shows high_rust_pressure driven by warm_temp. Risk score is 0.52. Expert review may be needed.",
+      "narrative_template_id": "T1",
+      "source_note": "illustrative, synthetic"
+    },
+    {
+      "assessment_id": "d9fffb74103240b78604519765dcd1ac",
+      "top_factors": [
+        {
+          "condition": "warm_temp",
+          "effect": "high_rust_pressure",
+          "weight": 0.15,
+          "source": "illustrative_placeholder_pending_citation"
+        }
+      ],
+      "narrative": "Field field-1 shows high_rust_pressure driven by warm_temp. Risk score is 0.54. Expert review may be needed.",
+      "narrative_template_id": "T1",
+      "source_note": "illustrative, synthetic"
+    },
+    {
+      "assessment_id": "153624dd2f0f48b7ac8f8c7823b6e515",
+      "top_factors": [
+        {
+          "condition": "warm_temp",
+          "effect": "high_rust_pressure",
+          "weight": 0.15,
+          "source": "illustrative_placeholder_pending_citation"
+        }
+      ],
+      "narrative": "Field field-1 shows high_rust_pressure driven by warm_temp. Risk score is 0.57. Expert review may be needed.",
+      "narrative_template_id": "T1",
+      "source_note": "illustrative, synthetic"
+    },
+    {
+      "assessment_id": "7475f4a780e149a59f4cdf58c6c9af3d",
+      "top_factors": [
+        {
+          "condition": "warm_temp",
+          "effect": "high_rust_pressure",
+          "weight": 0.15,
+          "source": "illustrative_placeholder_pending_citation"
+        }
+      ],
+      "narrative": "Field field-1 shows high_rust_pressure driven by warm_temp. Risk score is 0.59. Expert review may be needed.",
+      "narrative_template_id": "T1",
+      "source_note": "illustrative, synthetic"
+    },
+    {
+      "assessment_id": "7f9809293ffb4481a752902203f46f9a",
+      "top_factors": [
+        {
+          "condition": "warm_temp",
+          "effect": "high_rust_pressure",
+          "weight": 0.15,
+          "source": "illustrative_placeholder_pending_citation"
+        }
+      ],
+      "narrative": "Field field-1 shows high_rust_pressure driven by warm_temp. Risk score is 0.48. Expert review may be needed.",
+      "narrative_template_id": "T1",
+      "source_note": "illustrative, synthetic"
+    },
+    {
+      "assessment_id": "90293f0bea50489dbe6310f11dc06a9b",
+      "top_factors": [
+        {
+          "condition": "high_humidity, warm_temp, susceptible_stage",
+          "effect": "high_blight_pressure",
+          "weight": 0.5,
+          "source": "illustrative_placeholder_pending_citation"
+        },
+        {
+          "condition": "high_humidity, warm_temp",
+          "effect": "high_rust_pressure",
+          "weight": 0.4,
+          "source": "illustrative_placeholder_pending_citation"
+        },
+        {
+          "condition": "high_humidity, susceptible_stage",
+          "effect": "high_blight_pressure",
+          "weight": 0.3,
+          "source": "illustrative_placeholder_pending_citation"
+        },
+        {
+          "condition": "warm_temp, susceptible_stage",
+          "effect": "high_rust_pressure",
+          "weight": 0.25,
+          "source": "illustrative_placeholder_pending_citation"
+        },
+        {
+          "condition": "high_humidity",
+          "effect": "high_blight_pressure",
+          "weight": 0.2,
+          "source": "illustrative_placeholder_pending_citation"
+        }
+      ],
+      "narrative": "Field field-1 shows high_blight_pressure driven by high_humidity, warm_temp, susceptible_stage, high_humidity, warm_temp. Risk score is 0.53. Expert review may be needed.",
+      "narrative_template_id": "T1",
+      "source_note": "illustrative, synthetic"
+    },
+    {
+      "assessment_id": "1e17e2ac9d094b879acff57decb5a031",
+      "top_factors": [
+        {
+          "condition": "high_humidity, warm_temp, susceptible_stage",
+          "effect": "high_blight_pressure",
+          "weight": 0.5,
+          "source": "illustrative_placeholder_pending_citation"
+        },
+        {
+          "condition": "high_humidity, warm_temp",
+          "effect": "high_rust_pressure",
+          "weight": 0.4,
+          "source": "illustrative_placeholder_pending_citation"
+        },
+        {
+          "condition": "high_humidity, susceptible_stage",
+          "effect": "high_blight_pressure",
+          "weight": 0.3,
+          "source": "illustrative_placeholder_pending_citation"
+        },
+        {
+          "condition": "warm_temp, susceptible_stage",
+          "effect": "high_rust_pressure",
+          "weight": 0.25,
+          "source": "illustrative_placeholder_pending_citation"
+        },
+        {
+          "condition": "high_humidity",
+          "effect": "high_blight_pressure",
+          "weight": 0.2,
+          "source": "illustrative_placeholder_pending_citation"
+        }
+      ],
+      "narrative": "Field field-1 shows high_blight_pressure driven by high_humidity, warm_temp, susceptible_stage, high_humidity, warm_temp. Risk score is 0.56. Expert review may be needed.",
+      "narrative_template_id": "T1",
+      "source_note": "illustrative, synthetic"
+    },
+    {
+      "assessment_id": "01c0a7132ddd41feb1a19e2cc4330bf1",
+      "top_factors": [
+        {
+          "condition": "high_humidity, leaf_wetness, susceptible_stage",
+          "effect": "high_blight_pressure",
+          "weight": 0.6,
+          "source": "Agrios 2005 Plant Pathology, 5th ed."
+        },
+        {
+          "condition": "high_humidity, warm_temp, susceptible_stage",
+          "effect": "high_blight_pressure",
+          "weight": 0.5,
+          "source": "illustrative_placeholder_pending_citation"
+        },
+        {
+          "condition": "leaf_wetness, susceptible_stage",
+          "effect": "high_blight_pressure",
+          "weight": 0.45,
+          "source": "Agrios 2005 Plant Pathology, 5th ed."
+        },
+        {
+          "condition": "high_humidity, warm_temp",
+          "effect": "high_rust_pressure",
+          "weight": 0.4,
+          "source": "illustrative_placeholder_pending_citation"
+        },
+        {
+          "condition": "high_humidity, leaf_wetness",
+          "effect": "high_blight_pressure",
+          "weight": 0.4,
+          "source": "illustrative_placeholder_pending_citation"
+        }
+      ],
+      "narrative": "Field field-1 shows high_blight_pressure driven by high_humidity, leaf_wetness, susceptible_stage, high_humidity, warm_temp, susceptible_stage. Risk score is 0.58. Expert review may be needed.",
+      "narrative_template_id": "T1",
+      "source_note": "illustrative, synthetic"
+    },
+    {
+      "assessment_id": "125aa40854ec4f5f893d5ed2e8817229",
+      "top_factors": [
+        {
+          "condition": "high_humidity, leaf_wetness, susceptible_stage",
+          "effect": "high_blight_pressure",
+          "weight": 0.6,
+          "source": "Agrios 2005 Plant Pathology, 5th ed."
+        },
+        {
+          "condition": "high_humidity, warm_temp, susceptible_stage",
+          "effect": "high_blight_pressure",
+          "weight": 0.5,
+          "source": "illustrative_placeholder_pending_citation"
+        },
+        {
+          "condition": "leaf_wetness, susceptible_stage",
+          "effect": "high_blight_pressure",
+          "weight": 0.45,
+          "source": "Agrios 2005 Plant Pathology, 5th ed."
+        },
+        {
+          "condition": "high_humidity, warm_temp",
+          "effect": "high_rust_pressure",
+          "weight": 0.4,
+          "source": "illustrative_placeholder_pending_citation"
+        },
+        {
+          "condition": "high_humidity, leaf_wetness",
+          "effect": "high_blight_pressure",
+          "weight": 0.4,
+          "source": "illustrative_placeholder_pending_citation"
+        }
+      ],
+      "narrative": "Field field-1 shows high_blight_pressure driven by high_humidity, leaf_wetness, susceptible_stage, high_humidity, warm_temp, susceptible_stage. Risk score is 0.61. Expert review may be needed.",
+      "narrative_template_id": "T1",
+      "source_note": "illustrative, synthetic"
+    },
+    {
+      "assessment_id": "5ede8361d68f4870a20dfda7e28d4f3d",
+      "top_factors": [
+        {
+          "condition": "high_humidity, leaf_wetness, susceptible_stage",
+          "effect": "high_blight_pressure",
+          "weight": 0.6,
+          "source": "Agrios 2005 Plant Pathology, 5th ed."
+        },
+        {
+          "condition": "high_humidity, warm_temp, susceptible_stage",
+          "effect": "high_blight_pressure",
+          "weight": 0.5,
+          "source": "illustrative_placeholder_pending_citation"
+        },
+        {
+          "condition": "leaf_wetness, susceptible_stage",
+          "effect": "high_blight_pressure",
+          "weight": 0.45,
+          "source": "Agrios 2005 Plant Pathology, 5th ed."
+        },
+        {
+          "condition": "high_humidity, warm_temp",
+          "effect": "high_rust_pressure",
+          "weight": 0.4,
+          "source": "illustrative_placeholder_pending_citation"
+        },
+        {
+          "condition": "high_humidity, leaf_wetness",
+          "effect": "high_blight_pressure",
+          "weight": 0.4,
+          "source": "illustrative_placeholder_pending_citation"
+        }
+      ],
+      "narrative": "Field field-1 shows high_blight_pressure driven by high_humidity, leaf_wetness, susceptible_stage, high_humidity, warm_temp, susceptible_stage. Risk score is 0.63. Expert review may be needed.",
+      "narrative_template_id": "T1",
+      "source_note": "illustrative, synthetic"
+    },
+    {
+      "assessment_id": "19069ad42e444388a3e378fe713ca58c",
+      "top_factors": [
+        {
+          "condition": "high_humidity, leaf_wetness, susceptible_stage",
+          "effect": "high_blight_pressure",
+          "weight": 0.6,
+          "source": "Agrios 2005 Plant Pathology, 5th ed."
+        },
+        {
+          "condition": "high_humidity, warm_temp, susceptible_stage",
+          "effect": "high_blight_pressure",
+          "weight": 0.5,
+          "source": "illustrative_placeholder_pending_citation"
+        },
+        {
+          "condition": "leaf_wetness, susceptible_stage",
+          "effect": "high_blight_pressure",
+          "weight": 0.45,
+          "source": "Agrios 2005 Plant Pathology, 5th ed."
+        },
+        {
+          "condition": "high_humidity, warm_temp",
+          "effect": "high_rust_pressure",
+          "weight": 0.4,
+          "source": "illustrative_placeholder_pending_citation"
+        },
+        {
+          "condition": "high_humidity, leaf_wetness",
+          "effect": "high_blight_pressure",
+          "weight": 0.4,
+          "source": "illustrative_placeholder_pending_citation"
+        }
+      ],
+      "narrative": "Field field-1 shows high_blight_pressure driven by high_humidity, leaf_wetness, susceptible_stage, high_humidity, warm_temp, susceptible_stage. Risk score is 0.66. Expert review may be needed.",
+      "narrative_template_id": "T1",
+      "source_note": "illustrative, synthetic"
+    },
+    {
+      "assessment_id": "013443fdf40e44f18d336d336b203083",
+      "top_factors": [
+        {
+          "condition": "high_humidity, leaf_wetness, susceptible_stage",
+          "effect": "high_blight_pressure",
+          "weight": 0.6,
+          "source": "Agrios 2005 Plant Pathology, 5th ed."
+        },
+        {
+          "condition": "high_humidity, warm_temp, susceptible_stage",
+          "effect": "high_blight_pressure",
+          "weight": 0.5,
+          "source": "illustrative_placeholder_pending_citation"
+        },
+        {
+          "condition": "leaf_wetness, susceptible_stage",
+          "effect": "high_blight_pressure",
+          "weight": 0.45,
+          "source": "Agrios 2005 Plant Pathology, 5th ed."
+        },
+        {
+          "condition": "high_humidity, warm_temp",
+          "effect": "high_rust_pressure",
+          "weight": 0.4,
+          "source": "illustrative_placeholder_pending_citation"
+        },
+        {
+          "condition": "high_humidity, leaf_wetness",
+          "effect": "high_blight_pressure",
+          "weight": 0.4,
+          "source": "illustrative_placeholder_pending_citation"
+        }
+      ],
+      "narrative": "Field field-1 shows high_blight_pressure driven by high_humidity, leaf_wetness, susceptible_stage, high_humidity, warm_temp, susceptible_stage. Risk score is 0.57. Expert review may be needed.",
+      "narrative_template_id": "T1",
+      "source_note": "illustrative, synthetic"
+    },
+    {
+      "assessment_id": "26c505fbf30b4485aca432b6b6b4b059",
+      "top_factors": [
+        {
+          "condition": "high_humidity, leaf_wetness, susceptible_stage",
+          "effect": "high_blight_pressure",
+          "weight": 0.6,
+          "source": "Agrios 2005 Plant Pathology, 5th ed."
+        },
+        {
+          "condition": "high_humidity, warm_temp, susceptible_stage",
+          "effect": "high_blight_pressure",
+          "weight": 0.5,
+          "source": "illustrative_placeholder_pending_citation"
+        },
+        {
+          "condition": "leaf_wetness, susceptible_stage",
+          "effect": "high_blight_pressure",
+          "weight": 0.45,
+          "source": "Agrios 2005 Plant Pathology, 5th ed."
+        },
+        {
+          "condition": "high_humidity, warm_temp",
+          "effect": "high_rust_pressure",
+          "weight": 0.4,
+          "source": "illustrative_placeholder_pending_citation"
+        },
+        {
+          "condition": "high_humidity, leaf_wetness",
+          "effect": "high_blight_pressure",
+          "weight": 0.4,
+          "source": "illustrative_placeholder_pending_citation"
+        }
+      ],
+      "narrative": "Field field-1 shows high_blight_pressure driven by high_humidity, leaf_wetness, susceptible_stage, high_humidity, warm_temp, susceptible_stage. Risk score is 0.60. Expert review may be needed.",
+      "narrative_template_id": "T1",
+      "source_note": "illustrative, synthetic"
+    },
+    {
+      "assessment_id": "94fa1c953ebf41a99118fe47df908726",
+      "top_factors": [
+        {
+          "condition": "high_humidity, leaf_wetness, susceptible_stage",
+          "effect": "high_blight_pressure",
+          "weight": 0.6,
+          "source": "Agrios 2005 Plant Pathology, 5th ed."
+        },
+        {
+          "condition": "high_humidity, warm_temp, susceptible_stage",
+          "effect": "high_blight_pressure",
+          "weight": 0.5,
+          "source": "illustrative_placeholder_pending_citation"
+        },
+        {
+          "condition": "leaf_wetness, susceptible_stage",
+          "effect": "high_blight_pressure",
+          "weight": 0.45,
+          "source": "Agrios 2005 Plant Pathology, 5th ed."
+        },
+        {
+          "condition": "high_humidity, warm_temp",
+          "effect": "high_rust_pressure",
+          "weight": 0.4,
+          "source": "illustrative_placeholder_pending_citation"
+        },
+        {
+          "condition": "high_humidity, leaf_wetness",
+          "effect": "high_blight_pressure",
+          "weight": 0.4,
+          "source": "illustrative_placeholder_pending_citation"
+        }
+      ],
+      "narrative": "Field field-1 shows high_blight_pressure driven by high_humidity, leaf_wetness, susceptible_stage, high_humidity, warm_temp, susceptible_stage. Risk score is 0.62. Expert review may be needed.",
+      "narrative_template_id": "T1",
+      "source_note": "illustrative, synthetic"
+    },
+    {
+      "assessment_id": "f98cd284b84c4333902aa2086f1d3934",
+      "top_factors": [
+        {
+          "condition": "high_humidity, leaf_wetness, susceptible_stage",
+          "effect": "high_blight_pressure",
+          "weight": 0.6,
+          "source": "Agrios 2005 Plant Pathology, 5th ed."
+        },
+        {
+          "condition": "high_humidity, warm_temp, susceptible_stage",
+          "effect": "high_blight_pressure",
+          "weight": 0.5,
+          "source": "illustrative_placeholder_pending_citation"
+        },
+        {
+          "condition": "leaf_wetness, susceptible_stage",
+          "effect": "high_blight_pressure",
+          "weight": 0.45,
+          "source": "Agrios 2005 Plant Pathology, 5th ed."
+        },
+        {
+          "condition": "high_humidity, warm_temp",
+          "effect": "high_rust_pressure",
+          "weight": 0.4,
+          "source": "illustrative_placeholder_pending_citation"
+        },
+        {
+          "condition": "high_humidity, leaf_wetness",
+          "effect": "high_blight_pressure",
+          "weight": 0.4,
+          "source": "illustrative_placeholder_pending_citation"
+        }
+      ],
+      "narrative": "Field field-1 shows high_blight_pressure driven by high_humidity, leaf_wetness, susceptible_stage, high_humidity, warm_temp, susceptible_stage. Risk score is 0.65. Expert review may be needed.",
+      "narrative_template_id": "T1",
+      "source_note": "illustrative, synthetic"
+    },
+    {
+      "assessment_id": "6aa697087e864ff5ade83e2812a9ac6b",
+      "top_factors": [
+        {
+          "condition": "high_humidity, leaf_wetness, susceptible_stage",
+          "effect": "high_blight_pressure",
+          "weight": 0.6,
+          "source": "Agrios 2005 Plant Pathology, 5th ed."
+        },
+        {
+          "condition": "high_humidity, warm_temp, susceptible_stage",
+          "effect": "high_blight_pressure",
+          "weight": 0.5,
+          "source": "illustrative_placeholder_pending_citation"
+        },
+        {
+          "condition": "leaf_wetness, susceptible_stage",
+          "effect": "high_blight_pressure",
+          "weight": 0.45,
+          "source": "Agrios 2005 Plant Pathology, 5th ed."
+        },
+        {
+          "condition": "high_humidity, warm_temp",
+          "effect": "high_rust_pressure",
+          "weight": 0.4,
+          "source": "illustrative_placeholder_pending_citation"
+        },
+        {
+          "condition": "high_humidity, leaf_wetness",
+          "effect": "high_blight_pressure",
+          "weight": 0.4,
+          "source": "illustrative_placeholder_pending_citation"
+        }
+      ],
+      "narrative": "Field field-1 shows high_blight_pressure driven by high_humidity, leaf_wetness, susceptible_stage, high_humidity, warm_temp, susceptible_stage. Risk score is 0.67. Expert review may be needed.",
+      "narrative_template_id": "T1",
+      "source_note": "illustrative, synthetic"
+    },
+    {
+      "assessment_id": "dfe2b2c782a84e2bbddae51a34057bff",
+      "top_factors": [
+        {
+          "condition": "high_humidity, leaf_wetness, susceptible_stage",
+          "effect": "high_blight_pressure",
+          "weight": 0.6,
+          "source": "Agrios 2005 Plant Pathology, 5th ed."
+        },
+        {
+          "condition": "high_humidity, warm_temp, susceptible_stage",
+          "effect": "high_blight_pressure",
+          "weight": 0.5,
+          "source": "illustrative_placeholder_pending_citation"
+        },
+        {
+          "condition": "leaf_wetness, susceptible_stage",
+          "effect": "high_blight_pressure",
+          "weight": 0.45,
+          "source": "Agrios 2005 Plant Pathology, 5th ed."
+        },
+        {
+          "condition": "high_humidity, warm_temp",
+          "effect": "high_rust_pressure",
+          "weight": 0.4,
+          "source": "illustrative_placeholder_pending_citation"
+        },
+        {
+          "condition": "high_humidity, leaf_wetness",
+          "effect": "high_blight_pressure",
+          "weight": 0.4,
+          "source": "illustrative_placeholder_pending_citation"
+        }
+      ],
+      "narrative": "Field field-1 shows high_blight_pressure driven by high_humidity, leaf_wetness, susceptible_stage, high_humidity, warm_temp, susceptible_stage. Risk score is 0.70. Expert review may be needed.",
+      "narrative_template_id": "T1",
+      "source_note": "illustrative, synthetic"
+    },
+    {
+      "assessment_id": "9864c47355f24deeb59a5623ca091d44",
+      "top_factors": [
+        {
+          "condition": "high_humidity, leaf_wetness, susceptible_stage",
+          "effect": "high_blight_pressure",
+          "weight": 0.6,
+          "source": "Agrios 2005 Plant Pathology, 5th ed."
+        },
+        {
+          "condition": "high_humidity, warm_temp, susceptible_stage",
+          "effect": "high_blight_pressure",
+          "weight": 0.5,
+          "source": "illustrative_placeholder_pending_citation"
+        },
+        {
+          "condition": "leaf_wetness, susceptible_stage",
+          "effect": "high_blight_pressure",
+          "weight": 0.45,
+          "source": "Agrios 2005 Plant Pathology, 5th ed."
+        },
+        {
+          "condition": "high_humidity, warm_temp",
+          "effect": "high_rust_pressure",
+          "weight": 0.4,
+          "source": "illustrative_placeholder_pending_citation"
+        },
+        {
+          "condition": "high_humidity, leaf_wetness",
+          "effect": "high_blight_pressure",
+          "weight": 0.4,
+          "source": "illustrative_placeholder_pending_citation"
+        }
+      ],
+      "narrative": "Field field-1 shows high_blight_pressure driven by high_humidity, leaf_wetness, susceptible_stage, high_humidity, warm_temp, susceptible_stage. Risk score is 0.72. Expert review may be needed.",
+      "narrative_template_id": "T1",
+      "source_note": "illustrative, synthetic"
+    }
+  ]
+}
