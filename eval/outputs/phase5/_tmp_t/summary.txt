@@ -1,0 +1,7 @@
+Scenario: p5_full_pipeline_typical (illustrative, synthetic)
+Timesteps: 12
+Tier histogram: {'Scout': 11, 'Monitor': 1}
+Mean net_benefit: 2601.79 (illustrative)
+Median net_benefit: 3050.0 (illustrative)
+escalated_from_uncertainty count: 0
+tiers changed by escalation override: 0

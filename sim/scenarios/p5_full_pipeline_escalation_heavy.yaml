@@ -1,0 +1,217 @@
+name: p5_full_pipeline_escalation_heavy
+purpose: Many low-confidence steps to trigger escalation (illustrative, synthetic).
+omitted: []
+timesteps:
+- t: 1
+  purpose: missing modalities
+  synthetic_truth: true
+  records:
+    weather:
+      record_id: w-1
+      observed_at: '2026-09-25T06:00:00'
+      geo: {lat: 19.99, lon: 73.85}
+      temperature_c: 28.0
+      humidity_pct: 70.0
+      source: mock
+- t: 2
+  purpose: missing weather
+  synthetic_truth: false
+  records:
+    leaf_image:
+      record_id: li-2
+      image_ref: mock://leaf/2.jpg
+      crop: tomato
+      captured_at: '2026-09-25T10:00:00'
+      geo: {lat: 19.99, lon: 73.85}
+      device_id: dev-1
+      source: mock
+    crop_stage:
+      record_id: cs-2
+      crop: tomato
+      stage: flowering
+      sowing_date: '2026-07-14'
+      geo: {lat: 19.99, lon: 73.85}
+      source: mock
+- t: 3
+  purpose: only crop stage
+  synthetic_truth: true
+  records:
+    crop_stage:
+      record_id: cs-3
+      crop: tomato
+      stage: fruiting
+      sowing_date: '2026-07-14'
+      geo: {lat: 19.99, lon: 73.85}
+      source: mock
+- t: 4
+  purpose: weather only high humidity
+  synthetic_truth: true
+  records:
+    weather:
+      record_id: w-4
+      observed_at: '2026-09-25T06:00:00'
+      geo: {lat: 19.99, lon: 73.85}
+      temperature_c: 30.0
+      humidity_pct: 88.0
+      source: mock
+- t: 5
+  purpose: missing modalities
+  synthetic_truth: false
+  records:
+    leaf_image:
+      record_id: li-5
+      image_ref: mock://leaf/5.jpg
+      crop: tomato
+      captured_at: '2026-09-25T10:00:00'
+      geo: {lat: 19.99, lon: 73.85}
+      device_id: dev-1
+      source: mock
+- t: 6
+  purpose: weather only
+  synthetic_truth: true
+  records:
+    weather:
+      record_id: w-6
+      observed_at: '2026-09-25T06:00:00'
+      geo: {lat: 19.99, lon: 73.85}
+      temperature_c: 27.0
+      humidity_pct: 65.0
+      source: mock
+- t: 7
+  purpose: missing weather
+  synthetic_truth: true
+  records:
+    leaf_image:
+      record_id: li-7
+      image_ref: mock://leaf/7.jpg
+      crop: tomato
+      captured_at: '2026-09-25T10:00:00'
+      geo: {lat: 19.99, lon: 73.85}
+      device_id: dev-1
+      source: mock
+    crop_stage:
+      record_id: cs-7
+      crop: tomato
+      stage: flowering
+      sowing_date: '2026-07-14'
+      geo: {lat: 19.99, lon: 73.85}
+      source: mock
+- t: 8
+  purpose: all modalities high
+  synthetic_truth: true
+  records:
+    leaf_image:
+      record_id: li-8
+      image_ref: mock://leaf/8.jpg
+      crop: tomato
+      captured_at: '2026-09-25T10:00:00'
+      geo: {lat: 19.99, lon: 73.85}
+      device_id: dev-1
+      source: mock
+    weather:
+      record_id: w-8
+      observed_at: '2026-09-25T06:00:00'
+      geo: {lat: 19.99, lon: 73.85}
+      temperature_c: 29.0
+      humidity_pct: 82.0
+      source: mock
+    crop_stage:
+      record_id: cs-8
+      crop: tomato
+      stage: fruiting
+      sowing_date: '2026-07-14'
+      geo: {lat: 19.99, lon: 73.85}
+      source: mock
+- t: 9
+  purpose: missing modalities
+  synthetic_truth: false
+  records:
+    weather:
+      record_id: w-9
+      observed_at: '2026-09-25T06:00:00'
+      geo: {lat: 19.99, lon: 73.85}
+      temperature_c: 26.0
+      humidity_pct: 58.0
+      source: mock
+- t: 10
+  purpose: only leaf image
+  synthetic_truth: true
+  records:
+    leaf_image:
+      record_id: li-10
+      image_ref: mock://leaf/10.jpg
+      crop: tomato
+      captured_at: '2026-09-25T10:00:00'
+      geo: {lat: 19.99, lon: 73.85}
+      device_id: dev-1
+      source: mock
+- t: 11
+  purpose: weather only low
+  synthetic_truth: false
+  records:
+    weather:
+      record_id: w-11
+      observed_at: '2026-09-25T06:00:00'
+      geo: {lat: 19.99, lon: 73.85}
+      temperature_c: 24.0
+      humidity_pct: 52.0
+      source: mock
+- t: 12
+  purpose: missing weather
+  synthetic_truth: true
+  records:
+    leaf_image:
+      record_id: li-12
+      image_ref: mock://leaf/12.jpg
+      crop: tomato
+      captured_at: '2026-09-25T10:00:00'
+      geo: {lat: 19.99, lon: 73.85}
+      device_id: dev-1
+      source: mock
+    crop_stage:
+      record_id: cs-12
+      crop: tomato
+      stage: maturation
+      sowing_date: '2026-07-14'
+      geo: {lat: 19.99, lon: 73.85}
+      source: mock
+- t: 13
+  purpose: high humidity missing leaf
+  synthetic_truth: true
+  records:
+    weather:
+      record_id: w-13
+      observed_at: '2026-09-25T06:00:00'
+      geo: {lat: 19.99, lon: 73.85}
+      temperature_c: 30.0
+      humidity_pct: 90.0
+      source: mock
+    crop_stage:
+      record_id: cs-13
+      crop: tomato
+      stage: fruiting
+      sowing_date: '2026-07-14'
+      geo: {lat: 19.99, lon: 73.85}
+      source: mock
+- t: 14
+  purpose: only weather moderate
+  synthetic_truth: false
+  records:
+    weather:
+      record_id: w-14
+      observed_at: '2026-09-25T06:00:00'
+      geo: {lat: 19.99, lon: 73.85}
+      temperature_c: 27.0
+      humidity_pct: 75.0
+      source: mock
+- t: 15
+  purpose: missing all but crop stage
+  synthetic_truth: true
+  records:
+    crop_stage:
+      record_id: cs-15
+      crop: tomato
+      stage: flowering
+      sowing_date: '2026-07-14'
+      geo: {lat: 19.99, lon: 73.85}
+      source: mock

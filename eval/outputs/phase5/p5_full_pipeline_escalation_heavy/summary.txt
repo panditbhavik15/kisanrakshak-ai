@@ -1,0 +1,7 @@
+Scenario: p5_full_pipeline_escalation_heavy (illustrative, synthetic)
+Timesteps: 15
+Tier histogram: {'Scout': 6, 'Escalate': 5, 'Treat-now': 4}
+Mean net_benefit: 3360.32 (illustrative)
+Median net_benefit: 3350.0 (illustrative)
+escalated_from_uncertainty count: 5
+tiers changed by escalation override: 5

@@ -1,0 +1,11 @@
+source,treat_threshold,scenario,Monitor,Scout,Treat-now,Escalate,mean_net_benefit,escalate_rows
+illustrative_synthetic,0.6,p5_full_pipeline_typical,1,11,0,0,2601.79,0
+illustrative_synthetic,0.6,p5_full_pipeline_escalation_heavy,0,6,4,5,3360.32,5
+illustrative_synthetic,0.7,p5_full_pipeline_typical,0,0,0,12,2601.79,12
+illustrative_synthetic,0.7,p5_full_pipeline_escalation_heavy,0,0,0,15,3360.32,15
+illustrative_synthetic,0.75,p5_full_pipeline_typical,0,0,0,12,2601.79,12
+illustrative_synthetic,0.75,p5_full_pipeline_escalation_heavy,0,0,0,15,3360.32,15
+illustrative_synthetic,0.8,p5_full_pipeline_typical,0,0,0,12,2601.79,12
+illustrative_synthetic,0.8,p5_full_pipeline_escalation_heavy,0,0,0,15,3360.32,15
+illustrative_synthetic,0.85,p5_full_pipeline_typical,0,0,0,12,2601.79,12
+illustrative_synthetic,0.85,p5_full_pipeline_escalation_heavy,0,0,0,15,3360.32,15

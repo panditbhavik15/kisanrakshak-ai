@@ -1,0 +1,5 @@
+tier -> threshold range -> tier_reason examples (typical scenario)
+Monitor: count=1 reasons=['risk_below_monitor_threshold']
+Scout: count=11 reasons=['positive_net_benefit_but_below_treat_threshold']
+Treat-now: count=0 reasons=[]
+Escalate: count=0 reasons=[]

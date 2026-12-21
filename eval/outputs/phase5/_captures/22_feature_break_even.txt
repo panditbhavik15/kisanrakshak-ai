@@ -1,0 +1,13 @@
+HEAD:
+{'source': 'illustrative_synthetic', 'crop_stage': 'vegetative', 'risk_score': '0.0', 'net_benefit_of_action_inr': '-2500.0'}
+{'source': 'illustrative_synthetic', 'crop_stage': 'vegetative', 'risk_score': '0.05', 'net_benefit_of_action_inr': '-2050.0'}
+{'source': 'illustrative_synthetic', 'crop_stage': 'vegetative', 'risk_score': '0.1', 'net_benefit_of_action_inr': '-1600.0'}
+{'source': 'illustrative_synthetic', 'crop_stage': 'vegetative', 'risk_score': '0.15', 'net_benefit_of_action_inr': '-1150.0'}
+{'source': 'illustrative_synthetic', 'crop_stage': 'vegetative', 'risk_score': '0.2', 'net_benefit_of_action_inr': '-700.0'}
+TAIL:
+{'source': 'illustrative_synthetic', 'crop_stage': 'fruiting', 'risk_score': '0.8', 'net_benefit_of_action_inr': '4700.0'}
+{'source': 'illustrative_synthetic', 'crop_stage': 'fruiting', 'risk_score': '0.85', 'net_benefit_of_action_inr': '5150.0'}
+{'source': 'illustrative_synthetic', 'crop_stage': 'fruiting', 'risk_score': '0.9', 'net_benefit_of_action_inr': '5600.0'}
+{'source': 'illustrative_synthetic', 'crop_stage': 'fruiting', 'risk_score': '0.95', 'net_benefit_of_action_inr': '6050.0'}
+{'source': 'illustrative_synthetic', 'crop_stage': 'fruiting', 'risk_score': '1.0', 'net_benefit_of_action_inr': '6500.0'}
+break-even approx where net_benefit crosses 0.

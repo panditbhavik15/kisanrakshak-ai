@@ -1,0 +1,53 @@
+parameters:
+  - parameter: crop_value_per_hectare_inr
+    value: 30000
+    provenance: "ILLUSTRATIVE — no literature source"
+    notes: "Round placeholder crop value per hectare (INR)."
+  - parameter: treatment_cost_per_hectare_inr
+    value: 2500
+    provenance: "ILLUSTRATIVE — no literature source"
+    notes: "Round placeholder treatment cost per hectare (INR)."
+  - parameter: expected_loss_fraction_if_untreated
+    value: 0.30
+    provenance: "ILLUSTRATIVE — no literature source"
+    notes: "Round placeholder loss fraction if untreated."
+  - parameter: post_treatment_residual_fraction
+    value: 1.0
+    provenance: "ILLUSTRATIVE — no literature source"
+    notes: "Round placeholder residual loss after treatment."
+  - parameter: scouting_cost_per_visit_inr
+    value: 200
+    provenance: "ILLUSTRATIVE — no literature source"
+    notes: "Round placeholder scouting cost per visit (INR)."
+  - parameter: urgency_tier_thresholds.monitor
+    value: 0.30
+    provenance: "ILLUSTRATIVE — no literature source"
+    notes: "Monitor tier threshold."
+  - parameter: urgency_tier_thresholds.scout
+    value: 0.50
+    provenance: "ILLUSTRATIVE — no literature source"
+    notes: "Scout tier threshold."
+  - parameter: urgency_tier_thresholds.treat
+    value: 0.75
+    provenance: "ILLUSTRATIVE — no literature source"
+    notes: "Treat-now tier threshold."
+  - parameter: sensitivity.monte_carlo_trials
+    value: 1000
+    provenance: "ILLUSTRATIVE — no literature source"
+    notes: "Monte Carlo trial count."
+  - parameter: sensitivity.monte_carlo_seed
+    value: 42
+    provenance: "ILLUSTRATIVE — no literature source"
+    notes: "Fixed seed for reproducibility."
+  - parameter: sensitivity.ranges.crop_value_per_hectare_inr
+    value: [22000, 38000]
+    provenance: "ILLUSTRATIVE — no literature source"
+    notes: "Tornado/MC range for crop value."
+  - parameter: sensitivity.ranges.treatment_cost_per_hectare_inr
+    value: [1500, 3500]
+    provenance: "ILLUSTRATIVE — no literature source"
+    notes: "Tornado/MC range for treatment cost."
+  - parameter: sensitivity.ranges.expected_loss_fraction_if_untreated
+    value: [0.15, 0.50]
+    provenance: "ILLUSTRATIVE — no literature source"
+    notes: "Tornado/MC range for loss fraction."

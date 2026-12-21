@@ -1,0 +1,5 @@
+Wrote 9 rows to eval\outputs\phase5\sweeps\tornado.csv
+Wrote 3 rows to eval\outputs\phase5\sweeps\monte_carlo.csv
+Wrote 63 rows to eval\outputs\phase5\sweeps\break_even.csv
+Wrote 10 rows to eval\outputs\phase5\sweeps\tier_threshold_sweep.csv
+ALL SWEEPS DONE
