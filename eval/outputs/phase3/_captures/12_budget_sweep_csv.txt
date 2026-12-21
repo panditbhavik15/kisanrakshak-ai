@@ -1,0 +1,13 @@
+scenario,threshold,window_size,max_reviews_per_window,timestep_count,escalation_count,escalation_rate,budget_exhausted_count,low_confidence_not_escalated,budget_utilization,source
+high_uncertainty_stream,0.75,100,5,20,5,0.25,10,10,1.0,illustrative_synthetic
+budget_constrained,0.75,100,5,30,5,0.16666666666666666,25,25,1.0,illustrative_synthetic
+high_uncertainty_stream,0.75,100,10,20,10,0.5,5,5,1.0,illustrative_synthetic
+budget_constrained,0.75,100,10,30,10,0.3333333333333333,20,20,1.0,illustrative_synthetic
+high_uncertainty_stream,0.75,100,15,20,15,0.75,0,0,1.0,illustrative_synthetic
+budget_constrained,0.75,100,15,30,15,0.5,15,15,1.0,illustrative_synthetic
+high_uncertainty_stream,0.75,100,20,20,15,0.75,0,0,0.75,illustrative_synthetic
+budget_constrained,0.75,100,20,30,20,0.6666666666666666,10,10,1.0,illustrative_synthetic
+high_uncertainty_stream,0.75,100,25,20,15,0.75,0,0,0.6,illustrative_synthetic
+budget_constrained,0.75,100,25,30,25,0.8333333333333334,5,5,1.0,illustrative_synthetic
+high_uncertainty_stream,0.75,100,30,20,15,0.75,0,0,0.5,illustrative_synthetic
+budget_constrained,0.75,100,30,30,30,1.0,0,0,1.0,illustrative_synthetic

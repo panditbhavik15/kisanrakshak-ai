@@ -10,3 +10,12 @@ python -m sim.runner --scenario missing_weather --out eval/outputs/phase2/missin
 ```
 
 Each run writes `results.csv`, `results.json`, `summary.txt`, and `README.txt` to the output directory.
+
+## Phase 3 scenarios
+
+```
+python -m sim.p3_runner --scenario high_uncertainty_stream --out eval/outputs/phase3/high_uncertainty_stream
+python -m sim.p3_runner --scenario budget_constrained --out eval/outputs/phase3/budget_constrained
+```
+
+All Phase 3 numbers are design-level simulations.

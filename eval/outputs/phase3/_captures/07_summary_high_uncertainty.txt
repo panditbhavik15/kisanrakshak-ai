@@ -1,0 +1,9 @@
+Scenario: high_uncertainty_stream
+Timesteps: 20 (illustrative, synthetic)
+Escalation count: 15 (illustrative)
+Escalation rate: 0.7500 (illustrative)
+Reason breakdown: {'low_confidence': 15, 'ok': 5} (illustrative)
+Fitted T: 1.0800000000000007 (illustrative)
+Budget utilization: 0.7500 (illustrative)
+ECE before calibration: 0.0159 (illustrative, synthetic)
+ECE after calibration: 0.0106 (illustrative, synthetic)

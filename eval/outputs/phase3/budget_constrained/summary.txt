@@ -1,0 +1,9 @@
+Scenario: budget_constrained
+Timesteps: 30 (illustrative, synthetic)
+Escalation count: 20 (illustrative)
+Escalation rate: 0.6667 (illustrative)
+Reason breakdown: {'low_confidence': 20, 'budget_exhausted': 10} (illustrative)
+Fitted T: 1.340000000000001 (illustrative)
+Budget utilization: 1.0000 (illustrative)
+ECE before calibration: 0.0380 (illustrative, synthetic)
+ECE after calibration: 0.0196 (illustrative, synthetic)

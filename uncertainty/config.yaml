@@ -1,0 +1,10 @@
+# ILLUSTRATIVE configuration. All parameters are synthetic placeholders.
+# No field calibration or real expert workload data.
+
+initial_temperature: 1.0
+threshold: 0.75                    # illustrative
+budget:
+  window_size: 100                # illustrative
+  max_reviews_per_window: 20      # illustrative
+policy: "degrade"
+calibration_source: "synthetic"
