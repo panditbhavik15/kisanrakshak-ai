@@ -1,0 +1,6 @@
+Scenario: ambiguous_explanation (illustrative, synthetic)
+Timesteps: 10 (illustrative, synthetic)
+Timesteps with >=1 rule fired: 7 (illustrative)
+Rule frequency counts: {'blight_all_three': 3, 'blight_humidity_stage': 7, 'blight_humidity_wetness': 3, 'blight_leaf_wetness': 3, 'rust_stage_warm': 7, 'rust_warm_humidity': 7, 'pressure_from_assessment': 4} (illustrative)
+Top-5 rules by frequency: [('blight_humidity_stage', 7), ('rust_stage_warm', 7), ('rust_warm_humidity', 7), ('pressure_from_assessment', 4), ('blight_all_three', 3)] (illustrative)
+Timesteps with zero matched rules: [1, 2, 3] (illustrative)

@@ -1,0 +1,6 @@
+scenario,weather_window_size,rule_id,frequency,timesteps_with_fired,zero_match_timesteps,source
+blight_onset_twin,3,blight_all_three,8,9,3,illustrative_synthetic
+blight_onset_twin,3,blight_humidity_stage,8,9,3,illustrative_synthetic
+blight_onset_twin,3,blight_humidity_wetness,8,9,3,illustrative_synthetic
+blight_onset_twin,3,blight_leaf_wetness,8,9,3,illustrative_synthetic
+43 eval/outputs/phase4/sweeps/rule_frequency_sweep.csv

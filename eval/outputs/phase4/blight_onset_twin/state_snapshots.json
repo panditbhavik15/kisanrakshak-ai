@@ -1,0 +1,821 @@
+{
+  "NOTE": "illustrative, synthetic",
+  "snapshots": [
+    {
+      "field_id": "f1",
+      "geo": {
+        "lat": 19.99,
+        "lon": 73.85
+      },
+      "crop": "tomato",
+      "crop_stage": "vegetative",
+      "state_timestamp": "2026-09-25T06:00:00",
+      "weather_window": [
+        {
+          "record_id": "w-1",
+          "observed_at": "2026-09-25T06:00:00",
+          "geo": {
+            "lat": 19.99,
+            "lon": 73.85
+          },
+          "temperature_c": 28.0,
+          "humidity_pct": 60,
+          "leaf_wetness_min": 0,
+          "source": "mock"
+        }
+      ],
+      "disease_pressure": {
+        "Early Blight": 0.14205
+      },
+      "soil_moisture_proxy": 0.6,
+      "last_risk_assessment_id": "d60e08c1228b4699bd55f931ec94d9e1",
+      "source": "mock"
+    },
+    {
+      "field_id": "f1",
+      "geo": {
+        "lat": 19.99,
+        "lon": 73.85
+      },
+      "crop": "tomato",
+      "crop_stage": "vegetative",
+      "state_timestamp": "2026-09-25T06:00:00",
+      "weather_window": [
+        {
+          "record_id": "w-1",
+          "observed_at": "2026-09-25T06:00:00",
+          "geo": {
+            "lat": 19.99,
+            "lon": 73.85
+          },
+          "temperature_c": 28.0,
+          "humidity_pct": 60,
+          "leaf_wetness_min": 0,
+          "source": "mock"
+        },
+        {
+          "record_id": "w-2",
+          "observed_at": "2026-09-25T06:00:00",
+          "geo": {
+            "lat": 19.99,
+            "lon": 73.85
+          },
+          "temperature_c": 28.0,
+          "humidity_pct": 63,
+          "leaf_wetness_min": 0,
+          "source": "mock"
+        }
+      ],
+      "disease_pressure": {
+        "Early Blight": 0.24373499999999998
+      },
+      "soil_moisture_proxy": 0.63,
+      "last_risk_assessment_id": "b71b7a0cb8c14552898aafd2ee521830",
+      "source": "mock"
+    },
+    {
+      "field_id": "f1",
+      "geo": {
+        "lat": 19.99,
+        "lon": 73.85
+      },
+      "crop": "tomato",
+      "crop_stage": "vegetative",
+      "state_timestamp": "2026-09-25T06:00:00",
+      "weather_window": [
+        {
+          "record_id": "w-1",
+          "observed_at": "2026-09-25T06:00:00",
+          "geo": {
+            "lat": 19.99,
+            "lon": 73.85
+          },
+          "temperature_c": 28.0,
+          "humidity_pct": 60,
+          "leaf_wetness_min": 0,
+          "source": "mock"
+        },
+        {
+          "record_id": "w-2",
+          "observed_at": "2026-09-25T06:00:00",
+          "geo": {
+            "lat": 19.99,
+            "lon": 73.85
+          },
+          "temperature_c": 28.0,
+          "humidity_pct": 63,
+          "leaf_wetness_min": 0,
+          "source": "mock"
+        },
+        {
+          "record_id": "w-3",
+          "observed_at": "2026-09-25T06:00:00",
+          "geo": {
+            "lat": 19.99,
+            "lon": 73.85
+          },
+          "temperature_c": 28.0,
+          "humidity_pct": 66,
+          "leaf_wetness_min": 0,
+          "source": "mock"
+        }
+      ],
+      "disease_pressure": {
+        "Early Blight": 0.31716449999999996
+      },
+      "soil_moisture_proxy": 0.66,
+      "last_risk_assessment_id": "afaec465f8814c98938de9f34c1a7bfd",
+      "source": "mock"
+    },
+    {
+      "field_id": "f1",
+      "geo": {
+        "lat": 19.99,
+        "lon": 73.85
+      },
+      "crop": "tomato",
+      "crop_stage": "flowering",
+      "state_timestamp": "2026-09-25T06:00:00",
+      "weather_window": [
+        {
+          "record_id": "w-1",
+          "observed_at": "2026-09-25T06:00:00",
+          "geo": {
+            "lat": 19.99,
+            "lon": 73.85
+          },
+          "temperature_c": 28.0,
+          "humidity_pct": 60,
+          "leaf_wetness_min": 0,
+          "source": "mock"
+        },
+        {
+          "record_id": "w-2",
+          "observed_at": "2026-09-25T06:00:00",
+          "geo": {
+            "lat": 19.99,
+            "lon": 73.85
+          },
+          "temperature_c": 28.0,
+          "humidity_pct": 63,
+          "leaf_wetness_min": 0,
+          "source": "mock"
+        },
+        {
+          "record_id": "w-3",
+          "observed_at": "2026-09-25T06:00:00",
+          "geo": {
+            "lat": 19.99,
+            "lon": 73.85
+          },
+          "temperature_c": 28.0,
+          "humidity_pct": 66,
+          "leaf_wetness_min": 0,
+          "source": "mock"
+        },
+        {
+          "record_id": "w-4",
+          "observed_at": "2026-09-25T06:00:00",
+          "geo": {
+            "lat": 19.99,
+            "lon": 73.85
+          },
+          "temperature_c": 28.0,
+          "humidity_pct": 69,
+          "leaf_wetness_min": 0,
+          "source": "mock"
+        }
+      ],
+      "disease_pressure": {
+        "Early Blight": 0.37981515
+      },
+      "soil_moisture_proxy": 0.69,
+      "last_risk_assessment_id": "ceffd71e1eba480e990a7917102abb21",
+      "source": "mock"
+    },
+    {
+      "field_id": "f1",
+      "geo": {
+        "lat": 19.99,
+        "lon": 73.85
+      },
+      "crop": "tomato",
+      "crop_stage": "flowering",
+      "state_timestamp": "2026-09-25T06:00:00",
+      "weather_window": [
+        {
+          "record_id": "w-1",
+          "observed_at": "2026-09-25T06:00:00",
+          "geo": {
+            "lat": 19.99,
+            "lon": 73.85
+          },
+          "temperature_c": 28.0,
+          "humidity_pct": 60,
+          "leaf_wetness_min": 0,
+          "source": "mock"
+        },
+        {
+          "record_id": "w-2",
+          "observed_at": "2026-09-25T06:00:00",
+          "geo": {
+            "lat": 19.99,
+            "lon": 73.85
+          },
+          "temperature_c": 28.0,
+          "humidity_pct": 63,
+          "leaf_wetness_min": 0,
+          "source": "mock"
+        },
+        {
+          "record_id": "w-3",
+          "observed_at": "2026-09-25T06:00:00",
+          "geo": {
+            "lat": 19.99,
+            "lon": 73.85
+          },
+          "temperature_c": 28.0,
+          "humidity_pct": 66,
+          "leaf_wetness_min": 0,
+          "source": "mock"
+        },
+        {
+          "record_id": "w-4",
+          "observed_at": "2026-09-25T06:00:00",
+          "geo": {
+            "lat": 19.99,
+            "lon": 73.85
+          },
+          "temperature_c": 28.0,
+          "humidity_pct": 69,
+          "leaf_wetness_min": 0,
+          "source": "mock"
+        },
+        {
+          "record_id": "w-5",
+          "observed_at": "2026-09-25T06:00:00",
+          "geo": {
+            "lat": 19.99,
+            "lon": 73.85
+          },
+          "temperature_c": 28.0,
+          "humidity_pct": 72,
+          "leaf_wetness_min": 30,
+          "source": "mock"
+        }
+      ],
+      "disease_pressure": {
+        "Early Blight": 0.42592060499999995
+      },
+      "soil_moisture_proxy": 0.72,
+      "last_risk_assessment_id": "5333830af92046cebfbdad505b947c28",
+      "source": "mock"
+    },
+    {
+      "field_id": "f1",
+      "geo": {
+        "lat": 19.99,
+        "lon": 73.85
+      },
+      "crop": "tomato",
+      "crop_stage": "flowering",
+      "state_timestamp": "2026-09-25T06:00:00",
+      "weather_window": [
+        {
+          "record_id": "w-2",
+          "observed_at": "2026-09-25T06:00:00",
+          "geo": {
+            "lat": 19.99,
+            "lon": 73.85
+          },
+          "temperature_c": 28.0,
+          "humidity_pct": 63,
+          "leaf_wetness_min": 0,
+          "source": "mock"
+        },
+        {
+          "record_id": "w-3",
+          "observed_at": "2026-09-25T06:00:00",
+          "geo": {
+            "lat": 19.99,
+            "lon": 73.85
+          },
+          "temperature_c": 28.0,
+          "humidity_pct": 66,
+          "leaf_wetness_min": 0,
+          "source": "mock"
+        },
+        {
+          "record_id": "w-4",
+          "observed_at": "2026-09-25T06:00:00",
+          "geo": {
+            "lat": 19.99,
+            "lon": 73.85
+          },
+          "temperature_c": 28.0,
+          "humidity_pct": 69,
+          "leaf_wetness_min": 0,
+          "source": "mock"
+        },
+        {
+          "record_id": "w-5",
+          "observed_at": "2026-09-25T06:00:00",
+          "geo": {
+            "lat": 19.99,
+            "lon": 73.85
+          },
+          "temperature_c": 28.0,
+          "humidity_pct": 72,
+          "leaf_wetness_min": 30,
+          "source": "mock"
+        },
+        {
+          "record_id": "w-6",
+          "observed_at": "2026-09-25T06:00:00",
+          "geo": {
+            "lat": 19.99,
+            "lon": 73.85
+          },
+          "temperature_c": 28.0,
+          "humidity_pct": 75,
+          "leaf_wetness_min": 30,
+          "source": "mock"
+        }
+      ],
+      "disease_pressure": {
+        "Early Blight": 0.4604444234999999
+      },
+      "soil_moisture_proxy": 0.75,
+      "last_risk_assessment_id": "45b2cd17352844689d5c115755ad092e",
+      "source": "mock"
+    },
+    {
+      "field_id": "f1",
+      "geo": {
+        "lat": 19.99,
+        "lon": 73.85
+      },
+      "crop": "tomato",
+      "crop_stage": "flowering",
+      "state_timestamp": "2026-09-25T06:00:00",
+      "weather_window": [
+        {
+          "record_id": "w-3",
+          "observed_at": "2026-09-25T06:00:00",
+          "geo": {
+            "lat": 19.99,
+            "lon": 73.85
+          },
+          "temperature_c": 28.0,
+          "humidity_pct": 66,
+          "leaf_wetness_min": 0,
+          "source": "mock"
+        },
+        {
+          "record_id": "w-4",
+          "observed_at": "2026-09-25T06:00:00",
+          "geo": {
+            "lat": 19.99,
+            "lon": 73.85
+          },
+          "temperature_c": 28.0,
+          "humidity_pct": 69,
+          "leaf_wetness_min": 0,
+          "source": "mock"
+        },
+        {
+          "record_id": "w-5",
+          "observed_at": "2026-09-25T06:00:00",
+          "geo": {
+            "lat": 19.99,
+            "lon": 73.85
+          },
+          "temperature_c": 28.0,
+          "humidity_pct": 72,
+          "leaf_wetness_min": 30,
+          "source": "mock"
+        },
+        {
+          "record_id": "w-6",
+          "observed_at": "2026-09-25T06:00:00",
+          "geo": {
+            "lat": 19.99,
+            "lon": 73.85
+          },
+          "temperature_c": 28.0,
+          "humidity_pct": 75,
+          "leaf_wetness_min": 30,
+          "source": "mock"
+        },
+        {
+          "record_id": "w-7",
+          "observed_at": "2026-09-25T06:00:00",
+          "geo": {
+            "lat": 19.99,
+            "lon": 73.85
+          },
+          "temperature_c": 28.0,
+          "humidity_pct": 78,
+          "leaf_wetness_min": 30,
+          "source": "mock"
+        }
+      ],
+      "disease_pressure": {
+        "Early Blight": 0.48686109645
+      },
+      "soil_moisture_proxy": 0.78,
+      "last_risk_assessment_id": "5a8cca830ccc44d2b34eaa92f7751be9",
+      "source": "mock"
+    },
+    {
+      "field_id": "f1",
+      "geo": {
+        "lat": 19.99,
+        "lon": 73.85
+      },
+      "crop": "tomato",
+      "crop_stage": "fruiting",
+      "state_timestamp": "2026-09-25T06:00:00",
+      "weather_window": [
+        {
+          "record_id": "w-4",
+          "observed_at": "2026-09-25T06:00:00",
+          "geo": {
+            "lat": 19.99,
+            "lon": 73.85
+          },
+          "temperature_c": 28.0,
+          "humidity_pct": 69,
+          "leaf_wetness_min": 0,
+          "source": "mock"
+        },
+        {
+          "record_id": "w-5",
+          "observed_at": "2026-09-25T06:00:00",
+          "geo": {
+            "lat": 19.99,
+            "lon": 73.85
+          },
+          "temperature_c": 28.0,
+          "humidity_pct": 72,
+          "leaf_wetness_min": 30,
+          "source": "mock"
+        },
+        {
+          "record_id": "w-6",
+          "observed_at": "2026-09-25T06:00:00",
+          "geo": {
+            "lat": 19.99,
+            "lon": 73.85
+          },
+          "temperature_c": 28.0,
+          "humidity_pct": 75,
+          "leaf_wetness_min": 30,
+          "source": "mock"
+        },
+        {
+          "record_id": "w-7",
+          "observed_at": "2026-09-25T06:00:00",
+          "geo": {
+            "lat": 19.99,
+            "lon": 73.85
+          },
+          "temperature_c": 28.0,
+          "humidity_pct": 78,
+          "leaf_wetness_min": 30,
+          "source": "mock"
+        },
+        {
+          "record_id": "w-8",
+          "observed_at": "2026-09-25T06:00:00",
+          "geo": {
+            "lat": 19.99,
+            "lon": 73.85
+          },
+          "temperature_c": 28.0,
+          "humidity_pct": 81,
+          "leaf_wetness_min": 30,
+          "source": "mock"
+        }
+      ],
+      "disease_pressure": {
+        "Early Blight": 0.516602767515
+      },
+      "soil_moisture_proxy": 0.81,
+      "last_risk_assessment_id": "13bd8a16a10c4c099bd101efc660265b",
+      "source": "mock"
+    },
+    {
+      "field_id": "f1",
+      "geo": {
+        "lat": 19.99,
+        "lon": 73.85
+      },
+      "crop": "tomato",
+      "crop_stage": "fruiting",
+      "state_timestamp": "2026-09-25T06:00:00",
+      "weather_window": [
+        {
+          "record_id": "w-5",
+          "observed_at": "2026-09-25T06:00:00",
+          "geo": {
+            "lat": 19.99,
+            "lon": 73.85
+          },
+          "temperature_c": 28.0,
+          "humidity_pct": 72,
+          "leaf_wetness_min": 30,
+          "source": "mock"
+        },
+        {
+          "record_id": "w-6",
+          "observed_at": "2026-09-25T06:00:00",
+          "geo": {
+            "lat": 19.99,
+            "lon": 73.85
+          },
+          "temperature_c": 28.0,
+          "humidity_pct": 75,
+          "leaf_wetness_min": 30,
+          "source": "mock"
+        },
+        {
+          "record_id": "w-7",
+          "observed_at": "2026-09-25T06:00:00",
+          "geo": {
+            "lat": 19.99,
+            "lon": 73.85
+          },
+          "temperature_c": 28.0,
+          "humidity_pct": 78,
+          "leaf_wetness_min": 30,
+          "source": "mock"
+        },
+        {
+          "record_id": "w-8",
+          "observed_at": "2026-09-25T06:00:00",
+          "geo": {
+            "lat": 19.99,
+            "lon": 73.85
+          },
+          "temperature_c": 28.0,
+          "humidity_pct": 81,
+          "leaf_wetness_min": 30,
+          "source": "mock"
+        },
+        {
+          "record_id": "w-9",
+          "observed_at": "2026-09-25T06:00:00",
+          "geo": {
+            "lat": 19.99,
+            "lon": 73.85
+          },
+          "temperature_c": 28.0,
+          "humidity_pct": 84,
+          "leaf_wetness_min": 30,
+          "source": "mock"
+        }
+      ],
+      "disease_pressure": {
+        "Early Blight": 0.5396719372605
+      },
+      "soil_moisture_proxy": 0.84,
+      "last_risk_assessment_id": "12e7b6c0675f4a78adf8d763e3d76c67",
+      "source": "mock"
+    },
+    {
+      "field_id": "f1",
+      "geo": {
+        "lat": 19.99,
+        "lon": 73.85
+      },
+      "crop": "tomato",
+      "crop_stage": "fruiting",
+      "state_timestamp": "2026-09-25T06:00:00",
+      "weather_window": [
+        {
+          "record_id": "w-6",
+          "observed_at": "2026-09-25T06:00:00",
+          "geo": {
+            "lat": 19.99,
+            "lon": 73.85
+          },
+          "temperature_c": 28.0,
+          "humidity_pct": 75,
+          "leaf_wetness_min": 30,
+          "source": "mock"
+        },
+        {
+          "record_id": "w-7",
+          "observed_at": "2026-09-25T06:00:00",
+          "geo": {
+            "lat": 19.99,
+            "lon": 73.85
+          },
+          "temperature_c": 28.0,
+          "humidity_pct": 78,
+          "leaf_wetness_min": 30,
+          "source": "mock"
+        },
+        {
+          "record_id": "w-8",
+          "observed_at": "2026-09-25T06:00:00",
+          "geo": {
+            "lat": 19.99,
+            "lon": 73.85
+          },
+          "temperature_c": 28.0,
+          "humidity_pct": 81,
+          "leaf_wetness_min": 30,
+          "source": "mock"
+        },
+        {
+          "record_id": "w-9",
+          "observed_at": "2026-09-25T06:00:00",
+          "geo": {
+            "lat": 19.99,
+            "lon": 73.85
+          },
+          "temperature_c": 28.0,
+          "humidity_pct": 84,
+          "leaf_wetness_min": 30,
+          "source": "mock"
+        },
+        {
+          "record_id": "w-10",
+          "observed_at": "2026-09-25T06:00:00",
+          "geo": {
+            "lat": 19.99,
+            "lon": 73.85
+          },
+          "temperature_c": 28.0,
+          "humidity_pct": 87,
+          "leaf_wetness_min": 30,
+          "source": "mock"
+        }
+      ],
+      "disease_pressure": {
+        "Early Blight": 0.55807035608235
+      },
+      "soil_moisture_proxy": 0.87,
+      "last_risk_assessment_id": "1c2f6e939e0748f087d40f87ac8b0194",
+      "source": "mock"
+    },
+    {
+      "field_id": "f1",
+      "geo": {
+        "lat": 19.99,
+        "lon": 73.85
+      },
+      "crop": "tomato",
+      "crop_stage": "fruiting",
+      "state_timestamp": "2026-09-25T06:00:00",
+      "weather_window": [
+        {
+          "record_id": "w-7",
+          "observed_at": "2026-09-25T06:00:00",
+          "geo": {
+            "lat": 19.99,
+            "lon": 73.85
+          },
+          "temperature_c": 28.0,
+          "humidity_pct": 78,
+          "leaf_wetness_min": 30,
+          "source": "mock"
+        },
+        {
+          "record_id": "w-8",
+          "observed_at": "2026-09-25T06:00:00",
+          "geo": {
+            "lat": 19.99,
+            "lon": 73.85
+          },
+          "temperature_c": 28.0,
+          "humidity_pct": 81,
+          "leaf_wetness_min": 30,
+          "source": "mock"
+        },
+        {
+          "record_id": "w-9",
+          "observed_at": "2026-09-25T06:00:00",
+          "geo": {
+            "lat": 19.99,
+            "lon": 73.85
+          },
+          "temperature_c": 28.0,
+          "humidity_pct": 84,
+          "leaf_wetness_min": 30,
+          "source": "mock"
+        },
+        {
+          "record_id": "w-10",
+          "observed_at": "2026-09-25T06:00:00",
+          "geo": {
+            "lat": 19.99,
+            "lon": 73.85
+          },
+          "temperature_c": 28.0,
+          "humidity_pct": 87,
+          "leaf_wetness_min": 30,
+          "source": "mock"
+        },
+        {
+          "record_id": "w-11",
+          "observed_at": "2026-09-25T06:00:00",
+          "geo": {
+            "lat": 19.99,
+            "lon": 73.85
+          },
+          "temperature_c": 28.0,
+          "humidity_pct": 90,
+          "leaf_wetness_min": 30,
+          "source": "mock"
+        }
+      ],
+      "disease_pressure": {
+        "Early Blight": 0.573199249257645
+      },
+      "soil_moisture_proxy": 0.9,
+      "last_risk_assessment_id": "83945895ac2644e6bcfbc24e7afc0d0d",
+      "source": "mock"
+    },
+    {
+      "field_id": "f1",
+      "geo": {
+        "lat": 19.99,
+        "lon": 73.85
+      },
+      "crop": "tomato",
+      "crop_stage": "fruiting",
+      "state_timestamp": "2026-09-25T06:00:00",
+      "weather_window": [
+        {
+          "record_id": "w-8",
+          "observed_at": "2026-09-25T06:00:00",
+          "geo": {
+            "lat": 19.99,
+            "lon": 73.85
+          },
+          "temperature_c": 28.0,
+          "humidity_pct": 81,
+          "leaf_wetness_min": 30,
+          "source": "mock"
+        },
+        {
+          "record_id": "w-9",
+          "observed_at": "2026-09-25T06:00:00",
+          "geo": {
+            "lat": 19.99,
+            "lon": 73.85
+          },
+          "temperature_c": 28.0,
+          "humidity_pct": 84,
+          "leaf_wetness_min": 30,
+          "source": "mock"
+        },
+        {
+          "record_id": "w-10",
+          "observed_at": "2026-09-25T06:00:00",
+          "geo": {
+            "lat": 19.99,
+            "lon": 73.85
+          },
+          "temperature_c": 28.0,
+          "humidity_pct": 87,
+          "leaf_wetness_min": 30,
+          "source": "mock"
+        },
+        {
+          "record_id": "w-11",
+          "observed_at": "2026-09-25T06:00:00",
+          "geo": {
+            "lat": 19.99,
+            "lon": 73.85
+          },
+          "temperature_c": 28.0,
+          "humidity_pct": 90,
+          "leaf_wetness_min": 30,
+          "source": "mock"
+        },
+        {
+          "record_id": "w-12",
+          "observed_at": "2026-09-25T06:00:00",
+          "geo": {
+            "lat": 19.99,
+            "lon": 73.85
+          },
+          "temperature_c": 28.0,
+          "humidity_pct": 93,
+          "leaf_wetness_min": 30,
+          "source": "mock"
+        }
+      ],
+      "disease_pressure": {
+        "Early Blight": 0.5860394744803514
+      },
+      "soil_moisture_proxy": 0.93,
+      "last_risk_assessment_id": "2dfdd46844d2489c90c1fb9589f95ea0",
+      "source": "mock"
+    }
+  ]
+}

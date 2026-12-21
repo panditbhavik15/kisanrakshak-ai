@@ -1,0 +1,6 @@
+Scenario: blight_onset_twin (illustrative, synthetic)
+Timesteps: 12 (illustrative, synthetic)
+Timesteps with >=1 rule fired: 9 (illustrative)
+Rule frequency counts: {'rust_stage_warm': 9, 'blight_all_three': 8, 'blight_humidity_stage': 8, 'blight_humidity_wetness': 8, 'blight_leaf_wetness': 8, 'rust_warm_humidity': 8, 'pressure_from_assessment': 5} (illustrative)
+Top-5 rules by frequency: [('rust_stage_warm', 9), ('blight_all_three', 8), ('blight_humidity_stage', 8), ('blight_humidity_wetness', 8), ('blight_leaf_wetness', 8)] (illustrative)
+Timesteps with zero matched rules: [1, 2, 3] (illustrative)

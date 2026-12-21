@@ -1,0 +1,533 @@
+name: ambiguous_explanation
+description: 'Illustrative synthetic scenario: conflicting signals.'
+omitted: []
+timesteps:
+- t: 1
+  # purpose: conflicting signals
+  synthetic_truth: false
+  records:
+    leaf_image:
+      record_id: li-1
+      image_ref: mock://leaf/1.jpg
+      crop: tomato
+      captured_at: '2026-09-25T10:00:00'
+      geo:
+        lat: 19.99
+        lon: 73.85
+      device_id: dev-1
+      source: mock
+    pest_trap:
+      record_id: pt-1
+      trap_id: trap-1
+      counts_by_species:
+        whitefly: 10
+      captured_at: '2026-09-25T09:00:00'
+      geo:
+        lat: 19.99
+        lon: 73.85
+      source: mock
+    outbreak:
+      record_id: ob-1
+      region: Nashik
+      disease_or_pest: Early Blight
+      date_range:
+      - '2026-09-01'
+      - '2026-09-30'
+      severity: medium
+      source: mock
+    crop_stage:
+      record_id: cs-1
+      crop: tomato
+      stage: vegetative
+      sowing_date: '2026-07-14'
+      geo:
+        lat: 19.99
+        lon: 73.85
+      source: mock
+    weather:
+      record_id: w-1
+      observed_at: '2026-09-25T06:00:00'
+      geo:
+        lat: 19.99
+        lon: 73.85
+      temperature_c: 28.0
+      humidity_pct: 50
+      leaf_wetness_min: 30
+      source: mock
+
+- t: 2
+  # purpose: conflicting signals
+  synthetic_truth: false
+  records:
+    leaf_image:
+      record_id: li-2
+      image_ref: mock://leaf/2.jpg
+      crop: tomato
+      captured_at: '2026-09-25T10:00:00'
+      geo:
+        lat: 19.99
+        lon: 73.85
+      device_id: dev-1
+      source: mock
+    pest_trap:
+      record_id: pt-2
+      trap_id: trap-1
+      counts_by_species:
+        whitefly: 10
+      captured_at: '2026-09-25T09:00:00'
+      geo:
+        lat: 19.99
+        lon: 73.85
+      source: mock
+    outbreak:
+      record_id: ob-2
+      region: Nashik
+      disease_or_pest: Early Blight
+      date_range:
+      - '2026-09-01'
+      - '2026-09-30'
+      severity: medium
+      source: mock
+    crop_stage:
+      record_id: cs-2
+      crop: tomato
+      stage: vegetative
+      sowing_date: '2026-07-14'
+      geo:
+        lat: 19.99
+        lon: 73.85
+      source: mock
+    weather:
+      record_id: w-2
+      observed_at: '2026-09-25T06:00:00'
+      geo:
+        lat: 19.99
+        lon: 73.85
+      temperature_c: 28.0
+      humidity_pct: 50
+      leaf_wetness_min: 30
+      source: mock
+
+- t: 3
+  # purpose: conflicting signals
+  synthetic_truth: false
+  records:
+    leaf_image:
+      record_id: li-3
+      image_ref: mock://leaf/3.jpg
+      crop: tomato
+      captured_at: '2026-09-25T10:00:00'
+      geo:
+        lat: 19.99
+        lon: 73.85
+      device_id: dev-1
+      source: mock
+    pest_trap:
+      record_id: pt-3
+      trap_id: trap-1
+      counts_by_species:
+        whitefly: 10
+      captured_at: '2026-09-25T09:00:00'
+      geo:
+        lat: 19.99
+        lon: 73.85
+      source: mock
+    outbreak:
+      record_id: ob-3
+      region: Nashik
+      disease_or_pest: Early Blight
+      date_range:
+      - '2026-09-01'
+      - '2026-09-30'
+      severity: medium
+      source: mock
+    crop_stage:
+      record_id: cs-3
+      crop: tomato
+      stage: vegetative
+      sowing_date: '2026-07-14'
+      geo:
+        lat: 19.99
+        lon: 73.85
+      source: mock
+    weather:
+      record_id: w-3
+      observed_at: '2026-09-25T06:00:00'
+      geo:
+        lat: 19.99
+        lon: 73.85
+      temperature_c: 28.0
+      humidity_pct: 50
+      leaf_wetness_min: 30
+      source: mock
+
+- t: 4
+  # purpose: conflicting signals
+  synthetic_truth: false
+  records:
+    leaf_image:
+      record_id: li-4
+      image_ref: mock://leaf/4.jpg
+      crop: tomato
+      captured_at: '2026-09-25T10:00:00'
+      geo:
+        lat: 19.99
+        lon: 73.85
+      device_id: dev-1
+      source: mock
+    pest_trap:
+      record_id: pt-4
+      trap_id: trap-1
+      counts_by_species:
+        whitefly: 10
+      captured_at: '2026-09-25T09:00:00'
+      geo:
+        lat: 19.99
+        lon: 73.85
+      source: mock
+    outbreak:
+      record_id: ob-4
+      region: Nashik
+      disease_or_pest: Early Blight
+      date_range:
+      - '2026-09-01'
+      - '2026-09-30'
+      severity: medium
+      source: mock
+    crop_stage:
+      record_id: cs-4
+      crop: tomato
+      stage: flowering
+      sowing_date: '2026-07-14'
+      geo:
+        lat: 19.99
+        lon: 73.85
+      source: mock
+    weather:
+      record_id: w-4
+      observed_at: '2026-09-25T06:00:00'
+      geo:
+        lat: 19.99
+        lon: 73.85
+      temperature_c: 28.0
+      humidity_pct: 85
+      leaf_wetness_min: 0
+      source: mock
+
+- t: 5
+  # purpose: conflicting signals
+  synthetic_truth: false
+  records:
+    leaf_image:
+      record_id: li-5
+      image_ref: mock://leaf/5.jpg
+      crop: tomato
+      captured_at: '2026-09-25T10:00:00'
+      geo:
+        lat: 19.99
+        lon: 73.85
+      device_id: dev-1
+      source: mock
+    pest_trap:
+      record_id: pt-5
+      trap_id: trap-1
+      counts_by_species:
+        whitefly: 10
+      captured_at: '2026-09-25T09:00:00'
+      geo:
+        lat: 19.99
+        lon: 73.85
+      source: mock
+    outbreak:
+      record_id: ob-5
+      region: Nashik
+      disease_or_pest: Early Blight
+      date_range:
+      - '2026-09-01'
+      - '2026-09-30'
+      severity: medium
+      source: mock
+    crop_stage:
+      record_id: cs-5
+      crop: tomato
+      stage: flowering
+      sowing_date: '2026-07-14'
+      geo:
+        lat: 19.99
+        lon: 73.85
+      source: mock
+    weather:
+      record_id: w-5
+      observed_at: '2026-09-25T06:00:00'
+      geo:
+        lat: 19.99
+        lon: 73.85
+      temperature_c: 28.0
+      humidity_pct: 85
+      leaf_wetness_min: 0
+      source: mock
+
+- t: 6
+  # purpose: conflicting signals
+  synthetic_truth: true
+  records:
+    leaf_image:
+      record_id: li-6
+      image_ref: mock://leaf/6.jpg
+      crop: tomato
+      captured_at: '2026-09-25T10:00:00'
+      geo:
+        lat: 19.99
+        lon: 73.85
+      device_id: dev-1
+      source: mock
+    pest_trap:
+      record_id: pt-6
+      trap_id: trap-1
+      counts_by_species:
+        whitefly: 10
+      captured_at: '2026-09-25T09:00:00'
+      geo:
+        lat: 19.99
+        lon: 73.85
+      source: mock
+    outbreak:
+      record_id: ob-6
+      region: Nashik
+      disease_or_pest: Early Blight
+      date_range:
+      - '2026-09-01'
+      - '2026-09-30'
+      severity: medium
+      source: mock
+    crop_stage:
+      record_id: cs-6
+      crop: tomato
+      stage: flowering
+      sowing_date: '2026-07-14'
+      geo:
+        lat: 19.99
+        lon: 73.85
+      source: mock
+    weather:
+      record_id: w-6
+      observed_at: '2026-09-25T06:00:00'
+      geo:
+        lat: 19.99
+        lon: 73.85
+      temperature_c: 28.0
+      humidity_pct: 85
+      leaf_wetness_min: 0
+      source: mock
+
+- t: 7
+  # purpose: conflicting signals
+  synthetic_truth: true
+  records:
+    leaf_image:
+      record_id: li-7
+      image_ref: mock://leaf/7.jpg
+      crop: tomato
+      captured_at: '2026-09-25T10:00:00'
+      geo:
+        lat: 19.99
+        lon: 73.85
+      device_id: dev-1
+      source: mock
+    pest_trap:
+      record_id: pt-7
+      trap_id: trap-1
+      counts_by_species:
+        whitefly: 10
+      captured_at: '2026-09-25T09:00:00'
+      geo:
+        lat: 19.99
+        lon: 73.85
+      source: mock
+    outbreak:
+      record_id: ob-7
+      region: Nashik
+      disease_or_pest: Early Blight
+      date_range:
+      - '2026-09-01'
+      - '2026-09-30'
+      severity: medium
+      source: mock
+    crop_stage:
+      record_id: cs-7
+      crop: tomato
+      stage: fruiting
+      sowing_date: '2026-07-14'
+      geo:
+        lat: 19.99
+        lon: 73.85
+      source: mock
+    weather:
+      record_id: w-7
+      observed_at: '2026-09-25T06:00:00'
+      geo:
+        lat: 19.99
+        lon: 73.85
+      temperature_c: 28.0
+      humidity_pct: 75
+      leaf_wetness_min: 0
+      source: mock
+
+- t: 8
+  # purpose: conflicting signals
+  synthetic_truth: true
+  records:
+    leaf_image:
+      record_id: li-8
+      image_ref: mock://leaf/8.jpg
+      crop: tomato
+      captured_at: '2026-09-25T10:00:00'
+      geo:
+        lat: 19.99
+        lon: 73.85
+      device_id: dev-1
+      source: mock
+    pest_trap:
+      record_id: pt-8
+      trap_id: trap-1
+      counts_by_species:
+        whitefly: 10
+      captured_at: '2026-09-25T09:00:00'
+      geo:
+        lat: 19.99
+        lon: 73.85
+      source: mock
+    outbreak:
+      record_id: ob-8
+      region: Nashik
+      disease_or_pest: Early Blight
+      date_range:
+      - '2026-09-01'
+      - '2026-09-30'
+      severity: medium
+      source: mock
+    crop_stage:
+      record_id: cs-8
+      crop: tomato
+      stage: fruiting
+      sowing_date: '2026-07-14'
+      geo:
+        lat: 19.99
+        lon: 73.85
+      source: mock
+    weather:
+      record_id: w-8
+      observed_at: '2026-09-25T06:00:00'
+      geo:
+        lat: 19.99
+        lon: 73.85
+      temperature_c: 28.0
+      humidity_pct: 75
+      leaf_wetness_min: 0
+      source: mock
+
+- t: 9
+  # purpose: conflicting signals
+  synthetic_truth: true
+  records:
+    leaf_image:
+      record_id: li-9
+      image_ref: mock://leaf/9.jpg
+      crop: tomato
+      captured_at: '2026-09-25T10:00:00'
+      geo:
+        lat: 19.99
+        lon: 73.85
+      device_id: dev-1
+      source: mock
+    pest_trap:
+      record_id: pt-9
+      trap_id: trap-1
+      counts_by_species:
+        whitefly: 10
+      captured_at: '2026-09-25T09:00:00'
+      geo:
+        lat: 19.99
+        lon: 73.85
+      source: mock
+    outbreak:
+      record_id: ob-9
+      region: Nashik
+      disease_or_pest: Early Blight
+      date_range:
+      - '2026-09-01'
+      - '2026-09-30'
+      severity: medium
+      source: mock
+    crop_stage:
+      record_id: cs-9
+      crop: tomato
+      stage: fruiting
+      sowing_date: '2026-07-14'
+      geo:
+        lat: 19.99
+        lon: 73.85
+      source: mock
+    weather:
+      record_id: w-9
+      observed_at: '2026-09-25T06:00:00'
+      geo:
+        lat: 19.99
+        lon: 73.85
+      temperature_c: 28.0
+      humidity_pct: 75
+      leaf_wetness_min: 0
+      source: mock
+
+- t: 10
+  # purpose: conflicting signals
+  synthetic_truth: true
+  records:
+    leaf_image:
+      record_id: li-10
+      image_ref: mock://leaf/10.jpg
+      crop: tomato
+      captured_at: '2026-09-25T10:00:00'
+      geo:
+        lat: 19.99
+        lon: 73.85
+      device_id: dev-1
+      source: mock
+    pest_trap:
+      record_id: pt-10
+      trap_id: trap-1
+      counts_by_species:
+        whitefly: 10
+      captured_at: '2026-09-25T09:00:00'
+      geo:
+        lat: 19.99
+        lon: 73.85
+      source: mock
+    outbreak:
+      record_id: ob-10
+      region: Nashik
+      disease_or_pest: Early Blight
+      date_range:
+      - '2026-09-01'
+      - '2026-09-30'
+      severity: medium
+      source: mock
+    crop_stage:
+      record_id: cs-10
+      crop: tomato
+      stage: fruiting
+      sowing_date: '2026-07-14'
+      geo:
+        lat: 19.99
+        lon: 73.85
+      source: mock
+    weather:
+      record_id: w-10
+      observed_at: '2026-09-25T06:00:00'
+      geo:
+        lat: 19.99
+        lon: 73.85
+      temperature_c: 28.0
+      humidity_pct: 75
+      leaf_wetness_min: 0
+      source: mock

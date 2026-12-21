@@ -1,0 +1,9 @@
+# TODO: fill in before submission
+cff-version: 1.2.0
+message: "If you use this software, please cite it."
+title: "KisanRakshak AI"
+authors:
+  - family-names: "TODO"
+    given-names: "TODO"
+license: "AGPL-3.0"
+repository-code: "https://github.com/panditbhavik15/kisanrakshak-ai"

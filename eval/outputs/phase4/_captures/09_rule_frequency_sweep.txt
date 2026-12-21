@@ -1,0 +1,2 @@
+Wrote 42 rows to eval/outputs/phase4\sweeps\rule_frequency_sweep.csv
+exit=0

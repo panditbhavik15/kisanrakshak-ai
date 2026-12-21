@@ -1,0 +1,41 @@
+# ILLUSTRATIVE RULESET. Every rule must carry a real citation. Rules
+# without citations are rejected at load time. This graph is a design
+# artifact for Paper P5, not a validated causal model.
+
+rules:
+  - rule_id: blight_humidity_stage
+    antecedents: [high_humidity, susceptible_stage]
+    consequent: high_blight_pressure
+    citation: "Agrios GN. 2005. Plant Pathology. 5th ed. Elsevier."
+    severity: high
+    notes: "High humidity during susceptible stages favors blight."
+  - rule_id: blight_leaf_wetness
+    antecedents: [leaf_wetness_high, susceptible_stage]
+    consequent: high_blight_pressure
+    citation: "Agrios GN. 2005. Plant Pathology. 5th ed. Elsevier."
+    severity: high
+  - rule_id: rust_warm_humidity
+    antecedents: [high_temp, high_humidity]
+    consequent: high_rust_pressure
+    citation: "Strange RN, Scott PR. 2005. Plant Disease: A Threat to Global Food Security. Annual Review of Phytopathology 43:83-116."
+    severity: medium
+  - rule_id: pressure_from_assessment
+    antecedents: [high_disease_pressure]
+    consequent: high_blight_pressure
+    citation: "Strange RN, Scott PR. 2005. Plant Disease: A Threat to Global Food Security. Annual Review of Phytopathology 43:83-116."
+    severity: medium
+  - rule_id: blight_humidity_wetness
+    antecedents: [high_humidity, leaf_wetness_high]
+    consequent: high_blight_pressure
+    citation: "Agrios GN. 2005. Plant Pathology. 5th ed. Elsevier."
+    severity: high
+  - rule_id: rust_stage_warm
+    antecedents: [susceptible_stage, high_temp]
+    consequent: high_rust_pressure
+    citation: "Agrios GN. 2005. Plant Pathology. 5th ed. Elsevier."
+    severity: medium
+  - rule_id: blight_all_three
+    antecedents: [high_humidity, leaf_wetness_high, susceptible_stage]
+    consequent: high_blight_pressure
+    citation: "Agrios GN. 2005. Plant Pathology. 5th ed. Elsevier."
+    severity: high

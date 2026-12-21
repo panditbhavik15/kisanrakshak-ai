@@ -1,0 +1,122 @@
+{
+  "NOTE": "illustrative, synthetic",
+  "scenario": "ambiguous_explanation",
+  "metadata": {
+    "timestep_count": 10,
+    "weather_window": 5,
+    "rules_path": "twin/rules.yaml"
+  },
+  "explanations": [
+    {
+      "assessment_id": "988db83c314a4217b0232c24c03dbf8e",
+      "rule_ids_fired": [],
+      "top_factor": "",
+      "top_contribution": 0.0,
+      "narrative": "no causal rule matched the current state; explanation unavailable"
+    },
+    {
+      "assessment_id": "5f682cff08284839a706590542529547",
+      "rule_ids_fired": [],
+      "top_factor": "",
+      "top_contribution": 0.0,
+      "narrative": "no causal rule matched the current state; explanation unavailable"
+    },
+    {
+      "assessment_id": "54f3170697854948999d823aeb648854",
+      "rule_ids_fired": [],
+      "top_factor": "",
+      "top_contribution": 0.0,
+      "narrative": "no causal rule matched the current state; explanation unavailable"
+    },
+    {
+      "assessment_id": "4923acfb5939401fae22ca542401b410",
+      "rule_ids_fired": [
+        "blight_all_three",
+        "blight_humidity_stage",
+        "blight_humidity_wetness",
+        "blight_leaf_wetness",
+        "rust_stage_warm",
+        "rust_warm_humidity"
+      ],
+      "top_factor": "high_blight_pressure",
+      "top_contribution": 1.0,
+      "narrative": "Top contributing factor: high_blight_pressure (rule blight_all_three, contribution 1.00)."
+    },
+    {
+      "assessment_id": "1fda89b2320c4506b9042792144339a1",
+      "rule_ids_fired": [
+        "blight_all_three",
+        "blight_humidity_stage",
+        "blight_humidity_wetness",
+        "blight_leaf_wetness",
+        "rust_stage_warm",
+        "rust_warm_humidity"
+      ],
+      "top_factor": "high_blight_pressure",
+      "top_contribution": 1.0,
+      "narrative": "Top contributing factor: high_blight_pressure (rule blight_all_three, contribution 1.00)."
+    },
+    {
+      "assessment_id": "e4a665b466044bbc819fe2f3461c487d",
+      "rule_ids_fired": [
+        "blight_all_three",
+        "blight_humidity_stage",
+        "blight_humidity_wetness",
+        "blight_leaf_wetness",
+        "rust_stage_warm",
+        "rust_warm_humidity"
+      ],
+      "top_factor": "high_blight_pressure",
+      "top_contribution": 1.0,
+      "narrative": "Top contributing factor: high_blight_pressure (rule blight_all_three, contribution 1.00)."
+    },
+    {
+      "assessment_id": "28b0282f233f4b089a3703071553b835",
+      "rule_ids_fired": [
+        "blight_humidity_stage",
+        "pressure_from_assessment",
+        "rust_stage_warm",
+        "rust_warm_humidity"
+      ],
+      "top_factor": "high_blight_pressure",
+      "top_contribution": 1.0,
+      "narrative": "Top contributing factor: high_blight_pressure (rule blight_humidity_stage, contribution 1.00)."
+    },
+    {
+      "assessment_id": "fecdba45b82247fa9d6b24b2b8cb66f4",
+      "rule_ids_fired": [
+        "blight_humidity_stage",
+        "pressure_from_assessment",
+        "rust_stage_warm",
+        "rust_warm_humidity"
+      ],
+      "top_factor": "high_blight_pressure",
+      "top_contribution": 1.0,
+      "narrative": "Top contributing factor: high_blight_pressure (rule blight_humidity_stage, contribution 1.00)."
+    },
+    {
+      "assessment_id": "3eb51ddce02749a9964fb90411896a26",
+      "rule_ids_fired": [
+        "blight_humidity_stage",
+        "pressure_from_assessment",
+        "rust_stage_warm",
+        "rust_warm_humidity"
+      ],
+      "top_factor": "high_blight_pressure",
+      "top_contribution": 1.0,
+      "narrative": "Top contributing factor: high_blight_pressure (rule blight_humidity_stage, contribution 1.00)."
+    },
+    {
+      "assessment_id": "dcfe961b68f1424c9c95d78acce0ca9c",
+      "rule_ids_fired": [
+        "blight_humidity_stage",
+        "pressure_from_assessment",
+        "rust_stage_warm",
+        "rust_warm_humidity"
+      ],
+      "top_factor": "high_blight_pressure",
+      "top_contribution": 1.0,
+      "narrative": "Top contributing factor: high_blight_pressure (rule blight_humidity_stage, contribution 1.00)."
+    }
+  ]
+}
