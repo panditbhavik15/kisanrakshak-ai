@@ -1,0 +1,19 @@
+scenario,threshold,window_size,max_reviews_per_window,timestep_count,escalation_count,escalation_rate,reason_breakdown,budget_utilization,ece_before,ece_after,source
+high_uncertainty_stream,0.5,100,20,20,0,0.0,{'ok': 20},0.0,0.0159,0.0106,illustrative_synthetic
+budget_constrained,0.5,100,20,30,0,0.0,{'ok': 30},0.0,0.038,0.0196,illustrative_synthetic
+high_uncertainty_stream,0.55,100,20,20,0,0.0,{'ok': 20},0.0,0.0159,0.0106,illustrative_synthetic
+budget_constrained,0.55,100,20,30,0,0.0,{'ok': 30},0.0,0.038,0.0196,illustrative_synthetic
+high_uncertainty_stream,0.6,100,20,20,0,0.0,{'ok': 20},0.0,0.0159,0.0106,illustrative_synthetic
+budget_constrained,0.6,100,20,30,0,0.0,{'ok': 30},0.0,0.038,0.0196,illustrative_synthetic
+high_uncertainty_stream,0.65,100,20,20,3,0.15,"{'ok': 17, 'low_confidence': 3}",0.15,0.0159,0.0106,illustrative_synthetic
+budget_constrained,0.65,100,20,30,20,0.6666666666666666,"{'low_confidence': 20, 'ok': 7, 'budget_exhausted': 3}",1.0,0.038,0.0196,illustrative_synthetic
+high_uncertainty_stream,0.7,100,20,20,15,0.75,"{'low_confidence': 15, 'ok': 5}",0.75,0.0159,0.0106,illustrative_synthetic
+budget_constrained,0.7,100,20,30,20,0.6666666666666666,"{'low_confidence': 20, 'ok': 7, 'budget_exhausted': 3}",1.0,0.038,0.0196,illustrative_synthetic
+high_uncertainty_stream,0.75,100,20,20,15,0.75,"{'low_confidence': 15, 'ok': 5}",0.75,0.0159,0.0106,illustrative_synthetic
+budget_constrained,0.75,100,20,30,20,0.6666666666666666,"{'low_confidence': 20, 'budget_exhausted': 10}",1.0,0.038,0.0196,illustrative_synthetic
+high_uncertainty_stream,0.8,100,20,20,20,1.0,{'low_confidence': 20},1.0,0.0159,0.0106,illustrative_synthetic
+budget_constrained,0.8,100,20,30,20,0.6666666666666666,"{'low_confidence': 20, 'budget_exhausted': 10}",1.0,0.038,0.0196,illustrative_synthetic
+high_uncertainty_stream,0.85,100,20,20,20,1.0,{'low_confidence': 20},1.0,0.0159,0.0106,illustrative_synthetic
+budget_constrained,0.85,100,20,30,20,0.6666666666666666,"{'low_confidence': 20, 'budget_exhausted': 10}",1.0,0.038,0.0196,illustrative_synthetic
+high_uncertainty_stream,0.9,100,20,20,20,1.0,{'low_confidence': 20},1.0,0.0159,0.0106,illustrative_synthetic
+budget_constrained,0.9,100,20,30,20,0.6666666666666666,"{'low_confidence': 20, 'budget_exhausted': 10}",1.0,0.038,0.0196,illustrative_synthetic

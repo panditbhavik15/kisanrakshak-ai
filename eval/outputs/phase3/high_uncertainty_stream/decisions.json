@@ -1,0 +1,193 @@
+{
+  "NOTE": "illustrative, synthetic",
+  "scenario": "high_uncertainty_stream",
+  "metadata": {
+    "timestep_count": 20,
+    "threshold": 0.75,
+    "window": 100,
+    "max_reviews": 20,
+    "fitted_T": 1.0800000000000007
+  },
+  "decisions": [
+    {
+      "assessment_id": "39ded5bde22f4061856af47863648f35",
+      "raw_confidence": 0.695,
+      "calibrated_confidence": 0.6819163627070487,
+      "threshold": 0.75,
+      "budget_remaining": 19,
+      "escalate": true,
+      "reason": "low_confidence"
+    },
+    {
+      "assessment_id": "bb0fb16457c54b54ba8ac81fe51c7010",
+      "raw_confidence": 0.695,
+      "calibrated_confidence": 0.6819163627070487,
+      "threshold": 0.75,
+      "budget_remaining": 18,
+      "escalate": true,
+      "reason": "low_confidence"
+    },
+    {
+      "assessment_id": "e8da40d0f8e343cd8607020b1e0cc604",
+      "raw_confidence": 0.695,
+      "calibrated_confidence": 0.6819163627070487,
+      "threshold": 0.75,
+      "budget_remaining": 17,
+      "escalate": true,
+      "reason": "low_confidence"
+    },
+    {
+      "assessment_id": "429a3e754ac24d3d8443d0da6c0a3312",
+      "raw_confidence": 0.8,
+      "calibrated_confidence": 0.7830629534897724,
+      "threshold": 0.75,
+      "budget_remaining": 17,
+      "escalate": false,
+      "reason": "ok"
+    },
+    {
+      "assessment_id": "890d3389e1a843569d3cf47ce4ec9ff9",
+      "raw_confidence": 0.6599999999999999,
+      "calibrated_confidence": 0.6488894683057029,
+      "threshold": 0.75,
+      "budget_remaining": 16,
+      "escalate": true,
+      "reason": "low_confidence"
+    },
+    {
+      "assessment_id": "a9cba630a0864dda8fda1146856f2f23",
+      "raw_confidence": 0.695,
+      "calibrated_confidence": 0.6819163627070487,
+      "threshold": 0.75,
+      "budget_remaining": 15,
+      "escalate": true,
+      "reason": "low_confidence"
+    },
+    {
+      "assessment_id": "b0fd1b345a104f01ad85f54c3e1937eb",
+      "raw_confidence": 0.6937499999999999,
+      "calibrated_confidence": 0.6807322140650738,
+      "threshold": 0.75,
+      "budget_remaining": 14,
+      "escalate": true,
+      "reason": "low_confidence"
+    },
+    {
+      "assessment_id": "8318a14ae46e4ea6bd1c7bafae40fa6c",
+      "raw_confidence": 0.8,
+      "calibrated_confidence": 0.7830629534897724,
+      "threshold": 0.75,
+      "budget_remaining": 14,
+      "escalate": false,
+      "reason": "ok"
+    },
+    {
+      "assessment_id": "1764f74829fe4d06b8da295158ff0542",
+      "raw_confidence": 0.695,
+      "calibrated_confidence": 0.6819163627070487,
+      "threshold": 0.75,
+      "budget_remaining": 13,
+      "escalate": true,
+      "reason": "low_confidence"
+    },
+    {
+      "assessment_id": "4789b30c3d744c819c79f7fa47ed4d82",
+      "raw_confidence": 0.6599999999999999,
+      "calibrated_confidence": 0.6488894683057029,
+      "threshold": 0.75,
+      "budget_remaining": 12,
+      "escalate": true,
+      "reason": "low_confidence"
+    },
+    {
+      "assessment_id": "2c244e3dd4ee4eab9bb60d9d6c9059ae",
+      "raw_confidence": 0.695,
+      "calibrated_confidence": 0.6819163627070487,
+      "threshold": 0.75,
+      "budget_remaining": 11,
+      "escalate": true,
+      "reason": "low_confidence"
+    },
+    {
+      "assessment_id": "5344af47e4934d2b8e2a10ef96e43c30",
+      "raw_confidence": 0.8,
+      "calibrated_confidence": 0.7830629534897724,
+      "threshold": 0.75,
+      "budget_remaining": 11,
+      "escalate": false,
+      "reason": "ok"
+    },
+    {
+      "assessment_id": "23d6740bd8854f8cac687397092d7652",
+      "raw_confidence": 0.695,
+      "calibrated_confidence": 0.6819163627070487,
+      "threshold": 0.75,
+      "budget_remaining": 10,
+      "escalate": true,
+      "reason": "low_confidence"
+    },
+    {
+      "assessment_id": "ec8df7a5cf51439fa0aea92f9c13cfe3",
+      "raw_confidence": 0.6937499999999999,
+      "calibrated_confidence": 0.6807322140650738,
+      "threshold": 0.75,
+      "budget_remaining": 9,
+      "escalate": true,
+      "reason": "low_confidence"
+    },
+    {
+      "assessment_id": "96e3b06ac0f144abb17cfeb12ad679de",
+      "raw_confidence": 0.6599999999999999,
+      "calibrated_confidence": 0.6488894683057029,
+      "threshold": 0.75,
+      "budget_remaining": 8,
+      "escalate": true,
+      "reason": "low_confidence"
+    },
+    {
+      "assessment_id": "ac4f62745da44db5834208b371db2f8c",
+      "raw_confidence": 0.8,
+      "calibrated_confidence": 0.7830629534897724,
+      "threshold": 0.75,
+      "budget_remaining": 8,
+      "escalate": false,
+      "reason": "ok"
+    },
+    {
+      "assessment_id": "50094d20486446cea8c656b6f64be287",
+      "raw_confidence": 0.695,
+      "calibrated_confidence": 0.6819163627070487,
+      "threshold": 0.75,
+      "budget_remaining": 7,
+      "escalate": true,
+      "reason": "low_confidence"
+    },
+    {
+      "assessment_id": "719b40b557834b53943e27354857fc21",
+      "raw_confidence": 0.695,
+      "calibrated_confidence": 0.6819163627070487,
+      "threshold": 0.75,
+      "budget_remaining": 6,
+      "escalate": true,
+      "reason": "low_confidence"
+    },
+    {
+      "assessment_id": "ef157eefa9c64f289c11c59f47cebf97",
+      "raw_confidence": 0.695,
+      "calibrated_confidence": 0.6819163627070487,
+      "threshold": 0.75,
+      "budget_remaining": 5,
+      "escalate": true,
+      "reason": "low_confidence"
+    },
+    {
+      "assessment_id": "73371b8d398840fe801a1e29f292f5a7",
+      "raw_confidence": 0.8,
+      "calibrated_confidence": 0.7830629534897724,
+      "threshold": 0.75,
+      "budget_remaining": 5,
+      "escalate": false,
+      "reason": "ok"
+    }
+  ]
+}

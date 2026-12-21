@@ -1,0 +1,6 @@
+leaf_image PASS []
+pest_trap PASS []
+weather PASS []
+crop_stage PASS []
+outbreak PASS []
+risk_assessment PASS []
