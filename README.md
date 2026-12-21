@@ -9,20 +9,6 @@ Design and architecture research phase; no hardware validation, no field trials,
 - Complete phases: 0 (architecture baseline), 1 (data contracts), 2 (fusion layer), 3 (calibrated uncertainty and escalation), 4 (digital twin and causal explainability).
 - Planned phases: 5 (economics and urgency), 6 (advisory), 7 (federated/review).
 
-## Research program
-
-| Paper | Topic | Status |
-|---|---|---|
-| P1 | Data contracts and schemas | In progress |
-| P2 | Multimodal fusion layer | In progress |
-| P3 | Calibrated uncertainty and escalation | In progress |
-| P4 | (planned) | Planned |
-| P5 | Digital twin and causal explainability | In progress |
-| P6 | (planned) | Planned |
-| R1 | Review / synthesis | Planned |
-
-No paper has been submitted to a journal yet.
-
 ## Architecture
 
 ```mermaid
