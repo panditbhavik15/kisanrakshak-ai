@@ -734,7 +734,7 @@ kisanrakshak-ai/
 └── README.md
 🚀 Getting Started
 1. Clone the repository
-git clone https://github.com/panditbhavik15/kisanrakshak-ai-ssip.git
+git clone https://github.com/panditbhavik15/kisanrakshak-ai.git
 cd kisanrakshak-ai-ssip
 2. Install dependencies
 npm install
