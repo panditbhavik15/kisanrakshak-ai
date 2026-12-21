@@ -1,0 +1,259 @@
+Installing package into 'C:/Users/Bhavik/R/library'
+(as 'lib' is unspecified)
+also installing the dependencies 'rappdirs', 'lobstr', 'nanonext', 'askpass', 'cachem', 'memoise', 'mime', 'sass', 'proxy', 'carrier', 'mirai', 'stringi', 'openssl', 'checkmate', 'fastmap', 'bslib', 'fontawesome', 'jquerylib', 'tinytex', 'zoo', 'pkgbuild', 'rprojroot', 'e1071', 'wk', 'otel', 'backports', 'purrr', 'stringr', 'tidyr', 'curl', 'digest', 'httr2', 'rex', 'sys', 'yaml', 'gridExtra', 'data.table', 'htmlTable', 'htmltools', 'base64enc', 'colorspace', 'rmarkdown', 'Formula', 'evaluate', 'highr', 'xfun', 'mvtnorm', 'TH.data', 'sandwich', 'htmlwidgets', 'SparseM', 'MatrixModels', 'fs', 'later', 'processx', 'rstudioapi', 'systemfonts', 'textshaping', 'brew', 'commonmark', 'desc', 'pkgload', 'rdtools', 'classInt', 'DBI', 's2', 'units', 'Rcpp', 'brio', 'callr', 'praise', 'ps', 'waldo', 'diffobj', 'broom', 'covr', 'ggplot2movies', 'hexbin', 'Hmisc', 'knitr', 'mapproj', 'maps', 'multcomp', 'munsell', 'profvis', 'quantreg', 'quarto', 'ragg', 'roxygen2', 'sf', 'svglite', 'testthat', 'vdiffr', 'xml2'
+
+trying URL 'https://cloud.r-project.org/bin/windows/contrib/4.6/rappdirs_0.3.4.zip'
+trying URL 'https://cloud.r-project.org/bin/windows/contrib/4.6/lobstr_1.2.2.zip'
+trying URL 'https://cloud.r-project.org/bin/windows/contrib/4.6/nanonext_1.10.4.zip'
+trying URL 'https://cloud.r-project.org/bin/windows/contrib/4.6/askpass_1.2.1.zip'
+trying URL 'https://cloud.r-project.org/bin/windows/contrib/4.6/cachem_1.1.0.zip'
+trying URL 'https://cloud.r-project.org/bin/windows/contrib/4.6/memoise_2.0.1.zip'
+trying URL 'https://cloud.r-project.org/bin/windows/contrib/4.6/mime_0.13.zip'
+trying URL 'https://cloud.r-project.org/bin/windows/contrib/4.6/sass_0.5.0.zip'
+trying URL 'https://cloud.r-project.org/bin/windows/contrib/4.6/proxy_0.4-29.zip'
+trying URL 'https://cloud.r-project.org/bin/windows/contrib/4.6/carrier_0.4.0.zip'
+trying URL 'https://cloud.r-project.org/bin/windows/contrib/4.6/mirai_2.7.4.zip'
+trying URL 'https://cloud.r-project.org/bin/windows/contrib/4.6/stringi_1.8.9.zip'
+trying URL 'https://cloud.r-project.org/bin/windows/contrib/4.6/openssl_3.0.0.zip'
+trying URL 'https://cloud.r-project.org/bin/windows/contrib/4.6/checkmate_2.3.4.zip'
+trying URL 'https://cloud.r-project.org/bin/windows/contrib/4.6/fastmap_1.2.0.zip'
+trying URL 'https://cloud.r-project.org/bin/windows/contrib/4.6/bslib_0.12.0.zip'
+trying URL 'https://cloud.r-project.org/bin/windows/contrib/4.6/fontawesome_0.5.3.zip'
+trying URL 'https://cloud.r-project.org/bin/windows/contrib/4.6/jquerylib_0.1.4.zip'
+trying URL 'https://cloud.r-project.org/bin/windows/contrib/4.6/tinytex_0.62.zip'
+trying URL 'https://cloud.r-project.org/bin/windows/contrib/4.6/zoo_1.9-1.zip'
+trying URL 'https://cloud.r-project.org/bin/windows/contrib/4.6/pkgbuild_1.4.8.zip'
+trying URL 'https://cloud.r-project.org/bin/windows/contrib/4.6/rprojroot_2.1.2.zip'
+trying URL 'https://cloud.r-project.org/bin/windows/contrib/4.6/e1071_1.7-17.zip'
+trying URL 'https://cloud.r-project.org/bin/windows/contrib/4.6/wk_0.9.5.zip'
+trying URL 'https://cloud.r-project.org/bin/windows/contrib/4.6/otel_0.3.0.zip'
+trying URL 'https://cloud.r-project.org/bin/windows/contrib/4.6/backports_1.5.1.zip'
+trying URL 'https://cloud.r-project.org/bin/windows/contrib/4.6/purrr_1.3.0.zip'
+trying URL 'https://cloud.r-project.org/bin/windows/contrib/4.6/stringr_1.6.0.zip'
+trying URL 'https://cloud.r-project.org/bin/windows/contrib/4.6/tidyr_1.3.2.zip'
+trying URL 'https://cloud.r-project.org/bin/windows/contrib/4.6/curl_8.3.0.zip'
+trying URL 'https://cloud.r-project.org/bin/windows/contrib/4.6/digest_0.6.39.zip'
+trying URL 'https://cloud.r-project.org/bin/windows/contrib/4.6/httr2_1.3.0.zip'
+trying URL 'https://cloud.r-project.org/bin/windows/contrib/4.6/rex_1.2.2.zip'
+trying URL 'https://cloud.r-project.org/bin/windows/contrib/4.6/sys_3.4.3.zip'
+trying URL 'https://cloud.r-project.org/bin/windows/contrib/4.6/yaml_2.3.12.zip'
+trying URL 'https://cloud.r-project.org/bin/windows/contrib/4.6/gridExtra_2.3.1.zip'
+trying URL 'https://cloud.r-project.org/bin/windows/contrib/4.6/data.table_1.18.6.1.zip'
+trying URL 'https://cloud.r-project.org/bin/windows/contrib/4.6/htmlTable_2.5.0.zip'
+trying URL 'https://cloud.r-project.org/bin/windows/contrib/4.6/htmltools_0.5.9.zip'
+trying URL 'https://cloud.r-project.org/bin/windows/contrib/4.6/base64enc_0.1-6.zip'
+trying URL 'https://cloud.r-project.org/bin/windows/contrib/4.6/colorspace_2.1-4.zip'
+trying URL 'https://cloud.r-project.org/bin/windows/contrib/4.6/rmarkdown_2.32.zip'
+trying URL 'https://cloud.r-project.org/bin/windows/contrib/4.6/Formula_1.2-6.zip'
+trying URL 'https://cloud.r-project.org/bin/windows/contrib/4.6/evaluate_1.0.5.zip'
+trying URL 'https://cloud.r-project.org/bin/windows/contrib/4.6/highr_0.12.zip'
+trying URL 'https://cloud.r-project.org/bin/windows/contrib/4.6/xfun_0.64.zip'
+trying URL 'https://cloud.r-project.org/bin/windows/contrib/4.6/mvtnorm_1.5-0.zip'
+trying URL 'https://cloud.r-project.org/bin/windows/contrib/4.6/TH.data_1.1-5.zip'
+trying URL 'https://cloud.r-project.org/bin/windows/contrib/4.6/sandwich_3.1-3.zip'
+trying URL 'https://cloud.r-project.org/bin/windows/contrib/4.6/htmlwidgets_1.6.4.zip'
+trying URL 'https://cloud.r-project.org/bin/windows/contrib/4.6/SparseM_1.84-2.zip'
+trying URL 'https://cloud.r-project.org/bin/windows/contrib/4.6/MatrixModels_0.5-4.zip'
+trying URL 'https://cloud.r-project.org/bin/windows/contrib/4.6/fs_2.1.0.zip'
+trying URL 'https://cloud.r-project.org/bin/windows/contrib/4.6/later_1.4.8.zip'
+trying URL 'https://cloud.r-project.org/bin/windows/contrib/4.6/processx_3.10.0.zip'
+trying URL 'https://cloud.r-project.org/bin/windows/contrib/4.6/rstudioapi_0.19.0.zip'
+trying URL 'https://cloud.r-project.org/bin/windows/contrib/4.6/systemfonts_1.3.6.zip'
+trying URL 'https://cloud.r-project.org/bin/windows/contrib/4.6/textshaping_1.1.0.zip'
+trying URL 'https://cloud.r-project.org/bin/windows/contrib/4.6/brew_1.0-10.zip'
+trying URL 'https://cloud.r-project.org/bin/windows/contrib/4.6/commonmark_2.0.0.zip'
+trying URL 'https://cloud.r-project.org/bin/windows/contrib/4.6/desc_1.4.3.zip'
+trying URL 'https://cloud.r-project.org/bin/windows/contrib/4.6/pkgload_1.5.3.zip'
+trying URL 'https://cloud.r-project.org/bin/windows/contrib/4.6/rdtools_0.1.0.zip'
+trying URL 'https://cloud.r-project.org/bin/windows/contrib/4.6/classInt_0.4-11.zip'
+trying URL 'https://cloud.r-project.org/bin/windows/contrib/4.6/DBI_1.4.0.zip'
+trying URL 'https://cloud.r-project.org/bin/windows/contrib/4.6/s2_1.1.13.zip'
+trying URL 'https://cloud.r-project.org/bin/windows/contrib/4.6/units_1.1-1.zip'
+trying URL 'https://cloud.r-project.org/bin/windows/contrib/4.6/Rcpp_1.1.2.zip'
+trying URL 'https://cloud.r-project.org/bin/windows/contrib/4.6/brio_1.1.5.zip'
+trying URL 'https://cloud.r-project.org/bin/windows/contrib/4.6/callr_3.8.0.zip'
+trying URL 'https://cloud.r-project.org/bin/windows/contrib/4.6/praise_1.0.0.zip'
+trying URL 'https://cloud.r-project.org/bin/windows/contrib/4.6/ps_1.9.3.zip'
+trying URL 'https://cloud.r-project.org/bin/windows/contrib/4.6/waldo_0.6.2.zip'
+trying URL 'https://cloud.r-project.org/bin/windows/contrib/4.6/diffobj_0.3.10.zip'
+trying URL 'https://cloud.r-project.org/bin/windows/contrib/4.6/broom_1.0.13.zip'
+trying URL 'https://cloud.r-project.org/bin/windows/contrib/4.6/covr_4.1.0.zip'
+trying URL 'https://cloud.r-project.org/bin/windows/contrib/4.6/ggplot2movies_0.0.1.zip'
+trying URL 'https://cloud.r-project.org/bin/windows/contrib/4.6/hexbin_1.28.6.zip'
+trying URL 'https://cloud.r-project.org/bin/windows/contrib/4.6/Hmisc_5.3-2.zip'
+trying URL 'https://cloud.r-project.org/bin/windows/contrib/4.6/knitr_1.52.zip'
+trying URL 'https://cloud.r-project.org/bin/windows/contrib/4.6/mapproj_1.2.12.zip'
+trying URL 'https://cloud.r-project.org/bin/windows/contrib/4.6/maps_3.4.4.zip'
+trying URL 'https://cloud.r-project.org/bin/windows/contrib/4.6/multcomp_1.4-32.zip'
+trying URL 'https://cloud.r-project.org/bin/windows/contrib/4.6/munsell_0.5.1.zip'
+trying URL 'https://cloud.r-project.org/bin/windows/contrib/4.6/profvis_0.4.0.zip'
+trying URL 'https://cloud.r-project.org/bin/windows/contrib/4.6/quantreg_6.1.zip'
+trying URL 'https://cloud.r-project.org/bin/windows/contrib/4.6/quarto_1.5.1.zip'
+trying URL 'https://cloud.r-project.org/bin/windows/contrib/4.6/ragg_1.6.0.zip'
+trying URL 'https://cloud.r-project.org/bin/windows/contrib/4.6/roxygen2_8.1.2.zip'
+trying URL 'https://cloud.r-project.org/bin/windows/contrib/4.6/sf_1.1-4.zip'
+trying URL 'https://cloud.r-project.org/bin/windows/contrib/4.6/svglite_2.3.0.zip'
+trying URL 'https://cloud.r-project.org/bin/windows/contrib/4.6/testthat_3.3.2.zip'
+trying URL 'https://cloud.r-project.org/bin/windows/contrib/4.6/vdiffr_1.0.9.zip'
+trying URL 'https://cloud.r-project.org/bin/windows/contrib/4.6/xml2_1.6.0.zip'
+trying URL 'https://cloud.r-project.org/bin/windows/contrib/4.6/ggplot2_4.0.5.zip'
+Warning in download.packages(pkgs, destdir = tmpd, available = available,  :
+  download of package 'stringi' failed
+package 'rappdirs' successfully unpacked and MD5 sums checked
+package 'lobstr' successfully unpacked and MD5 sums checked
+package 'nanonext' successfully unpacked and MD5 sums checked
+package 'askpass' successfully unpacked and MD5 sums checked
+package 'cachem' successfully unpacked and MD5 sums checked
+package 'memoise' successfully unpacked and MD5 sums checked
+package 'mime' successfully unpacked and MD5 sums checked
+package 'sass' successfully unpacked and MD5 sums checked
+package 'proxy' successfully unpacked and MD5 sums checked
+package 'carrier' successfully unpacked and MD5 sums checked
+package 'mirai' successfully unpacked and MD5 sums checked
+package 'openssl' successfully unpacked and MD5 sums checked
+package 'checkmate' successfully unpacked and MD5 sums checked
+package 'fastmap' successfully unpacked and MD5 sums checked
+package 'bslib' successfully unpacked and MD5 sums checked
+package 'fontawesome' successfully unpacked and MD5 sums checked
+package 'jquerylib' successfully unpacked and MD5 sums checked
+package 'tinytex' successfully unpacked and MD5 sums checked
+package 'zoo' successfully unpacked and MD5 sums checked
+package 'pkgbuild' successfully unpacked and MD5 sums checked
+package 'rprojroot' successfully unpacked and MD5 sums checked
+package 'e1071' successfully unpacked and MD5 sums checked
+package 'wk' successfully unpacked and MD5 sums checked
+package 'otel' successfully unpacked and MD5 sums checked
+package 'backports' successfully unpacked and MD5 sums checked
+package 'purrr' successfully unpacked and MD5 sums checked
+package 'stringr' successfully unpacked and MD5 sums checked
+package 'tidyr' successfully unpacked and MD5 sums checked
+package 'curl' successfully unpacked and MD5 sums checked
+package 'digest' successfully unpacked and MD5 sums checked
+package 'httr2' successfully unpacked and MD5 sums checked
+package 'rex' successfully unpacked and MD5 sums checked
+package 'sys' successfully unpacked and MD5 sums checked
+package 'yaml' successfully unpacked and MD5 sums checked
+package 'gridExtra' successfully unpacked and MD5 sums checked
+package 'data.table' successfully unpacked and MD5 sums checked
+package 'htmlTable' successfully unpacked and MD5 sums checked
+package 'htmltools' successfully unpacked and MD5 sums checked
+package 'base64enc' successfully unpacked and MD5 sums checked
+package 'colorspace' successfully unpacked and MD5 sums checked
+package 'rmarkdown' successfully unpacked and MD5 sums checked
+package 'Formula' successfully unpacked and MD5 sums checked
+package 'evaluate' successfully unpacked and MD5 sums checked
+package 'highr' successfully unpacked and MD5 sums checked
+package 'xfun' successfully unpacked and MD5 sums checked
+package 'mvtnorm' successfully unpacked and MD5 sums checked
+package 'TH.data' successfully unpacked and MD5 sums checked
+package 'sandwich' successfully unpacked and MD5 sums checked
+package 'htmlwidgets' successfully unpacked and MD5 sums checked
+package 'SparseM' successfully unpacked and MD5 sums checked
+package 'MatrixModels' successfully unpacked and MD5 sums checked
+package 'fs' successfully unpacked and MD5 sums checked
+package 'later' successfully unpacked and MD5 sums checked
+package 'processx' successfully unpacked and MD5 sums checked
+package 'rstudioapi' successfully unpacked and MD5 sums checked
+package 'systemfonts' successfully unpacked and MD5 sums checked
+package 'textshaping' successfully unpacked and MD5 sums checked
+package 'brew' successfully unpacked and MD5 sums checked
+package 'commonmark' successfully unpacked and MD5 sums checked
+package 'desc' successfully unpacked and MD5 sums checked
+package 'pkgload' successfully unpacked and MD5 sums checked
+package 'rdtools' successfully unpacked and MD5 sums checked
+package 'classInt' successfully unpacked and MD5 sums checked
+package 'DBI' successfully unpacked and MD5 sums checked
+package 's2' successfully unpacked and MD5 sums checked
+package 'units' successfully unpacked and MD5 sums checked
+package 'Rcpp' successfully unpacked and MD5 sums checked
+package 'brio' successfully unpacked and MD5 sums checked
+package 'callr' successfully unpacked and MD5 sums checked
+package 'praise' successfully unpacked and MD5 sums checked
+package 'ps' successfully unpacked and MD5 sums checked
+package 'waldo' successfully unpacked and MD5 sums checked
+package 'diffobj' successfully unpacked and MD5 sums checked
+package 'broom' successfully unpacked and MD5 sums checked
+package 'covr' successfully unpacked and MD5 sums checked
+package 'ggplot2movies' successfully unpacked and MD5 sums checked
+package 'hexbin' successfully unpacked and MD5 sums checked
+package 'Hmisc' successfully unpacked and MD5 sums checked
+package 'knitr' successfully unpacked and MD5 sums checked
+package 'mapproj' successfully unpacked and MD5 sums checked
+package 'maps' successfully unpacked and MD5 sums checked
+package 'multcomp' successfully unpacked and MD5 sums checked
+package 'munsell' successfully unpacked and MD5 sums checked
+package 'profvis' successfully unpacked and MD5 sums checked
+package 'quantreg' successfully unpacked and MD5 sums checked
+package 'quarto' successfully unpacked and MD5 sums checked
+package 'ragg' successfully unpacked and MD5 sums checked
+package 'roxygen2' successfully unpacked and MD5 sums checked
+package 'sf' successfully unpacked and MD5 sums checked
+package 'svglite' successfully unpacked and MD5 sums checked
+package 'testthat' successfully unpacked and MD5 sums checked
+package 'vdiffr' successfully unpacked and MD5 sums checked
+package 'xml2' successfully unpacked and MD5 sums checked
+package 'ggplot2' successfully unpacked and MD5 sums checked
+
+The downloaded binary packages are in
+	C:\Users\Bhavik\AppData\Local\Temp\RtmpANtyhr\downloaded_packages
+Installing package into 'C:/Users/Bhavik/R/library'
+(as 'lib' is unspecified)
+also installing the dependencies 'blob', 'dbplyr', 'Lahman', 'nycflights13', 'RSQLite', 'stringi'
+
+trying URL 'https://cloud.r-project.org/bin/windows/contrib/4.6/blob_1.3.0.zip'
+trying URL 'https://cloud.r-project.org/bin/windows/contrib/4.6/dbplyr_2.6.1.zip'
+trying URL 'https://cloud.r-project.org/bin/windows/contrib/4.6/Lahman_14.0-0.zip'
+trying URL 'https://cloud.r-project.org/bin/windows/contrib/4.6/nycflights13_1.0.2.zip'
+trying URL 'https://cloud.r-project.org/bin/windows/contrib/4.6/RSQLite_3.54.1.zip'
+trying URL 'https://cloud.r-project.org/bin/windows/contrib/4.6/stringi_1.8.9.zip'
+trying URL 'https://cloud.r-project.org/bin/windows/contrib/4.6/dplyr_1.2.1.zip'
+package 'blob' successfully unpacked and MD5 sums checked
+package 'dbplyr' successfully unpacked and MD5 sums checked
+package 'Lahman' successfully unpacked and MD5 sums checked
+package 'nycflights13' successfully unpacked and MD5 sums checked
+package 'RSQLite' successfully unpacked and MD5 sums checked
+package 'stringi' successfully unpacked and MD5 sums checked
+package 'dplyr' successfully unpacked and MD5 sums checked
+
+The downloaded binary packages are in
+	C:\Users\Bhavik\AppData\Local\Temp\RtmpANtyhr\downloaded_packages
+Installing package into 'C:/Users/Bhavik/R/library'
+(as 'lib' is unspecified)
+also installing the dependencies 'R.methodsS3', 'R.oo', 'R.utils', 'R.cache', 'httr', 'R.rsp'
+
+trying URL 'https://cloud.r-project.org/bin/windows/contrib/4.6/R.methodsS3_1.8.2.zip'
+trying URL 'https://cloud.r-project.org/bin/windows/contrib/4.6/R.oo_1.27.1.zip'
+trying URL 'https://cloud.r-project.org/bin/windows/contrib/4.6/R.utils_2.13.0.zip'
+trying URL 'https://cloud.r-project.org/bin/windows/contrib/4.6/R.cache_0.17.0.zip'
+trying URL 'https://cloud.r-project.org/bin/windows/contrib/4.6/httr_1.4.9.zip'
+trying URL 'https://cloud.r-project.org/bin/windows/contrib/4.6/R.rsp_0.46.0.zip'
+trying URL 'https://cloud.r-project.org/bin/windows/contrib/4.6/jsonlite_2.0.0.zip'
+package 'R.methodsS3' successfully unpacked and MD5 sums checked
+package 'R.oo' successfully unpacked and MD5 sums checked
+package 'R.utils' successfully unpacked and MD5 sums checked
+package 'R.cache' successfully unpacked and MD5 sums checked
+package 'httr' successfully unpacked and MD5 sums checked
+package 'R.rsp' successfully unpacked and MD5 sums checked
+package 'jsonlite' successfully unpacked and MD5 sums checked
+
+The downloaded binary packages are in
+	C:\Users\Bhavik\AppData\Local\Temp\RtmpANtyhr\downloaded_packages
+Installing package into 'C:/Users/Bhavik/R/library'
+(as 'lib' is unspecified)
+also installing the dependencies 'hunspell', 'spelling'
+
+trying URL 'https://cloud.r-project.org/bin/windows/contrib/4.6/hunspell_3.0.6.zip'
+trying URL 'https://cloud.r-project.org/bin/windows/contrib/4.6/spelling_2.3.2.zip'
+trying URL 'https://cloud.r-project.org/bin/windows/contrib/4.6/readr_2.2.0.zip'
+package 'hunspell' successfully unpacked and MD5 sums checked
+package 'spelling' successfully unpacked and MD5 sums checked
+package 'readr' successfully unpacked and MD5 sums checked
+
+The downloaded binary packages are in
+	C:\Users\Bhavik\AppData\Local\Temp\RtmpANtyhr\downloaded_packages
+Warning messages:
+1: In download.file(urls, destfiles, "libcurl", mode = "wb", ...) :
+  URL 'https://cloud.r-project.org/bin/windows/contrib/4.6/stringi_1.8.9.zip': Timeout of 60 seconds was reached
+2: In download.file(urls, destfiles, "libcurl", mode = "wb", ...) :
+  some files were not downloaded
+R packages ready

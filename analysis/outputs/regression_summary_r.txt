@@ -1,0 +1,8 @@
+Synthetic data; regression is a design-time sanity check, not an empirical claim.
+                           Estimate Std. Error      t value     Pr(>|t|)
+(Intercept)           -2499.4645507  0.3437823 -7270.485808 1.091559e-71
+risk_score             8998.8622133  0.6340596 14192.454463 4.437916e-78
+urgency_tierMonitor      -0.5354493  0.3982036    -1.344662 1.924351e-01
+urgency_tierScout         0.1557916  0.1201981     1.296124 2.083656e-01
+urgency_tierTreat-now     0.5331329  0.2419927     2.203095 3.835936e-02
+R-squared: 0.999999984867766

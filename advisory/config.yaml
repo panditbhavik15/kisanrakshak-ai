@@ -1,0 +1,6 @@
+# ILLUSTRATIVE CONFIG. All numeric thresholds are
+# placeholders for design-level evaluation only.
+min_retrieval_score: 0.1
+top_k: 3
+allowed_urgency_tiers: ["Monitor", "Scout", "Treat-now", "Escalate"]
+supported_languages: ["en", "hi", "mr"]

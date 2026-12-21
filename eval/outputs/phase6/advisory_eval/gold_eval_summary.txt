@@ -1,0 +1,5 @@
+total: 20
+refusal_rate: 0.4000
+faithfulness_rate: 1.0000
+expected_entry_match_rate: 0.6500
+illustrative, synthetic

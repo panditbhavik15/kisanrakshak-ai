@@ -1,0 +1,16 @@
+FROM python:3.11-slim
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    r-base r-base-dev ca-certificates && rm -rf /var/lib/apt/lists/*
+
+COPY analysis/install_r_packages.R /tmp/install_r_packages.R
+RUN Rscript /tmp/install_r_packages.R
+
+WORKDIR /workspace
+COPY requirements.txt /workspace/requirements.txt
+RUN pip install --no-cache-dir -r /workspace/requirements.txt
+
+COPY . /workspace
+RUN chmod +x /workspace/scripts/reproduce_all.sh
+
+CMD ["/workspace/scripts/reproduce_all.sh"]

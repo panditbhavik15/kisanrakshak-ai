@@ -1,0 +1,1 @@
+AdvisoryResponse JSON + audit line (illustrative, synthetic)

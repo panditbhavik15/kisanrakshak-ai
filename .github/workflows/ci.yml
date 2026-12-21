@@ -1,0 +1,72 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m compileall -q .
+  schema-and-unit-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -r requirements.txt
+      - run: python -m utils.schema_validator
+      - run: python -m pytest -q
+      - uses: actions/upload-artifact@v4
+        with:
+          name: schema-and-unit-tests
+          path: eval/outputs/phase*/** 
+  sim-runs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -r requirements.txt
+      - run: |
+          python -m sim.runner --scenario early_blight_onset --out eval/outputs/phase2/early_blight_onset
+          python -m sim.runner --scenario missing_weather --out eval/outputs/phase2/missing_weather
+          python -m sim.p3_runner --scenario high_uncertainty_stream --out eval/outputs/phase3/high_uncertainty_stream
+          python -m sim.p3_runner --scenario budget_constrained --out eval/outputs/phase3/budget_constrained
+          python -m sim.p4_runner --scenario twin_onset_extended --out eval/outputs/phase4/twin_onset_extended
+          python -m sim.p4_runner --scenario twin_stable --out eval/outputs/phase4/twin_stable
+          python -m sim.p5_runner --scenario p5_full_pipeline_typical --out eval/outputs/phase5/p5_full_pipeline_typical
+          python -m sim.p5_runner --scenario p5_full_pipeline_escalation_heavy --out eval/outputs/phase5/p5_full_pipeline_escalation_heavy
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sim-runs
+          path: eval/outputs/phase*/** 
+  r-analysis:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: r-lib/actions/setup-r@v2
+      - run: Rscript analysis/install_r_packages.R
+      - run: bash analysis/run_all.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: r-analysis
+          path: analysis/outputs/**
+  docker-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker compose build research
+      - run: docker compose run --rm research
+      - uses: actions/upload-artifact@v4
+        with:
+          name: docker-build
+          path: |
+            eval/outputs/phase*/**
+            analysis/outputs/**

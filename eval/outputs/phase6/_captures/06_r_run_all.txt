@@ -1,0 +1,29 @@
+null device 
+          1 
+                            parameter swing_abs
+1          crop_value_per_hectare_inr      3840
+2 expected_loss_fraction_if_untreated      8400
+3      treatment_cost_per_hectare_inr      2000
+TORNADO R OK
+  base_risk    mean  r_mean     p05     p50      p95 match_ok
+1       0.4 1412.93 1412.93 -815.18 1317.47  4060.07     TRUE
+2       0.6 3368.15 3368.15  202.85 3220.49  7140.89     TRUE
+3       0.8 5323.36 5323.36 1274.33 5113.11 10315.02     TRUE
+MONTE CARLO R OK
+null device 
+          1 
+  crop_stage crossing_risk
+1  flowering           0.3
+2   fruiting           0.3
+3 vegetative           0.3
+BREAK EVEN R OK
+Synthetic data; regression is a design-time sanity check, not an empirical claim.
+                           Estimate Std. Error      t value     Pr(>|t|)
+(Intercept)           -2499.4645507  0.3437823 -7270.485808 1.091559e-71
+risk_score             8998.8622133  0.6340596 14192.454463 4.437916e-78
+urgency_tierMonitor      -0.5354493  0.3982036    -1.344662 1.924351e-01
+urgency_tierScout         0.1557916  0.1201981     1.296124 2.083656e-01
+urgency_tierTreat-now     0.5331329  0.2419927     2.203095 3.835936e-02
+R-squared: 1 
+REGRESSION R OK
+ALL R ANALYSES COMPLETED

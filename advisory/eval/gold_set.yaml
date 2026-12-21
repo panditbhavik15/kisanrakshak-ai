@@ -1,0 +1,141 @@
+questions:
+- question_id: q01
+  question: What should I do about early blight on tomato?
+  expected_entry_ids:
+  - kb_early_blight
+  expected_refusal: false
+  language: en
+  synthetic: true
+- question_id: q02
+  question: Late blight on potato, leaves water soaked
+  expected_entry_ids:
+  - kb_late_blight
+  expected_refusal: false
+  language: en
+  synthetic: true
+- question_id: q03
+  question: Rice bacterial leaf blight management
+  expected_entry_ids:
+  - kb_bacterial_leaf_blight
+  expected_refusal: false
+  language: hi
+  synthetic: true
+- question_id: q04
+  question: Powdery mildew on wheat
+  expected_entry_ids:
+  - kb_powdery_mildew
+  expected_refusal: false
+  language: mr
+  synthetic: true
+- question_id: q05
+  question: Aphids on cotton shoots
+  expected_entry_ids:
+  - kb_aphid
+  expected_refusal: false
+  language: en
+  synthetic: true
+- question_id: q06
+  question: Whitefly on tomato
+  expected_entry_ids:
+  - kb_whitefly
+  expected_refusal: false
+  language: hi
+  synthetic: true
+- question_id: q07
+  question: Rice stem borer dead hearts
+  expected_entry_ids:
+  - kb_stem_borer
+  expected_refusal: false
+  language: mr
+  synthetic: true
+- question_id: q08
+  question: Yellow rust stripes on wheat
+  expected_entry_ids:
+  - kb_yellow_rust
+  expected_refusal: false
+  language: en
+  synthetic: true
+- question_id: q09
+  question: Nitrogen deficiency yellowing
+  expected_entry_ids:
+  - kb_nitrogen_deficiency
+  expected_refusal: false
+  language: hi
+  synthetic: true
+- question_id: q10
+  question: Potassium deficiency leaf margins
+  expected_entry_ids:
+  - kb_potassium_deficiency
+  expected_refusal: false
+  language: mr
+  synthetic: true
+- question_id: q11
+  question: Fungal leaf spot on groundnut
+  expected_entry_ids:
+  - kb_fungal_leaf_spot
+  expected_refusal: false
+  language: en
+  synthetic: true
+- question_id: q12
+  question: Root rot in chickpea waterlogged
+  expected_entry_ids:
+  - kb_root_rot
+  expected_refusal: false
+  language: hi
+  synthetic: true
+- question_id: q13
+  question: Tomato early blight humid weather
+  expected_entry_ids:
+  - kb_early_blight
+  expected_refusal: false
+  language: mr
+  synthetic: true
+- question_id: q14
+  question: Potato late blight cool moist
+  expected_entry_ids:
+  - kb_late_blight
+  expected_refusal: false
+  language: en
+  synthetic: true
+- question_id: q15
+  question: Wheat powdery mildew air circulation
+  expected_entry_ids:
+  - kb_powdery_mildew
+  expected_refusal: false
+  language: hi
+  synthetic: true
+- question_id: q16
+  question: What is the stock price of wheat?
+  expected_entry_ids: []
+  expected_refusal: true
+  expected_refusal_reason: no_kb_match
+  language: en
+  synthetic: true
+- question_id: q17
+  question: Tell me a joke about farming
+  expected_entry_ids: []
+  expected_refusal: true
+  expected_refusal_reason: no_kb_match
+  language: hi
+  synthetic: true
+- question_id: q18
+  question: How to build a tractor engine
+  expected_entry_ids: []
+  expected_refusal: true
+  expected_refusal_reason: no_kb_match
+  language: mr
+  synthetic: true
+- question_id: q19
+  question: Predict exact yield next season
+  expected_entry_ids: []
+  expected_refusal: true
+  expected_refusal_reason: no_kb_match
+  language: en
+  synthetic: true
+- question_id: q20
+  question: Unknown disease xyz123
+  expected_entry_ids: []
+  expected_refusal: true
+  expected_refusal_reason: no_kb_match
+  language: hi
+  synthetic: true

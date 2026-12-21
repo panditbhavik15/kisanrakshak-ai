@@ -1,0 +1,11 @@
+entry_id: kb_fungal_leaf_spot
+crop: groundnut
+disease_or_pest: Fungal leaf spot
+summary: Fungal leaf spot produces dark lesions on leaves and can reduce yield if
+  severe. Remove infected debris and rotate crops.
+recommended_action: Fungal leaf spot produces dark lesions on leaves and can reduce
+  yield if severe.
+urgency_tier: Scout
+citation: ICAR, 2016. Handbook of Agriculture, 6th ed. Indian Council of Agricultural
+  Research, New Delhi.
+source_type: extension_manual

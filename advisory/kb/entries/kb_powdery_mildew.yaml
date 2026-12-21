@@ -1,0 +1,11 @@
+entry_id: kb_powdery_mildew
+crop: wheat
+disease_or_pest: Powdery mildew
+summary: Powdery mildew shows as white powdery growth on leaves and reduces photosynthesis.
+  Improve air circulation and remove heavily infected leaves.
+recommended_action: Powdery mildew shows as white powdery growth on leaves and reduces
+  photosynthesis.
+urgency_tier: Scout
+citation: ICAR, 2016. Handbook of Agriculture, 6th ed. Indian Council of Agricultural
+  Research, New Delhi.
+source_type: extension_manual

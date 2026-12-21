@@ -1,0 +1,19 @@
+services:
+  research:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.research
+    volumes:
+      - ./eval/outputs:/workspace/eval/outputs
+      - ./analysis/outputs:/workspace/analysis/outputs
+    working_dir: /workspace
+    command: /workspace/scripts/reproduce_all.sh
+  research-shell:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.research
+    volumes:
+      - ./eval/outputs:/workspace/eval/outputs
+      - ./analysis/outputs:/workspace/analysis/outputs
+    working_dir: /workspace
+    entrypoint: ["/bin/bash"]
