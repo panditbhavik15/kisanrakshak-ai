@@ -1,0 +1,149 @@
+{
+  "NOTE": "illustrative, synthetic",
+  "rounds": [
+    {
+      "round_id": 1,
+      "clients_participated": 2,
+      "clients_skipped": 2,
+      "aggregated_total_decisions": 4,
+      "aggregated_escalation_count": 1,
+      "urgency_Monitor": 0,
+      "urgency_Scout": 0,
+      "urgency_Treat-now": 1,
+      "urgency_Escalate": 0,
+      "wall_clock_seconds": 3.5000000934815034e-05
+    },
+    {
+      "round_id": 2,
+      "clients_participated": 3,
+      "clients_skipped": 1,
+      "aggregated_total_decisions": 4,
+      "aggregated_escalation_count": 2,
+      "urgency_Monitor": 0,
+      "urgency_Scout": 0,
+      "urgency_Treat-now": 1,
+      "urgency_Escalate": 1,
+      "wall_clock_seconds": 1.799999881768599e-05
+    },
+    {
+      "round_id": 3,
+      "clients_participated": 1,
+      "clients_skipped": 3,
+      "aggregated_total_decisions": 4,
+      "aggregated_escalation_count": 5,
+      "urgency_Monitor": 0,
+      "urgency_Scout": 0,
+      "urgency_Treat-now": 0,
+      "urgency_Escalate": 3,
+      "wall_clock_seconds": 9.60000033956021e-06
+    },
+    {
+      "round_id": 4,
+      "clients_participated": 2,
+      "clients_skipped": 2,
+      "aggregated_total_decisions": 4,
+      "aggregated_escalation_count": 3,
+      "urgency_Monitor": 0,
+      "urgency_Scout": 0,
+      "urgency_Treat-now": 0,
+      "urgency_Escalate": 2,
+      "wall_clock_seconds": 1.1199997970834374e-05
+    },
+    {
+      "round_id": 5,
+      "clients_participated": 4,
+      "clients_skipped": 0,
+      "aggregated_total_decisions": 4,
+      "aggregated_escalation_count": 2,
+      "urgency_Monitor": 0,
+      "urgency_Scout": 0,
+      "urgency_Treat-now": 1,
+      "urgency_Escalate": 1,
+      "wall_clock_seconds": 1.599999814061448e-05
+    },
+    {
+      "round_id": 6,
+      "clients_participated": 2,
+      "clients_skipped": 2,
+      "aggregated_total_decisions": 4,
+      "aggregated_escalation_count": 1,
+      "urgency_Monitor": 0,
+      "urgency_Scout": 0,
+      "urgency_Treat-now": 1,
+      "urgency_Escalate": 0,
+      "wall_clock_seconds": 1.049999991664663e-05
+    },
+    {
+      "round_id": 7,
+      "clients_participated": 2,
+      "clients_skipped": 2,
+      "aggregated_total_decisions": 4,
+      "aggregated_escalation_count": 1,
+      "urgency_Monitor": 0,
+      "urgency_Scout": 0,
+      "urgency_Treat-now": 1,
+      "urgency_Escalate": 0,
+      "wall_clock_seconds": 1.1300002370262519e-05
+    },
+    {
+      "round_id": 8,
+      "clients_participated": 3,
+      "clients_skipped": 1,
+      "aggregated_total_decisions": 4,
+      "aggregated_escalation_count": 2,
+      "urgency_Monitor": 0,
+      "urgency_Scout": 0,
+      "urgency_Treat-now": 1,
+      "urgency_Escalate": 1,
+      "wall_clock_seconds": 1.3299999409355223e-05
+    },
+    {
+      "round_id": 9,
+      "clients_participated": 1,
+      "clients_skipped": 3,
+      "aggregated_total_decisions": 4,
+      "aggregated_escalation_count": 1,
+      "urgency_Monitor": 0,
+      "urgency_Scout": 0,
+      "urgency_Treat-now": 1,
+      "urgency_Escalate": 0,
+      "wall_clock_seconds": 8.200000593205914e-06
+    },
+    {
+      "round_id": 10,
+      "clients_participated": 4,
+      "clients_skipped": 0,
+      "aggregated_total_decisions": 4,
+      "aggregated_escalation_count": 2,
+      "urgency_Monitor": 0,
+      "urgency_Scout": 0,
+      "urgency_Treat-now": 1,
+      "urgency_Escalate": 1,
+      "wall_clock_seconds": 1.5600002370774746e-05
+    },
+    {
+      "round_id": 11,
+      "clients_participated": 3,
+      "clients_skipped": 1,
+      "aggregated_total_decisions": 4,
+      "aggregated_escalation_count": 1,
+      "urgency_Monitor": 0,
+      "urgency_Scout": 0,
+      "urgency_Treat-now": 1,
+      "urgency_Escalate": 0,
+      "wall_clock_seconds": 1.2900000001536682e-05
+    },
+    {
+      "round_id": 12,
+      "clients_participated": 3,
+      "clients_skipped": 1,
+      "aggregated_total_decisions": 4,
+      "aggregated_escalation_count": 2,
+      "urgency_Monitor": 0,
+      "urgency_Scout": 0,
+      "urgency_Treat-now": 1,
+      "urgency_Escalate": 1,
+      "wall_clock_seconds": 1.2700002116616815e-05
+    }
+  ]
+}

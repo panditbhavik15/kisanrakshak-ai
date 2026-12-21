@@ -1,0 +1,68 @@
+{
+  "NOTE": "illustrative, synthetic",
+  "rows": [
+    {
+      "sweep": "epsilon",
+      "value": 0.1,
+      "clients_participated": "4",
+      "clients_skipped": "0",
+      "aggregated_total_decisions": "3"
+    },
+    {
+      "sweep": "epsilon",
+      "value": 1.0,
+      "clients_participated": "4",
+      "clients_skipped": "0",
+      "aggregated_total_decisions": "3"
+    },
+    {
+      "sweep": "epsilon",
+      "value": 10.0,
+      "clients_participated": "4",
+      "clients_skipped": "0",
+      "aggregated_total_decisions": "3"
+    },
+    {
+      "sweep": "n_clients",
+      "value": 2,
+      "clients_participated": "2",
+      "clients_skipped": "0",
+      "aggregated_total_decisions": "6"
+    },
+    {
+      "sweep": "n_clients",
+      "value": 4,
+      "clients_participated": "4",
+      "clients_skipped": "0",
+      "aggregated_total_decisions": "3"
+    },
+    {
+      "sweep": "n_clients",
+      "value": 8,
+      "clients_participated": "8",
+      "clients_skipped": "0",
+      "aggregated_total_decisions": "2"
+    },
+    {
+      "sweep": "failure_rate",
+      "value": 0.0,
+      "clients_participated": "4",
+      "clients_skipped": "0",
+      "aggregated_total_decisions": "4"
+    },
+    {
+      "sweep": "failure_rate",
+      "value": 0.1,
+      "clients_participated": "4",
+      "clients_skipped": "0",
+      "aggregated_total_decisions": "4"
+    },
+    {
+      "sweep": "failure_rate",
+      "value": 0.3,
+      "clients_participated": "3",
+      "clients_skipped": "1",
+      "aggregated_total_decisions": "4"
+    }
+  ]
+}

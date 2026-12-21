@@ -1,0 +1,29 @@
+{
+  "client_0": {
+    "total": 3,
+    "crop_stages": {
+      "None": 1,
+      "flowering": 2
+    }
+  },
+  "client_1": {
+    "total": 3,
+    "crop_stages": {
+      "flowering": 1,
+      "fruiting": 2
+    }
+  },
+  "client_2": {
+    "total": 3,
+    "crop_stages": {
+      "fruiting": 3
+    }
+  },
+  "client_3": {
+    "total": 3,
+    "crop_stages": {
+      "maturation": 1,
+      "vegetative": 2
+    }
+  }
+}

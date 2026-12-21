@@ -1,0 +1,125 @@
+{
+  "NOTE": "illustrative, synthetic",
+  "rounds": [
+    {
+      "round_id": 1,
+      "clients_participated": 4,
+      "clients_skipped": 0,
+      "aggregated_total_decisions": 3,
+      "aggregated_escalation_count": 2,
+      "urgency_Monitor": 0,
+      "urgency_Scout": 0,
+      "urgency_Treat-now": 0,
+      "urgency_Escalate": 0,
+      "wall_clock_seconds": 4.659999831346795e-05
+    },
+    {
+      "round_id": 2,
+      "clients_participated": 4,
+      "clients_skipped": 0,
+      "aggregated_total_decisions": 3,
+      "aggregated_escalation_count": 2,
+      "urgency_Monitor": 0,
+      "urgency_Scout": 0,
+      "urgency_Treat-now": 0,
+      "urgency_Escalate": 0,
+      "wall_clock_seconds": 2.000000313273631e-05
+    },
+    {
+      "round_id": 3,
+      "clients_participated": 4,
+      "clients_skipped": 0,
+      "aggregated_total_decisions": 3,
+      "aggregated_escalation_count": 2,
+      "urgency_Monitor": 0,
+      "urgency_Scout": 0,
+      "urgency_Treat-now": 0,
+      "urgency_Escalate": 0,
+      "wall_clock_seconds": 1.7099999240599573e-05
+    },
+    {
+      "round_id": 4,
+      "clients_participated": 4,
+      "clients_skipped": 0,
+      "aggregated_total_decisions": 3,
+      "aggregated_escalation_count": 2,
+      "urgency_Monitor": 0,
+      "urgency_Scout": 0,
+      "urgency_Treat-now": 0,
+      "urgency_Escalate": 0,
+      "wall_clock_seconds": 3.229999856557697e-05
+    },
+    {
+      "round_id": 5,
+      "clients_participated": 4,
+      "clients_skipped": 0,
+      "aggregated_total_decisions": 3,
+      "aggregated_escalation_count": 2,
+      "urgency_Monitor": 0,
+      "urgency_Scout": 0,
+      "urgency_Treat-now": 0,
+      "urgency_Escalate": 0,
+      "wall_clock_seconds": 1.9000002794200554e-05
+    },
+    {
+      "round_id": 6,
+      "clients_participated": 4,
+      "clients_skipped": 0,
+      "aggregated_total_decisions": 3,
+      "aggregated_escalation_count": 2,
+      "urgency_Monitor": 0,
+      "urgency_Scout": 0,
+      "urgency_Treat-now": 0,
+      "urgency_Escalate": 0,
+      "wall_clock_seconds": 1.639999754843302e-05
+    },
+    {
+      "round_id": 7,
+      "clients_participated": 4,
+      "clients_skipped": 0,
+      "aggregated_total_decisions": 3,
+      "aggregated_escalation_count": 2,
+      "urgency_Monitor": 0,
+      "urgency_Scout": 0,
+      "urgency_Treat-now": 0,
+      "urgency_Escalate": 0,
+      "wall_clock_seconds": 1.680000059423037e-05
+    },
+    {
+      "round_id": 8,
+      "clients_participated": 4,
+      "clients_skipped": 0,
+      "aggregated_total_decisions": 3,
+      "aggregated_escalation_count": 2,
+      "urgency_Monitor": 0,
+      "urgency_Scout": 0,
+      "urgency_Treat-now": 0,
+      "urgency_Escalate": 0,
+      "wall_clock_seconds": 1.6000001778593287e-05
+    },
+    {
+      "round_id": 9,
+      "clients_participated": 4,
+      "clients_skipped": 0,
+      "aggregated_total_decisions": 3,
+      "aggregated_escalation_count": 2,
+      "urgency_Monitor": 0,
+      "urgency_Scout": 0,
+      "urgency_Treat-now": 0,
+      "urgency_Escalate": 0,
+      "wall_clock_seconds": 1.590000101714395e-05
+    },
+    {
+      "round_id": 10,
+      "clients_participated": 4,
+      "clients_skipped": 0,
+      "aggregated_total_decisions": 3,
+      "aggregated_escalation_count": 2,
+      "urgency_Monitor": 0,
+      "urgency_Scout": 0,
+      "urgency_Treat-now": 0,
+      "urgency_Escalate": 0,
+      "wall_clock_seconds": 1.559999873279594e-05
+    }
+  ]
+}

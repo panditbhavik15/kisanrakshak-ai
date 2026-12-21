@@ -1,0 +1,8 @@
+n_rounds: 12
+mean clients_participated: 2.5000
+median clients_participated: 2.5000
+mean clients_skipped: 1.5000
+total aggregated decisions (last round): 4
+tier histogram final round: Monitor=0, Scout=0, Treat-now=1, Escalate=1
+timing mean per round: 0.000017
+illustrative, synthetic

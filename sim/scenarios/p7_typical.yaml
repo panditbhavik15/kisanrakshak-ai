@@ -1,0 +1,6 @@
+name: p7_typical
+purpose: Phase 7 federation over Phase 5 typical scenario (illustrative, synthetic).
+source_scenario: p5_full_pipeline_typical
+n_clients: 4
+n_rounds: 10
+drop_probability: 0.0

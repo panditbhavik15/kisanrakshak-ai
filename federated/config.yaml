@@ -1,0 +1,14 @@
+# ILLUSTRATIVE FEDERATION CONFIG. All topologies,
+# latencies, and epsilon values are placeholders for design-level
+# simulation only.
+n_clients: 4
+n_rounds: 10
+client_failure_simulation:
+  enabled: true
+  drop_probability: 0.1
+  seed: 7
+dp:
+  enabled: true
+  epsilon: 1.0
+  sensitivity: 1.0
+  seed: 42

@@ -1,0 +1,45 @@
+// ILLUSTRATIVE PROTOCOL SPECIFICATION. Used only in simulated federation. No real device implements this protocol yet.
+syntax = "proto3";
+package kisanrakshak.federated.v1;
+
+message RoundStart {
+  string round_id = 1; // round identifier
+  string schema_version = 2; // proto schema version
+  string config_json = 3; // config as JSON
+}
+
+message UrgencyHistogram {
+  string tier = 1; // urgency tier
+  int32 count = 2; // count
+}
+
+message ClientStatistics {
+  string schema_version = 1; // schema version
+  string client_id = 2; // client id
+  string round_id = 3; // round id
+  repeated UrgencyHistogram urgency_counts = 4; // tier histogram
+  int32 escalation_count = 5; // escalations
+  int32 total_decisions = 6; // total decisions
+  double dp_epsilon = 7; // dp epsilon
+  bool dp_noise_applied = 8; // dp applied
+}
+
+message ClientUpdate {
+  ClientStatistics statistics = 1; // stats
+  int64 timestamp_unix = 2; // timestamp
+}
+
+message AggregatedStatistics {
+  string round_id = 1; // round id
+  string schema_version = 2; // schema version
+  repeated UrgencyHistogram aggregated_urgency_counts = 3; // aggregated tier counts
+  int32 aggregated_escalation_count = 4; // aggregated escalations
+  int32 aggregated_total_decisions = 5; // aggregated totals
+  int32 clients_participated = 6; // participated
+  int32 clients_skipped = 7; // skipped
+}
+
+message AggregationResult {
+  AggregatedStatistics aggregated = 1; // aggregated stats
+  int64 timestamp_unix = 2; // timestamp
+}

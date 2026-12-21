@@ -1,0 +1,51 @@
+{
+  "client_0": {
+    "total": 2,
+    "crop_stages": {
+      "None": 1,
+      "flowering": 1
+    }
+  },
+  "client_1": {
+    "total": 2,
+    "crop_stages": {
+      "flowering": 2
+    }
+  },
+  "client_2": {
+    "total": 2,
+    "crop_stages": {
+      "fruiting": 2
+    }
+  },
+  "client_3": {
+    "total": 2,
+    "crop_stages": {
+      "fruiting": 2
+    }
+  },
+  "client_4": {
+    "total": 1,
+    "crop_stages": {
+      "fruiting": 1
+    }
+  },
+  "client_5": {
+    "total": 1,
+    "crop_stages": {
+      "maturation": 1
+    }
+  },
+  "client_6": {
+    "total": 1,
+    "crop_stages": {
+      "vegetative": 1
+    }
+  },
+  "client_7": {
+    "total": 1,
+    "crop_stages": {
+      "vegetative": 1
+    }
+  }
+}
