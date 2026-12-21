@@ -1,0 +1,11 @@
+assessment_id,risk_score,confidence,inputs_used,inputs_missing,escalation_flag
+b57982915beb41f0a019bd96a0af2481,0.43133333333333335,0.6599999999999999,crop_stage;leaf_image;outbreak;pest_trap,weather,False
+318b4ff75358487ab43a78c5d6ff847f,0.43133333333333335,0.6599999999999999,crop_stage;leaf_image;outbreak;pest_trap,weather,False
+4c39cbcd06da4799a3042a9da44a58ac,0.4713333333333333,0.6599999999999999,crop_stage;leaf_image;outbreak;pest_trap,weather,False
+7c45071e398e402b880fe222ac96098c,0.4713333333333333,0.6599999999999999,crop_stage;leaf_image;outbreak;pest_trap,weather,False
+839dc4e85ac84f92b957117ab03aa1c1,0.5113333333333333,0.6599999999999999,crop_stage;leaf_image;outbreak;pest_trap,weather,False
+085d470fb1484f9ab45e44771991a587,0.5113333333333333,0.6599999999999999,crop_stage;leaf_image;outbreak;pest_trap,weather,False
+f24e5387368449949874466f66140d0b,0.5113333333333333,0.6599999999999999,crop_stage;leaf_image;outbreak;pest_trap,weather,False
+d1657a155eb24cd8b3c0efb5d4e7d632,0.4513333333333333,0.6599999999999999,crop_stage;leaf_image;outbreak;pest_trap,weather,False
+2e3f078e0adb4ba78a4587e2d0f60949,0.4513333333333333,0.6599999999999999,crop_stage;leaf_image;outbreak;pest_trap,weather,False
+e5096bf281754b4e8ceab79ccaecea61,0.4513333333333333,0.6599999999999999,crop_stage;leaf_image;outbreak;pest_trap,weather,False

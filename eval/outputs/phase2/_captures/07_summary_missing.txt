@@ -1,0 +1,6 @@
+Scenario: missing_weather
+Timesteps: 10
+risk_score min/mean/max: 0.4313 / 0.4693 / 0.5113
+confidence min/mean/max: 0.6600 / 0.6600 / 0.6600
+Escalated timesteps: 0
+Absent modalities: ['weather']

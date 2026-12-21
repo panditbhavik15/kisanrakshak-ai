@@ -1,0 +1,6 @@
+Scenario: early_blight_onset
+Timesteps: 10
+risk_score min/mean/max: 0.4735 / 0.5245 / 0.5635
+confidence min/mean/max: 0.6950 / 0.6950 / 0.6950
+Escalated timesteps: 0
+Absent modalities: []

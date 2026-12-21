@@ -1,0 +1,176 @@
+{
+  "NOTE": "illustrative, synthetic",
+  "scenario": "missing_weather",
+  "metadata": {
+    "timestep_count": 10
+  },
+  "summary": {
+    "timestep_count": 10,
+    "risk_score": {
+      "min": 0.43133333333333335,
+      "mean": 0.4693333333333333,
+      "max": 0.5113333333333333
+    },
+    "confidence": {
+      "min": 0.6599999999999999,
+      "mean": 0.6599999999999999,
+      "max": 0.6599999999999999
+    },
+    "escalated_count": 0,
+    "missing_modality_counts": {
+      "weather": 10
+    }
+  },
+  "results": [
+    {
+      "assessment_id": "b57982915beb41f0a019bd96a0af2481",
+      "risk_score": 0.43133333333333335,
+      "confidence": 0.6599999999999999,
+      "inputs_used": [
+        "crop_stage",
+        "leaf_image",
+        "outbreak",
+        "pest_trap"
+      ],
+      "inputs_missing": [
+        "weather"
+      ],
+      "escalation_flag": false
+    },
+    {
+      "assessment_id": "318b4ff75358487ab43a78c5d6ff847f",
+      "risk_score": 0.43133333333333335,
+      "confidence": 0.6599999999999999,
+      "inputs_used": [
+        "crop_stage",
+        "leaf_image",
+        "outbreak",
+        "pest_trap"
+      ],
+      "inputs_missing": [
+        "weather"
+      ],
+      "escalation_flag": false
+    },
+    {
+      "assessment_id": "4c39cbcd06da4799a3042a9da44a58ac",
+      "risk_score": 0.4713333333333333,
+      "confidence": 0.6599999999999999,
+      "inputs_used": [
+        "crop_stage",
+        "leaf_image",
+        "outbreak",
+        "pest_trap"
+      ],
+      "inputs_missing": [
+        "weather"
+      ],
+      "escalation_flag": false
+    },
+    {
+      "assessment_id": "7c45071e398e402b880fe222ac96098c",
+      "risk_score": 0.4713333333333333,
+      "confidence": 0.6599999999999999,
+      "inputs_used": [
+        "crop_stage",
+        "leaf_image",
+        "outbreak",
+        "pest_trap"
+      ],
+      "inputs_missing": [
+        "weather"
+      ],
+      "escalation_flag": false
+    },
+    {
+      "assessment_id": "839dc4e85ac84f92b957117ab03aa1c1",
+      "risk_score": 0.5113333333333333,
+      "confidence": 0.6599999999999999,
+      "inputs_used": [
+        "crop_stage",
+        "leaf_image",
+        "outbreak",
+        "pest_trap"
+      ],
+      "inputs_missing": [
+        "weather"
+      ],
+      "escalation_flag": false
+    },
+    {
+      "assessment_id": "085d470fb1484f9ab45e44771991a587",
+      "risk_score": 0.5113333333333333,
+      "confidence": 0.6599999999999999,
+      "inputs_used": [
+        "crop_stage",
+        "leaf_image",
+        "outbreak",
+        "pest_trap"
+      ],
+      "inputs_missing": [
+        "weather"
+      ],
+      "escalation_flag": false
+    },
+    {
+      "assessment_id": "f24e5387368449949874466f66140d0b",
+      "risk_score": 0.5113333333333333,
+      "confidence": 0.6599999999999999,
+      "inputs_used": [
+        "crop_stage",
+        "leaf_image",
+        "outbreak",
+        "pest_trap"
+      ],
+      "inputs_missing": [
+        "weather"
+      ],
+      "escalation_flag": false
+    },
+    {
+      "assessment_id": "d1657a155eb24cd8b3c0efb5d4e7d632",
+      "risk_score": 0.4513333333333333,
+      "confidence": 0.6599999999999999,
+      "inputs_used": [
+        "crop_stage",
+        "leaf_image",
+        "outbreak",
+        "pest_trap"
+      ],
+      "inputs_missing": [
+        "weather"
+      ],
+      "escalation_flag": false
+    },
+    {
+      "assessment_id": "2e3f078e0adb4ba78a4587e2d0f60949",
+      "risk_score": 0.4513333333333333,
+      "confidence": 0.6599999999999999,
+      "inputs_used": [
+        "crop_stage",
+        "leaf_image",
+        "outbreak",
+        "pest_trap"
+      ],
+      "inputs_missing": [
+        "weather"
+      ],
+      "escalation_flag": false
+    },
+    {
+      "assessment_id": "e5096bf281754b4e8ceab79ccaecea61",
+      "risk_score": 0.4513333333333333,
+      "confidence": 0.6599999999999999,
+      "inputs_used": [
+        "crop_stage",
+        "leaf_image",
+        "outbreak",
+        "pest_trap"
+      ],
+      "inputs_missing": [
+        "weather"
+      ],
+      "escalation_flag": false
+    }
+  ]
+}

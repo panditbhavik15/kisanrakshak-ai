@@ -1,0 +1,16 @@
+# ILLUSTRATIVE configuration. Weights are not learned or validated on field data.
+# All values are synthetic placeholders for design-level fusion.
+
+weights:
+  leaf_image: 0.30
+  pest_trap: 0.20
+  weather: 0.25
+  crop_stage: 0.15
+  outbreak: 0.10
+
+# Missing-modality policy: degrade | abstain | reject
+missing_modality_policy: degrade
+
+# Confidence floor below which a caller may consider escalation (Phase 3).
+# Config value only; escalation is not implemented in Phase 2.
+confidence_floor: 0.6
