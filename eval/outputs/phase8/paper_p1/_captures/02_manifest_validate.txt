@@ -1,0 +1,2 @@
+PASS: docs/publication_manifest/P1.yaml has all 8 required fields and all referenced directories and files exist.
+Checked 15 code directories, 8 figures, 8 tables, 12 test files.

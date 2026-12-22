@@ -1,0 +1,16 @@
+P1 body word count (sections/*.tex, LaTeX commands stripped)
+Section;words;target
+01_introduction.tex;695;700-900
+02_related_work.tex;891;900-1200
+03_problem_framing.tex;615;400-600
+04_architecture.tex;1648;1400-1800
+05_design_decisions.tex;1012;800-1000
+06_expert_validation.tex;586;500-700
+07_geospatial_layer.tex;520;400-500
+08_multilingual_role.tex;445;300-500
+09_evaluation_approach.tex;671;500-700
+10_limitations.tex;507;400-500
+11_future_work.tex;398;300-400
+12_conclusion.tex;271;250-350
+TOTAL;8259;6500-8500
+RESULT: PASS (8259 words)

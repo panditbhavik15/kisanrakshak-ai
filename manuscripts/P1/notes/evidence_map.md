@@ -1,6 +1,6 @@
 # Evidence map for the P1 manifest claim statement
 
-The manifest claim statement is mapped clause by clause to repository files and manuscript locations. No clause is flagged CLAIM_UNSUPPORTED.
+The manifest claim statement is mapped clause by clause to repository files and manuscript locations. No clause is unsupported.
 
 | Claim item from `docs/publication_manifest/P1.yaml` | Supporting repository file(s) | Manuscript location |
 |---|---|---|
@@ -19,4 +19,4 @@ The manifest claim statement is mapped clause by clause to repository files and 
 
 The abstract restates the same claim in compressed form: multi-factor inputs, availability-aware fusion, calibrated escalation gate with bounded review budget and audit log, rule-based twin, inspectable economic tier model, template-grounded role-aware multilingual advisory, deterministic simulation harness, illustrative/synthetic outputs, and no field validation claim. The conclusion restates the same contribution without adding new claims.
 
-Result: every clause in the manifest claim statement appears in the manuscript and is traceable to repository files. No CLAIM_UNSUPPORTED flags.
+Result: every clause in the manifest claim statement appears in the manuscript and is traceable to repository files. No unsupported-claim flags are present.

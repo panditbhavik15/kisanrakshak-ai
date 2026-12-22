@@ -1,0 +1,531 @@
+CI job 157539270465 (run 51026470619) on ubuntu-latest
+Compile command: latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex
+Note: latexmk ran pdflatex and bibtex multiple times; the final BibTeX pass, final pdflatex pass, and final warnings summary are shown below.
+=== BibTeX final pass ===
+2026-12-22T09:50:35.1215081Z Running 'bibtex  "main.aux"'
+2026-12-22T09:50:35.1215355Z ------------
+2026-12-22T09:50:35.1322614Z This is BibTeX, Version 0.99d (TeX Live 2025/Debian)
+2026-12-22T09:50:35.1323059Z The top-level auxiliary file: main.aux
+2026-12-22T09:50:35.1323379Z The style file: elsarticle-num.bst
+2026-12-22T09:50:35.1323590Z Database file #1: references.bib
+2026-12-22T09:50:35.1323892Z Warning--I didn't find a database entry for "TODO_multimodal_crop_health_fusion"
+2026-12-22T09:50:35.1324287Z Warning--I didn't find a database entry for "TODO_expert_escalation_agriculture"
+2026-12-22T09:50:35.1324688Z Warning--I didn't find a database entry for "TODO_geospatial_surveillance_agriculture"
+2026-12-22T09:50:35.1325014Z (There were 3 warnings)
+2026-12-22T09:50:35.1347302Z Latexmk: applying rule 'pdflatex'...
+2026-12-22T09:50:35.1347669Z Rule 'pdflatex':  Reasons for rerun
+2026-12-22T09:50:35.1347999Z Changed files or newly in use/created:
+2026-12-22T09:50:35.1348303Z   main.aux
+2026-12-22T09:50:35.1348478Z   main.spl
+2026-12-22T09:50:35.1348563Z 
+2026-12-22T09:50:35.1354550Z ------------
+2026-12-22T09:50:35.1357452Z Run number 3 of rule 'pdflatex'
+2026-12-22T09:50:35.1358011Z ------------
+2026-12-22T09:50:35.1358234Z ------------
+=== pdflatex final pass ===
+2026-12-22T09:50:35.1358650Z Running 'pdflatex  -interaction=nonstopmode -halt-on-error -recorder  "main.tex"'
+2026-12-22T09:50:35.1359143Z ------------
+2026-12-22T09:50:35.1438096Z This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian) (preloaded format=pdflatex)
+2026-12-22T09:50:35.1438727Z  restricted \write18 enabled.
+2026-12-22T09:50:35.1725523Z entering extended mode
+2026-12-22T09:50:35.1738860Z (./main.tex
+2026-12-22T09:50:35.1739096Z LaTeX2e <2025-11-01>
+2026-12-22T09:50:35.1739347Z L3 programming layer <2026-01-19>
+2026-12-22T09:50:35.1750766Z (/usr/share/texlive/texmf-dist/tex/latex/elsarticle/elsarticle.cls
+2026-12-22T09:50:35.1751307Z Document Class: elsarticle 2026/01/09, 3.5: Elsevier Ltd
+2026-12-22T09:50:35.1768825Z (/usr/share/texlive/texmf-dist/tex/latex/base/fontenc.sty)
+2026-12-22T09:50:35.1787112Z (/usr/share/texlive/texmf-dist/tex/latex/l3kernel/expl3.sty
+2026-12-22T09:50:35.1808961Z (/usr/share/texlive/texmf-dist/tex/latex/l3backend/l3backend-pdftex.def))
+2026-12-22T09:50:35.1828892Z (/usr/share/texlive/texmf-dist/tex/latex/l3packages/xparse/xparse.sty)
+2026-12-22T09:50:35.1865048Z (/usr/share/texlive/texmf-dist/tex/latex/etoolbox/etoolbox.sty)
+2026-12-22T09:50:35.1872368Z (/usr/share/texlive/texmf-dist/tex/latex/base/article.cls
+2026-12-22T09:50:35.1872893Z Document Class: article 2025/01/22 v1.4n Standard LaTeX document class
+2026-12-22T09:50:35.1900364Z (/usr/share/texlive/texmf-dist/tex/latex/base/size12.clo))
+2026-12-22T09:50:35.1910212Z (/usr/share/texlive/texmf-dist/tex/latex/graphics/graphicx.sty
+2026-12-22T09:50:35.1923240Z (/usr/share/texlive/texmf-dist/tex/latex/graphics/keyval.sty)
+2026-12-22T09:50:35.1932342Z (/usr/share/texlive/texmf-dist/tex/latex/graphics/graphics.sty
+2026-12-22T09:50:35.1942347Z (/usr/share/texlive/texmf-dist/tex/latex/graphics/trig.sty)
+2026-12-22T09:50:35.1949860Z (/usr/share/texlive/texmf-dist/tex/latex/graphics-cfg/graphics.cfg)
+2026-12-22T09:50:35.2007379Z (/usr/share/texlive/texmf-dist/tex/latex/graphics-def/pdftex.def))) (./main.spl
+2026-12-22T09:50:35.2074600Z ) (/usr/share/texlive/texmf-dist/tex/latex/natbib/natbib.sty))
+2026-12-22T09:50:35.2090304Z (/usr/share/texlive/texmf-dist/tex/latex/booktabs/booktabs.sty)
+2026-12-22T09:50:35.2100361Z (/usr/share/texlive/texmf-dist/tex/latex/hyperref/hyperref.sty
+2026-12-22T09:50:35.2116654Z (/usr/share/texlive/texmf-dist/tex/generic/iftex/iftex.sty)
+2026-12-22T09:50:35.2134150Z (/usr/share/texlive/texmf-dist/tex/latex/kvsetkeys/kvsetkeys.sty)
+2026-12-22T09:50:35.2148675Z (/usr/share/texlive/texmf-dist/tex/generic/kvdefinekeys/kvdefinekeys.sty)
+2026-12-22T09:50:35.2160051Z (/usr/share/texlive/texmf-dist/tex/generic/pdfescape/pdfescape.sty
+2026-12-22T09:50:35.2177933Z (/usr/share/texlive/texmf-dist/tex/generic/ltxcmds/ltxcmds.sty)
+2026-12-22T09:50:35.2190055Z (/usr/share/texlive/texmf-dist/tex/generic/pdftexcmds/pdftexcmds.sty
+2026-12-22T09:50:35.2214464Z (/usr/share/texlive/texmf-dist/tex/generic/infwarerr/infwarerr.sty)))
+2026-12-22T09:50:35.2248818Z (/usr/share/texlive/texmf-dist/tex/latex/hycolor/hycolor.sty)
+2026-12-22T09:50:35.2259309Z (/usr/share/texlive/texmf-dist/tex/latex/hyperref/nameref.sty
+2026-12-22T09:50:35.2281245Z (/usr/share/texlive/texmf-dist/tex/latex/refcount/refcount.sty)
+2026-12-22T09:50:35.2292569Z (/usr/share/texlive/texmf-dist/tex/generic/gettitlestring/gettitlestring.sty
+2026-12-22T09:50:35.2369509Z (/usr/share/texlive/texmf-dist/tex/latex/kvoptions/kvoptions.sty)))
+2026-12-22T09:50:35.2393279Z (/usr/share/texlive/texmf-dist/tex/generic/stringenc/stringenc.sty)
+2026-12-22T09:50:35.2422731Z (/usr/share/texlive/texmf-dist/tex/latex/hyperref/pd1enc.def)
+2026-12-22T09:50:35.2447318Z (/usr/share/texlive/texmf-dist/tex/generic/intcalc/intcalc.sty)
+2026-12-22T09:50:35.2581282Z (/usr/share/texlive/texmf-dist/tex/latex/hyperref/puenc.def)
+2026-12-22T09:50:35.2602295Z (/usr/share/texlive/texmf-dist/tex/latex/url/url.sty)
+2026-12-22T09:50:35.2618215Z (/usr/share/texlive/texmf-dist/tex/generic/bitset/bitset.sty
+2026-12-22T09:50:35.2710570Z (/usr/share/texlive/texmf-dist/tex/generic/bigintcalc/bigintcalc.sty)))
+2026-12-22T09:50:35.2731815Z (/usr/share/texlive/texmf-dist/tex/latex/hyperref/hpdftex.def
+2026-12-22T09:50:35.2763363Z (/usr/share/texlive/texmf-dist/tex/latex/rerunfilecheck/rerunfilecheck.sty
+2026-12-22T09:50:35.2792478Z (/usr/share/texlive/texmf-dist/tex/generic/uniquecounter/uniquecounter.sty)))
+2026-12-22T09:50:35.2805850Z (/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsmath.sty
+2026-12-22T09:50:35.2806336Z For additional information on amsmath, use the `?' option.
+2026-12-22T09:50:35.2814866Z (/usr/share/texlive/texmf-dist/tex/latex/amsmath/amstext.sty
+2026-12-22T09:50:35.2830272Z (/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsgen.sty))
+2026-12-22T09:50:35.2843112Z (/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsbsy.sty)
+2026-12-22T09:50:35.2985042Z (/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsopn.sty)) (./main.aux)
+2026-12-22T09:50:35.2994276Z (/usr/share/texlive/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
+2026-12-22T09:50:35.2994777Z [Loading MPS to PDF converter (version 2006.09.02).]
+2026-12-22T09:50:35.3018450Z ) (/usr/share/texlive/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty
+2026-12-22T09:50:35.3043460Z (/usr/share/texlive/texmf-dist/tex/latex/grfext/grfext.sty)
+2026-12-22T09:50:35.3060940Z (/usr/share/texlive/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg))
+2026-12-22T09:50:35.3171851Z (./main.out) (./main.out) (./sections/01_introduction.tex [1{/var/lib/texmf/fon
+2026-12-22T09:50:35.3275891Z ts/map/pdftex/updmap/pdftex.map}] [2]) (./sections/02_related_work.tex [3]
+2026-12-22T09:50:35.3276266Z 
+2026-12-22T09:50:35.3276571Z Package natbib Warning: Citation `TODO_multimodal_crop_health_fusion' on page 4
+2026-12-22T09:50:35.3277071Z  undefined on input line 14.
+2026-12-22T09:50:35.3277199Z 
+2026-12-22T09:50:35.3277202Z 
+2026-12-22T09:50:35.3277361Z Package natbib Warning: Citation `TODO_expert_escalation_agriculture' on page 4
+2026-12-22T09:50:35.3277669Z  undefined on input line 19.
+2026-12-22T09:50:35.3277802Z 
+2026-12-22T09:50:35.3306068Z [4]
+2026-12-22T09:50:35.3306189Z 
+2026-12-22T09:50:35.3306461Z Package natbib Warning: Citation `TODO_geospatial_surveillance_agriculture' on 
+2026-12-22T09:50:35.3307060Z page 5 undefined on input line 29.
+2026-12-22T09:50:35.3307207Z 
+2026-12-22T09:50:35.3349122Z [5] (./tables/table3_comparison.tex
+2026-12-22T09:50:35.3349520Z Underfull \hbox (badness 3895) in paragraph at lines 10--10
+2026-12-22T09:50:35.3349950Z []\T1/cmr/m/n/10 Focus stated in the cited
+2026-12-22T09:50:35.3350179Z 
+2026-12-22T09:50:35.3350375Z Underfull \hbox (badness 10000) in paragraph at lines 13--14
+2026-12-22T09:50:35.3351050Z \T1/cmr/m/n/10 diagnostic mo-ti-va-tion for
+2026-12-22T09:50:35.3351279Z 
+2026-12-22T09:50:35.3351464Z Underfull \hbox (badness 2012) in paragraph at lines 14--14
+2026-12-22T09:50:35.3351871Z []\T1/cmr/m/n/10 Comparative study of fine-
+2026-12-22T09:50:35.3352093Z 
+2026-12-22T09:50:35.3352276Z Underfull \hbox (badness 1377) in paragraph at lines 14--15
+2026-12-22T09:50:35.3352661Z []\T1/cmr/m/n/10 Represents model-level im-age
+2026-12-22T09:50:35.3352820Z 
+2026-12-22T09:50:35.3352935Z Underfull \hbox (badness 1394) in paragraph at lines 14--15
+2026-12-22T09:50:35.3353211Z \T1/cmr/m/n/10 iden-ti-fi-ca-tion work; the pro-
+2026-12-22T09:50:35.3353378Z 
+2026-12-22T09:50:35.3353506Z Underfull \hbox (badness 1917) in paragraph at lines 14--15
+2026-12-22T09:50:35.3353793Z \T1/cmr/m/n/10 posed ar-chi-tec-ture is model-
+2026-12-22T09:50:35.3353944Z 
+2026-12-22T09:50:35.3354070Z Underfull \hbox (badness 10000) in paragraph at lines 17--17
+2026-12-22T09:50:35.3354337Z []\T1/cmr/m/n/10 Kamilaris and
+2026-12-22T09:50:35.3354457Z 
+2026-12-22T09:50:35.3354585Z Underfull \hbox (badness 1490) in paragraph at lines 17--17
+2026-12-22T09:50:35.3354858Z []\T1/cmr/m/n/10 Survey of deep learn-ing in
+2026-12-22T09:50:35.3355008Z 
+2026-12-22T09:50:35.3355124Z Underfull \hbox (badness 10000) in paragraph at lines 19--20
+2026-12-22T09:50:35.3355391Z []\T1/cmr/m/n/10 Motivates the small-holder
+2026-12-22T09:50:35.3355686Z 
+2026-12-22T09:50:35.3355812Z Underfull \hbox (badness 10000) in paragraph at lines 21--21
+2026-12-22T09:50:35.3356082Z []\T1/cmr/m/n/10 Integrated decision-support
+2026-12-22T09:50:35.3356224Z 
+2026-12-22T09:50:35.3356348Z Underfull \hbox (badness 1701) in paragraph at lines 21--21
+2026-12-22T09:50:35.3356621Z \T1/cmr/m/n/10 ar-chi-tec-ture for multi-factor
+2026-12-22T09:50:35.3356780Z 
+2026-12-22T09:50:35.3357106Z Underfull \hbox (badness 10000) in paragraph at lines 21--22
+2026-12-22T09:50:35.3357377Z \T1/cmr/m/n/10 missing-modality record-ing,
+2026-12-22T09:50:35.3357532Z 
+2026-12-22T09:50:35.3357648Z Underfull \hbox (badness 10000) in paragraph at lines 21--22
+2026-12-22T09:50:35.3357922Z \T1/cmr/m/n/10 cal-i-brated es-ca-la-tion with
+2026-12-22T09:50:35.3358081Z 
+2026-12-22T09:50:35.3358205Z Underfull \hbox (badness 1158) in paragraph at lines 21--22
+2026-12-22T09:50:35.3358482Z \T1/cmr/m/n/10 mul-ti-lin-gual ad-vi-sory sur-face,
+2026-12-22T09:50:35.3378987Z )) (./sections/03_problem_framing.tex
+2026-12-22T09:50:35.3379410Z Overfull \hbox (212.59628pt too wide) in paragraph at lines 4--5
+2026-12-22T09:50:35.3379940Z \T1/cmr/m/n/12 lated rec-om-men-da-tion for a small-holder con-text. Let $\OMS/
+2026-12-22T09:50:35.3380315Z cmsy/m/n/12 M \OT1/cmr/m/n/12 = \OMS/cmsy/m/n/12 f[]\OML/cmm/m/it/12 ; []; []; 
+2026-12-22T09:50:35.3380598Z []; []\OMS/cmsy/m/n/12 g$
+2026-12-22T09:50:35.3457635Z [6] [7] [8]) (./sections/04_architecture.tex
+2026-12-22T09:50:35.3458074Z Overfull \hbox (1.78493pt too wide) in paragraph at lines 9--10
+2026-12-22T09:50:35.3458568Z \T1/cmr/m/n/12 re-pro-duces the com-po-nent view from \T1/cmtt/m/n/12 docs/arch
+2026-12-22T09:50:35.3458891Z itecture/overview.md\T1/cmr/m/n/12 , and
+2026-12-22T09:50:35.3459031Z 
+2026-12-22T09:50:35.3459163Z Overfull \hbox (78.99391pt too wide) in paragraph at lines 9--10
+2026-12-22T09:50:35.3459498Z \T1/cmr/m/n/12 Fig-ure []2[] re-pro-duces the end-to-end data-flow view from \T
+2026-12-22T09:50:35.3459829Z 1/cmtt/m/n/12 docs/architecture/data_flow.md\T1/cmr/m/n/12 .
+2026-12-22T09:50:35.3489898Z [9] (./tables/table1_modalities.tex
+2026-12-22T09:50:35.3490287Z Underfull \hbox (badness 10000) in paragraph at lines 10--10
+2026-12-22T09:50:35.3490718Z []\T1/cmr/m/n/10.95 Primary repos-i-tory
+2026-12-22T09:50:35.3490931Z 
+2026-12-22T09:50:35.3491127Z Overfull \hbox (1.85345pt too wide) in paragraph at lines 10--10
+2026-12-22T09:50:35.3491531Z []\T1/cmr/m/n/10.95 Status| 
+2026-12-22T09:50:35.3491712Z 
+2026-12-22T09:50:35.3491905Z Overfull \hbox (61.81166pt too wide) in paragraph at lines 12--12
+2026-12-22T09:50:35.3492419Z []\T1/cmtt/m/n/10.95 src/pages/DiseaseDetection.tsx\T1/cmr/m/n/10.95 ,
+2026-12-22T09:50:35.3492949Z 
+2026-12-22T09:50:35.3493124Z Underfull \hbox (badness 10000) in paragraph at lines 12--12
+2026-12-22T09:50:35.3493465Z \T1/cmtt/m/n/10.95 src/data/mock.ts
+2026-12-22T09:50:35.3493591Z 
+2026-12-22T09:50:35.3493721Z Overfull \hbox (6.31296pt too wide) in paragraph at lines 12--12
+2026-12-22T09:50:35.3493984Z []\T1/cmr/m/n/10.95 MOCK| 
+2026-12-22T09:50:35.3494097Z 
+2026-12-22T09:50:35.3494222Z Underfull \hbox (badness 10000) in paragraph at lines 13--13
+2026-12-22T09:50:35.3494485Z []\T1/cmr/m/n/10.95 Pest-trap
+2026-12-22T09:50:35.3494616Z 
+2026-12-22T09:50:35.3494746Z Overfull \hbox (44.83655pt too wide) in paragraph at lines 13--13
+2026-12-22T09:50:35.3495080Z []\T1/cmtt/m/n/10.95 src/pages/PestDetection.tsx\T1/cmr/m/n/10.95 ,
+2026-12-22T09:50:35.3495280Z 
+2026-12-22T09:50:35.3495407Z Underfull \hbox (badness 10000) in paragraph at lines 13--13
+2026-12-22T09:50:35.3495670Z \T1/cmtt/m/n/10.95 src/data/mock.ts
+2026-12-22T09:50:35.3495796Z 
+2026-12-22T09:50:35.3495927Z Overfull \hbox (3.8046pt too wide) in paragraph at lines 13--13
+2026-12-22T09:50:35.3496270Z \T1/cmr/m/n/10.95 (\T1/cmtt/m/n/10.95 simulatedPestResult\T1/cmr/m/n/10.95 ,
+2026-12-22T09:50:35.3496478Z 
+2026-12-22T09:50:35.3496611Z Overfull \hbox (6.31296pt too wide) in paragraph at lines 13--13
+2026-12-22T09:50:35.3497060Z []\T1/cmr/m/n/10.95 MOCK| 
+2026-12-22T09:50:35.3497308Z 
+2026-12-22T09:50:35.3497427Z Underfull \hbox (badness 10000) in paragraph at lines 14--14
+2026-12-22T09:50:35.3497693Z []\T1/cmtt/m/n/10.95 src/data/mock.ts
+2026-12-22T09:50:35.3497832Z 
+2026-12-22T09:50:35.3497956Z Underfull \hbox (badness 10000) in paragraph at lines 14--14
+2026-12-22T09:50:35.3498257Z \T1/cmr/m/n/10.95 (\T1/cmtt/m/n/10.95 weather\T1/cmr/m/n/10.95 ),
+2026-12-22T09:50:35.3498438Z 
+2026-12-22T09:50:35.3498559Z Underfull \hbox (badness 10000) in paragraph at lines 14--14
+2026-12-22T09:50:35.3498817Z \T1/cmtt/m/n/10.95 .env.example
+2026-12-22T09:50:35.3498935Z 
+2026-12-22T09:50:35.3499069Z Overfull \hbox (10.67189pt too wide) in paragraph at lines 14--14
+2026-12-22T09:50:35.3499403Z \T1/cmr/m/n/10.95 (\T1/cmtt/m/n/10.95 VITE_WEATHER_API_KEY\T1/cmr/m/n/10.95 )| 
+2026-12-22T09:50:35.3499617Z 
+2026-12-22T09:50:35.3499619Z 
+2026-12-22T09:50:35.3499744Z Overfull \hbox (6.31296pt too wide) in paragraph at lines 14--14
+2026-12-22T09:50:35.3500001Z []\T1/cmr/m/n/10.95 MOCK| 
+2026-12-22T09:50:35.3500120Z 
+2026-12-22T09:50:35.3500237Z Underfull \hbox (badness 10000) in paragraph at lines 14--15
+2026-12-22T09:50:35.3500498Z []\T1/cmr/m/n/10.95 Constant mock weather;
+2026-12-22T09:50:35.3500637Z 
+2026-12-22T09:50:35.3500753Z Underfull \hbox (badness 10000) in paragraph at lines 15--15
+2026-12-22T09:50:35.3501005Z []\T1/cmtt/m/n/10.95 src/data/mock.ts
+2026-12-22T09:50:35.3501140Z 
+2026-12-22T09:50:35.3501252Z Underfull \hbox (badness 10000) in paragraph at lines 15--15
+2026-12-22T09:50:35.3501563Z \T1/cmr/m/n/10.95 (\T1/cmtt/m/n/10.95 CROP_STAGES\T1/cmr/m/n/10.95 ,
+2026-12-22T09:50:35.3501755Z 
+2026-12-22T09:50:35.3501882Z Overfull \hbox (15.12134pt too wide) in paragraph at lines 15--15
+2026-12-22T09:50:35.3502200Z \T1/cmtt/m/n/10.95 currentFarm.cropStage\T1/cmr/m/n/10.95 ),
+2026-12-22T09:50:35.3502374Z 
+2026-12-22T09:50:35.3502499Z Overfull \hbox (58.78557pt too wide) in paragraph at lines 15--15
+2026-12-22T09:50:35.3502790Z \T1/cmtt/m/n/10.95 src/pages/CropRegistration.tsx| 
+2026-12-22T09:50:35.3502956Z 
+2026-12-22T09:50:35.3503085Z Overfull \hbox (6.31296pt too wide) in paragraph at lines 15--15
+2026-12-22T09:50:35.3503349Z []\T1/cmr/m/n/10.95 MOCK| 
+2026-12-22T09:50:35.3503471Z 
+2026-12-22T09:50:35.3503587Z Underfull \hbox (badness 10000) in paragraph at lines 16--16
+2026-12-22T09:50:35.3503839Z []\T1/cmr/m/n/10.95 Location /
+2026-12-22T09:50:35.3503964Z 
+2026-12-22T09:50:35.3504083Z Overfull \hbox (61.81166pt too wide) in paragraph at lines 16--16
+2026-12-22T09:50:35.3504415Z []\T1/cmtt/m/n/10.95 src/pages/CropRegistration.tsx\T1/cmr/m/n/10.95 ,
+2026-12-22T09:50:35.3504616Z 
+2026-12-22T09:50:35.3504837Z Underfull \hbox (badness 10000) in paragraph at lines 16--16
+2026-12-22T09:50:35.3505100Z \T1/cmtt/m/n/10.95 src/data/mock.ts
+2026-12-22T09:50:35.3505228Z 
+2026-12-22T09:50:35.3505347Z Underfull \hbox (badness 10000) in paragraph at lines 16--16
+2026-12-22T09:50:35.3505639Z \T1/cmr/m/n/10.95 (\T1/cmtt/m/n/10.95 Farm.position\T1/cmr/m/n/10.95 ,
+2026-12-22T09:50:35.3505830Z 
+2026-12-22T09:50:35.3505952Z Overfull \hbox (6.31296pt too wide) in paragraph at lines 16--16
+2026-12-22T09:50:35.3506207Z []\T1/cmr/m/n/10.95 MOCK| 
+2026-12-22T09:50:35.3506320Z 
+2026-12-22T09:50:35.3506428Z Underfull \hbox (badness 10000) in paragraph at lines 17--17
+2026-12-22T09:50:35.3506680Z []\T1/cmr/m/n/10.95 Historical
+2026-12-22T09:50:35.3506792Z 
+2026-12-22T09:50:35.3507036Z Underfull \hbox (badness 10000) in paragraph at lines 17--17
+2026-12-22T09:50:35.3507284Z \T1/cmr/m/n/10.95 out-break
+2026-12-22T09:50:35.3507398Z 
+2026-12-22T09:50:35.3507520Z Underfull \hbox (badness 10000) in paragraph at lines 17--17
+2026-12-22T09:50:35.3507773Z []\T1/cmtt/m/n/10.95 src/data/mock.ts
+2026-12-22T09:50:35.3507908Z 
+2026-12-22T09:50:35.3508025Z Overfull \hbox (15.12134pt too wide) in paragraph at lines 17--17
+2026-12-22T09:50:35.3508355Z \T1/cmr/m/n/10.95 (\T1/cmtt/m/n/10.95 regionalOutbreakTrend\T1/cmr/m/n/10.95 ,
+2026-12-22T09:50:35.3508575Z 
+2026-12-22T09:50:35.3508691Z Underfull \hbox (badness 10000) in paragraph at lines 17--17
+2026-12-22T09:50:35.3509089Z \T1/cmtt/m/n/10.95 hotspots\T1/cmr/m/n/10.95 ,
+2026-12-22T09:50:35.3509235Z 
+2026-12-22T09:50:35.3509364Z Overfull \hbox (6.31296pt too wide) in paragraph at lines 17--17
+2026-12-22T09:50:35.3509628Z []\T1/cmr/m/n/10.95 MOCK| 
+2026-12-22T09:50:35.3510171Z )
+2026-12-22T09:50:35.3510483Z Overfull \hbox (39.07854pt too wide) in paragraph at lines 34--35
+2026-12-22T09:50:35.3511025Z \T1/cmtt/m/n/12 GeoPoint\T1/cmr/m/n/12 , \T1/cmtt/m/n/12 LeafImageRecord\T1/cmr
+2026-12-22T09:50:35.3511449Z /m/n/12 , \T1/cmtt/m/n/12 PestTrapRecord\T1/cmr/m/n/12 , \T1/cmtt/m/n/12 Weathe
+2026-12-22T09:50:35.3511808Z rRecord\T1/cmr/m/n/12 , \T1/cmtt/m/n/12 CropStageRecord\T1/cmr/m/n/12 ,
+2026-12-22T09:50:35.3549663Z [10] [11]
+2026-12-22T09:50:35.3550008Z Overfull \hbox (30.05717pt too wide) in paragraph at lines 48--49
+2026-12-22T09:50:35.3550564Z []\T1/cmr/m/n/12 The un-cer-tainty com-po-nent lives in \T1/cmtt/m/n/12 uncerta
+2026-12-22T09:50:35.3550920Z inty/ \T1/cmr/m/n/12 and turns a \T1/cmtt/m/n/12 RiskAssessment
+2026-12-22T09:50:35.3551116Z 
+2026-12-22T09:50:35.3551244Z Overfull \hbox (64.9445pt too wide) in paragraph at lines 48--49
+2026-12-22T09:50:35.3551593Z \T1/cmr/m/n/12 re-view bud-get, and an au-dit log, as doc-u-mented in \T1/cmtt/
+2026-12-22T09:50:35.3551953Z m/n/12 docs/architecture/uncertainty.md\T1/cmr/m/n/12 .
+2026-12-22T09:50:35.3584112Z [12]
+2026-12-22T09:50:35.3584465Z Overfull \hbox (97.72734pt too wide) in paragraph at lines 53--54
+2026-12-22T09:50:35.3585038Z \T1/cmr/m/n/12 pro-duces a rule-based ex-pla-na-tion for a risk as-sess-ment, f
+2026-12-22T09:50:35.3585617Z ol-low-ing \T1/cmtt/m/n/12 docs/architecture/twin.md\T1/cmr/m/n/12 .
+2026-12-22T09:50:35.3585946Z 
+2026-12-22T09:50:35.3586144Z Overfull \hbox (62.32147pt too wide) in paragraph at lines 58--59
+2026-12-22T09:50:35.3586688Z \T1/cmr/m/n/12 com-par-i-son and a tier as-sign-ment, as doc-u-mented in \T1/cm
+2026-12-22T09:50:35.3587333Z tt/m/n/12 docs/architecture/economics.md\T1/cmr/m/n/12 .
+2026-12-22T09:50:35.3587573Z 
+2026-12-22T09:50:35.3587707Z Overfull \hbox (75.3447pt too wide) in paragraph at lines 63--64
+2026-12-22T09:50:35.3588051Z []\T1/cmr/m/n/12 The ad-vi-sory layer in \T1/cmtt/m/n/12 advisory/ \T1/cmr/m/n/
+2026-12-22T09:50:35.3588415Z 12 con-sumes a \T1/cmtt/m/n/12 UrgencyDecision\T1/cmr/m/n/12 , an \T1/cmtt/m/n/
+2026-12-22T09:50:35.3588713Z 12 ExplanationRecord\T1/cmr/m/n/12 ,
+2026-12-22T09:50:35.3588850Z 
+2026-12-22T09:50:35.3588979Z Overfull \hbox (8.38467pt too wide) in paragraph at lines 63--64
+2026-12-22T09:50:35.3589321Z \T1/cmr/m/n/12 en-tries with a BM25 re-triever, ap-plies a re-fusal pol-icy, an
+2026-12-22T09:50:35.3589617Z d pro-duces a template-
+2026-12-22T09:50:35.3589875Z 
+2026-12-22T09:50:35.3590010Z Overfull \hbox (128.58855pt too wide) in paragraph at lines 63--64
+2026-12-22T09:50:35.3590373Z \T1/cmr/m/n/12 grounded re-sponse with mul-ti-lin-gual scaf-fold-ing, as doc-u-
+2026-12-22T09:50:35.3590753Z mented in \T1/cmtt/m/n/12 docs/architecture/advisory.md\T1/cmr/m/n/12 .
+2026-12-22T09:50:35.3603699Z [13]
+2026-12-22T09:50:35.3604026Z Overfull \hbox (19.63885pt too wide) in paragraph at lines 68--69
+2026-12-22T09:50:35.3604580Z \T1/cmr/m/n/12 aggregation de-sign, as doc-u-mented in \T1/cmtt/m/n/12 docs/arc
+2026-12-22T09:50:35.3605063Z hitecture/federated_edge.md\T1/cmr/m/n/12 .
+2026-12-22T09:50:35.3618763Z ) (./sections/05_design_decisions.tex
+2026-12-22T09:50:35.3619195Z Overfull \hbox (9.05342pt too wide) in paragraph at lines 73--1
+2026-12-22T09:50:35.3619705Z \T1/cmr/m/n/12 plainer; \T1/cmtt/m/n/12 economics/ \T1/cmr/m/n/12 im-ple-ments 
+2026-12-22T09:50:35.3620060Z cost com-par-i-son and ur-gency tiers; \T1/cmtt/m/n/12 advisory/
+2026-12-22T09:50:35.3656296Z [14] (./tables/table2_design_decisions.tex
+2026-12-22T09:50:35.3656756Z Underfull \hbox (badness 10000) in paragraph at lines 10--10
+2026-12-22T09:50:35.3657268Z []\T1/cmr/m/n/10 Alternative con-
+2026-12-22T09:50:35.3657469Z 
+2026-12-22T09:50:35.3657654Z Underfull \hbox (badness 10000) in paragraph at lines 12--12
+2026-12-22T09:50:35.3669729Z []\T1/cmr/m/n/10 Weighted late
+2026-12-22T09:50:35.3670229Z 
+2026-12-22T09:50:35.3670440Z Underfull \hbox (badness 8000) in paragraph at lines 12--12
+2026-12-22T09:50:35.3670863Z \T1/cmr/m/n/10 fu-sion over per-
+2026-12-22T09:50:35.3671070Z 
+2026-12-22T09:50:35.3671254Z Underfull \hbox (badness 10000) in paragraph at lines 12--12
+2026-12-22T09:50:35.3671664Z []\T1/cmr/m/n/10 Early fu-sion of
+2026-12-22T09:50:35.3671862Z 
+2026-12-22T09:50:35.3672048Z Underfull \hbox (badness 10000) in paragraph at lines 13--13
+2026-12-22T09:50:35.3672451Z []\T1/cmr/m/n/10 Fusion
+2026-12-22T09:50:35.3672616Z 
+2026-12-22T09:50:35.3672818Z Underfull \hbox (badness 10000) in paragraph at lines 13--13
+2026-12-22T09:50:35.3673238Z \T1/cmr/m/n/10 missing-modality
+2026-12-22T09:50:35.3673415Z 
+2026-12-22T09:50:35.3673548Z Underfull \hbox (badness 7203) in paragraph at lines 13--14
+2026-12-22T09:50:35.3673845Z []\T1/cmr/m/n/10 Maximizes use-ful-ness when a
+2026-12-22T09:50:35.3674017Z 
+2026-12-22T09:50:35.3674146Z Underfull \hbox (badness 10000) in paragraph at lines 14--14
+2026-12-22T09:50:35.3674410Z []\T1/cmr/m/n/10 Fusion
+2026-12-22T09:50:35.3674523Z 
+2026-12-22T09:50:35.3674645Z Underfull \hbox (badness 10000) in paragraph at lines 14--14
+2026-12-22T09:50:35.3674897Z \T1/cmr/m/n/10 miss-ing
+2026-12-22T09:50:35.3675005Z 
+2026-12-22T09:50:35.3675127Z Underfull \hbox (badness 10000) in paragraph at lines 15--15
+2026-12-22T09:50:35.3675377Z []\T1/cmr/m/n/10 Fusion
+2026-12-22T09:50:35.3675478Z 
+2026-12-22T09:50:35.3675596Z Underfull \hbox (badness 10000) in paragraph at lines 15--15
+2026-12-22T09:50:35.3675850Z []\T1/cmr/m/n/10 ILLUSTRATIVE
+2026-12-22T09:50:35.3675975Z 
+2026-12-22T09:50:35.3676094Z Underfull \hbox (badness 1448) in paragraph at lines 15--16
+2026-12-22T09:50:35.3676376Z []\T1/cmr/m/n/10 No train-ing data or val-i-da-tion
+2026-12-22T09:50:35.3676544Z 
+2026-12-22T09:50:35.3676659Z Underfull \hbox (badness 10000) in paragraph at lines 17--17
+2026-12-22T09:50:35.3677121Z []\T1/cmr/m/n/10 Bounded sliding-
+2026-12-22T09:50:35.3677251Z 
+2026-12-22T09:50:35.3677368Z Underfull \hbox (badness 10000) in paragraph at lines 17--17
+2026-12-22T09:50:35.3677617Z \T1/cmr/m/n/10 window re-view
+2026-12-22T09:50:35.3677728Z 
+2026-12-22T09:50:35.3677852Z Underfull \hbox (badness 1178) in paragraph at lines 17--17
+2026-12-22T09:50:35.3678109Z []\T1/cmr/m/n/10 Unlimited es-ca-la-
+2026-12-22T09:50:35.3678246Z 
+2026-12-22T09:50:35.3678356Z Underfull \hbox (badness 10000) in paragraph at lines 18--18
+2026-12-22T09:50:35.3678614Z []\T1/cmr/m/n/10 Abstain pol-icy
+2026-12-22T09:50:35.3678749Z 
+2026-12-22T09:50:35.3678872Z Underfull \hbox (badness 8189) in paragraph at lines 18--18
+2026-12-22T09:50:35.3679284Z []\T1/cmr/m/n/10 Budget-first pol-
+2026-12-22T09:50:35.3679422Z 
+2026-12-22T09:50:35.3679544Z Underfull \hbox (badness 1968) in paragraph at lines 20--20
+2026-12-22T09:50:35.3679794Z []\T1/cmr/m/n/10 Rule-based causal
+2026-12-22T09:50:35.3679916Z 
+2026-12-22T09:50:35.3680042Z Underfull \hbox (badness 10000) in paragraph at lines 20--20
+2026-12-22T09:50:35.3680302Z []\T1/cmr/m/n/10 Learned causal
+2026-12-22T09:50:35.3680429Z 
+2026-12-22T09:50:35.3680540Z Underfull \hbox (badness 10000) in paragraph at lines 21--21
+2026-12-22T09:50:35.3680792Z []\T1/cmr/m/n/10 Large lan-guage
+2026-12-22T09:50:35.3680922Z 
+2026-12-22T09:50:35.3681031Z Underfull \hbox (badness 10000) in paragraph at lines 22--22
+2026-12-22T09:50:35.3681280Z []\T1/cmr/m/n/10 Rolling weather
+2026-12-22T09:50:35.3681394Z 
+2026-12-22T09:50:35.3681510Z Underfull \hbox (badness 10000) in paragraph at lines 23--23
+2026-12-22T09:50:35.3681763Z []\T1/cmr/m/n/10 Inspectable al-ge-
+2026-12-22T09:50:35.3681891Z 
+2026-12-22T09:50:35.3682014Z Underfull \hbox (badness 3128) in paragraph at lines 23--23
+2026-12-22T09:50:35.3682265Z \T1/cmr/m/n/10 braic cost model
+2026-12-22T09:50:35.3682389Z 
+2026-12-22T09:50:35.3682505Z Underfull \hbox (badness 10000) in paragraph at lines 23--23
+2026-12-22T09:50:35.3682760Z []\T1/cmr/m/n/10 Opaque scor-ing
+2026-12-22T09:50:35.3682886Z 
+2026-12-22T09:50:35.3682997Z Underfull \hbox (badness 10000) in paragraph at lines 24--24
+2026-12-22T09:50:35.3683355Z []\T1/cmr/m/n/10 Template-based
+2026-12-22T09:50:35.3683482Z 
+2026-12-22T09:50:35.3683608Z Underfull \hbox (badness 10000) in paragraph at lines 24--24
+2026-12-22T09:50:35.3683863Z \T1/cmr/m/n/10 gen-er-a-tor as CI
+2026-12-22T09:50:35.3683990Z 
+2026-12-22T09:50:35.3684108Z Underfull \hbox (badness 10000) in paragraph at lines 24--24
+2026-12-22T09:50:35.3684358Z []\T1/cmr/m/n/10 Large lan-guage
+2026-12-22T09:50:35.3684483Z 
+2026-12-22T09:50:35.3684594Z Underfull \hbox (badness 10000) in paragraph at lines 25--25
+2026-12-22T09:50:35.3684839Z []\T1/cmr/m/n/10 Advisory
+2026-12-22T09:50:35.3684953Z 
+2026-12-22T09:50:35.3685070Z Underfull \hbox (badness 10000) in paragraph at lines 25--25
+2026-12-22T09:50:35.3685319Z []\T1/cmr/m/n/10 Knowledge-base
+2026-12-22T09:50:35.3685471Z 
+2026-12-22T09:50:35.3685589Z Underfull \hbox (badness 10000) in paragraph at lines 25--25
+2026-12-22T09:50:35.3685839Z \T1/cmr/m/n/10 en-tries re-quire
+2026-12-22T09:50:35.3685957Z 
+2026-12-22T09:50:35.3686072Z Underfull \hbox (badness 10000) in paragraph at lines 25--25
+2026-12-22T09:50:35.3686321Z \T1/cmr/m/n/10 non-empty ci-ta-
+2026-12-22T09:50:35.3686441Z 
+2026-12-22T09:50:35.3686552Z Underfull \hbox (badness 10000) in paragraph at lines 25--25
+2026-12-22T09:50:35.3686888Z []\T1/cmr/m/n/10 Unconstrained
+2026-12-22T09:50:35.3687013Z 
+2026-12-22T09:50:35.3687126Z Underfull \hbox (badness 4479) in paragraph at lines 26--26
+2026-12-22T09:50:35.3687391Z []\T1/cmr/m/n/10 Decision ag-gre-ga-
+2026-12-22T09:50:35.3687523Z 
+2026-12-22T09:50:35.3687640Z Underfull \hbox (badness 7468) in paragraph at lines 26--26
+2026-12-22T09:50:35.3687893Z []\T1/cmr/m/n/10 Federated model
+2026-12-22T09:50:35.3688009Z 
+2026-12-22T09:50:35.3688125Z Underfull \hbox (badness 10000) in paragraph at lines 26--27
+2026-12-22T09:50:35.3688402Z []\T1/cmr/m/n/10 Aggregates de-ci-sion statis-tics
+2026-12-22T09:50:35.3688568Z 
+2026-12-22T09:50:35.3688676Z Underfull \hbox (badness 10000) in paragraph at lines 26--27
+2026-12-22T09:50:35.3688957Z \T1/cmr/m/n/10 only; no model train-ing is
+2026-12-22T09:50:35.3689107Z 
+2026-12-22T09:50:35.3689218Z Underfull \hbox (badness 10000) in paragraph at lines 27--27
+2026-12-22T09:50:35.3689471Z []\T1/cmr/m/n/10 Federated
+2026-12-22T09:50:35.3689579Z 
+2026-12-22T09:50:35.3689695Z Underfull \hbox (badness 10000) in paragraph at lines 27--27
+2026-12-22T09:50:35.3689944Z []\T1/cmr/m/n/10 Laplace dif-fer-
+2026-12-22T09:50:35.3690064Z 
+2026-12-22T09:50:35.3690181Z Underfull \hbox (badness 10000) in paragraph at lines 27--27
+2026-12-22T09:50:35.3690424Z \T1/cmr/m/n/10 en-tial pri-vacy
+2026-12-22T09:50:35.3690547Z 
+2026-12-22T09:50:35.3690801Z LaTeX Warning: Float too large for page by 48.92302pt on input line 30.
+2026-12-22T09:50:35.3691022Z 
+2026-12-22T09:50:35.3802219Z ) [15] [16] [17]) (./sections/06_expert_validation.tex [18]
+2026-12-22T09:50:35.3802637Z Overfull \hbox (51.33528pt too wide) in paragraph at lines 8--9
+2026-12-22T09:50:35.3802998Z []\T1/cmr/m/n/12 Figure []3[] shows the es-ca-la-tion work-flow from \T1/cmtt/m
+2026-12-22T09:50:35.3803346Z /n/12 docs/architecture/uncertainty.md\T1/cmr/m/n/12 .
+2026-12-22T09:50:35.3803517Z 
+2026-12-22T09:50:35.3803644Z Underfull \hbox (badness 2486) in paragraph at lines 14--14
+2026-12-22T09:50:35.3803977Z []\T1/cmr/m/n/10 Figure 3: []Escalation and expert-validation work-flow. The de
+2026-12-22T09:50:35.3804272Z -sign chain runs
+2026-12-22T09:50:35.3804378Z 
+2026-12-22T09:50:35.3804492Z Underfull \hbox (badness 2717) in paragraph at lines 14--14
+2026-12-22T09:50:35.3804831Z \T1/cmr/m/n/10 view bud-get, and the au-dit log to the ex-pert re-view queue, a
+2026-12-22T09:50:35.3805151Z s spec-i-fied in
+2026-12-22T09:50:35.3805245Z 
+2026-12-22T09:50:35.3805376Z Underfull \hbox (badness 10000) in paragraph at lines 22--22
+2026-12-22T09:50:35.3805720Z []\T1/cmr/m/n/10 Figure 4: []Escalation rate against thresh-old for two syn-the
+2026-12-22T09:50:35.3806002Z tic
+2026-12-22T09:50:35.3806089Z 
+2026-12-22T09:50:35.3806207Z Underfull \hbox (badness 10000) in paragraph at lines 22--22
+2026-12-22T09:50:35.3806723Z \T1/cmr/m/n/10 Phase 3 sce-nar-ios. The fig-ure is il-lus-tra-tive, syn-thetic 
+2026-12-22T09:50:35.3807189Z data from
+2026-12-22T09:50:35.3807322Z 
+2026-12-22T09:50:35.3807442Z Underfull \hbox (badness 10000) in paragraph at lines 22--22
+2026-12-22T09:50:35.3807795Z \T1/cmtt/m/n/10 eval/outputs/phase3/figures/escalation_rate_vs_threshold.png \T
+2026-12-22T09:50:35.3808095Z 1/cmr/m/n/10 and is gen-
+2026-12-22T09:50:35.3816053Z ) (./sections/07_geospatial_layer.tex
+2026-12-22T09:50:35.3816404Z Overfull \hbox (67.46048pt too wide) in paragraph at lines 26--1
+2026-12-22T09:50:35.3816756Z \T1/cmtt/m/n/12 eval/outputs/phase3/\T1/cmr/m/n/12 , in-clud-ing the sce-nario 
+2026-12-22T09:50:35.3817302Z sum-maries for \T1/cmtt/m/n/12 high_uncertainty_stream
+2026-12-22T09:50:35.4238979Z [19] [20 <./figures/fig4_escalation_rate_vs_threshold.png>] [21]
+2026-12-22T09:50:35.4239248Z 
+2026-12-22T09:50:35.4239440Z Package natbib Warning: Citation `TODO_geospatial_surveillance_agriculture' on 
+2026-12-22T09:50:35.4239815Z page 22 undefined on input line 10.
+2026-12-22T09:50:35.4239952Z 
+2026-12-22T09:50:35.4239955Z 
+2026-12-22T09:50:35.4240103Z Overfull \hbox (179.9498pt too wide) in paragraph at lines 10--11
+2026-12-22T09:50:35.4240471Z []\T1/cmr/m/n/12 Figure []8[] shows the cap-tured ep-silon sweep fig-ure from \
+2026-12-22T09:50:35.4240875Z T1/cmtt/m/n/12 eval/outputs/phase7/figures/epsilon_sweep.png\T1/cmr/m/n/12 ,
+2026-12-22T09:50:35.4241102Z 
+2026-12-22T09:50:35.4241239Z Overfull \hbox (161.81667pt too wide) in paragraph at lines 10--11
+2026-12-22T09:50:35.4241599Z \T1/cmr/m/n/12 and Ta-ble []4[] re-pro-duces the typ-i-cal sce-nario round log 
+2026-12-22T09:50:35.4241976Z from \T1/cmtt/m/n/12 eval/outputs/phase7/p7_typical/rounds.csv\T1/cmr/m/n/12 .
+2026-12-22T09:50:35.4266940Z (./tables/table4_p7_rounds.tex)) (./sections/08_multilingual_role.tex [22 <./fi
+2026-12-22T09:50:35.4506771Z gures/fig8_epsilon_sweep.png>]
+2026-12-22T09:50:35.4507346Z Overfull \hbox (27.30367pt too wide) in paragraph at lines 6--7
+2026-12-22T09:50:35.4507932Z []\T1/cmr/m/n/12 The ad-vi-sory layer in \T1/cmtt/m/n/12 advisory/ \T1/cmr/m/n/
+2026-12-22T09:50:35.4508427Z 12 pro-duces a re-sponse from a \T1/cmtt/m/n/12 UrgencyDecision\T1/cmr/m/n/12 ,
+2026-12-22T09:50:35.4508683Z 
+2026-12-22T09:50:35.4537834Z [23] (./tables/table5_gold_eval.tex
+2026-12-22T09:50:35.4538290Z Underfull \hbox (badness 10000) in paragraph at lines 4--4
+2026-12-22T09:50:35.4538677Z []\T1/cmr/m/n/10 Table 5: []Advisory gold-set eval-u-a-tion records for syn-the
+2026-12-22T09:50:35.4538985Z tic ques-tions
+2026-12-22T09:50:35.4539095Z 
+2026-12-22T09:50:35.4539449Z Underfull \hbox (badness 7291) in paragraph at lines 4--4
+2026-12-22T09:50:35.4539806Z \T1/cmr/m/n/10 across En-glish (en), Hindi (hi), and Marathi (mr). All val-ues 
+2026-12-22T09:50:35.4540098Z are il-
+2026-12-22T09:50:35.4540189Z 
+2026-12-22T09:50:35.4540304Z Underfull \hbox (badness 7631) in paragraph at lines 4--4
+2026-12-22T09:50:35.4540648Z \T1/cmr/m/n/10 lus-tra-tive, syn-thetic data from the Phase 6 eval-u-a-tion har
+2026-12-22T09:50:35.4541027Z -ness. Source:
+2026-12-22T09:50:35.4541135Z 
+2026-12-22T09:50:35.4541258Z Underfull \hbox (badness 4366) in paragraph at lines 4--4
+2026-12-22T09:50:35.4541600Z \T1/cmtt/m/n/10 eval/outputs/phase6/advisory_eval/gold_eval_results.csv\T1/cmr/
+2026-12-22T09:50:35.4541904Z m/n/10 . Col-umn head-ers
+2026-12-22T09:50:35.4614647Z )) (./sections/09_evaluation_approach.tex [24]
+2026-12-22T09:50:35.4615013Z Underfull \hbox (badness 4378) in paragraph at lines 12--12
+2026-12-22T09:50:35.4615351Z \T1/cmr/m/n/10 and \T1/cmtt/m/n/10 twin_stable \T1/cmr/m/n/10 sce-nar-ios. The 
+2026-12-22T09:50:35.4615675Z fig-ure is il-lus-tra-tive, syn-thetic data from
+2026-12-22T09:50:35.4615843Z 
+2026-12-22T09:50:35.4615956Z Underfull \hbox (badness 1325) in paragraph at lines 28--28
+2026-12-22T09:50:35.4616292Z []\T1/cmr/m/n/10 Figure 7: []Docker re-pro-duc-tion cap-ture from Phase 6, la-b
+2026-12-22T09:50:35.4616583Z elled il-lus-tra-tive, syn-
+2026-12-22T09:50:35.4904040Z [25] [26 <./figures/fig5_twin_pressure_timeline.png> <./figures/fig6_tier_ladde
+2026-12-22T09:50:35.5097821Z r.png>]) (./sections/10_limitations.tex [27 <./figures/fig7_docker_reproduce.pn
+2026-12-22T09:50:35.5385380Z g>]) (./sections/11_future_work.tex [28]) (./sections/12_conclusion.tex
+2026-12-22T09:50:35.5423004Z [29]) (./main.bbl [30])
+2026-12-22T09:50:35.5423185Z 
+2026-12-22T09:50:35.5423867Z Package natbib Warning: There were undefined citations.
+2026-12-22T09:50:35.5424202Z 
+2026-12-22T09:50:35.5441182Z [31] (./main.aux) )
+2026-12-22T09:50:35.5441671Z (see the transcript file for additional information) </home/runner/.texlive2025
+2026-12-22T09:50:35.5452536Z /texmf-var/fonts/pk/ljfour/jknappen/ec/ecrm0800.600pk> </home/runner/.texlive20
+2026-12-22T09:50:35.5462636Z 25/texmf-var/fonts/pk/ljfour/jknappen/ec/ectt0800.600pk> </home/runner/.texlive
+2026-12-22T09:50:35.5475559Z 2025/texmf-var/fonts/pk/ljfour/jknappen/ec/ectt1095.600pk> </home/runner/.texli
+2026-12-22T09:50:35.5490257Z ve2025/texmf-var/fonts/pk/ljfour/jknappen/ec/ecrm1095.600pk> </home/runner/.tex
+2026-12-22T09:50:35.5500908Z live2025/texmf-var/fonts/pk/ljfour/jknappen/ec/ectt1000.600pk> </home/runner/.t
+2026-12-22T09:50:35.5520189Z exlive2025/texmf-var/fonts/pk/ljfour/jknappen/ec/ecrm1000.600pk> </home/runner/
+2026-12-22T09:50:35.5534889Z .texlive2025/texmf-var/fonts/pk/ljfour/jknappen/ec/ectt1200.600pk> </home/runne
+2026-12-22T09:50:35.5555425Z r/.texlive2025/texmf-var/fonts/pk/ljfour/jknappen/ec/ecti1200.600pk> </home/run
+2026-12-22T09:50:35.5573613Z ner/.texlive2025/texmf-var/fonts/pk/ljfour/jknappen/ec/ecbx1200.600pk> </home/r
+2026-12-22T09:50:35.5582975Z unner/.texlive2025/texmf-var/fonts/pk/ljfour/jknappen/ec/ecti1000.600pk> </home
+2026-12-22T09:50:35.5607161Z /runner/.texlive2025/texmf-var/fonts/pk/ljfour/jknappen/ec/ecrm1200.600pk> </ho
+2026-12-22T09:50:35.5624621Z me/runner/.texlive2025/texmf-var/fonts/pk/ljfour/jknappen/ec/ecrm1728.600pk></u
+2026-12-22T09:50:35.5631523Z sr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/sha
+2026-12-22T09:50:35.5638575Z re/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi12.pfb></usr/share/tex
+2026-12-22T09:50:35.5644843Z live/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb></usr/share/texlive/te
+2026-12-22T09:50:35.5651272Z xmf-dist/fonts/type1/public/amsfonts/cm/cmr12.pfb></usr/share/texlive/texmf-dis
+2026-12-22T09:50:35.5687117Z t/fonts/type1/public/amsfonts/cm/cmsy10.pfb>
+2026-12-22T09:50:35.5687521Z Output written on main.pdf (31 pages, 363240 bytes).
+2026-12-22T09:50:35.5687889Z Transcript written on main.log.
+2026-12-22T09:50:35.5713944Z Latexmk: Getting log file 'main.log'
+2026-12-22T09:50:35.5729599Z Latexmk: Examining 'main.fls'
+2026-12-22T09:50:35.5758785Z Latexmk: Examining 'main.log'
+2026-12-22T09:50:35.6101751Z Latexmk: Found input bbl file 'main.bbl'
+2026-12-22T09:50:35.6207932Z Latexmk: Log file says output to 'main.pdf'
+2026-12-22T09:50:35.6218675Z Latexmk: Using bibtex to make bibliography file(s).
+2026-12-22T09:50:35.6219140Z   ===Source file 'main.bbl' for 'pdflatex'
+2026-12-22T09:50:35.6380537Z Latexmk: Found bibliography file(s):
+2026-12-22T09:50:35.6380913Z   ./references.bib
+2026-12-22T09:50:35.6440760Z Latexmk: ====Undefined refs and citations with line #s in .tex file:
+2026-12-22T09:50:35.6441285Z Latexmk: Summary of warnings from last run of *latex:
+2026-12-22T09:50:35.6441888Z   Citation `TODO_multimodal_crop_health_fusion' on page 4 undefined on input line 14
+2026-12-22T09:50:35.6442558Z   Citation `TODO_expert_escalation_agriculture' on page 4 undefined on input line 19
+2026-12-22T09:50:35.6443268Z   Citation `TODO_geospatial_surveillance_agriculture' on page 5 undefined on input line 29
+2026-12-22T09:50:35.6443992Z   Citation `TODO_geospatial_surveillance_agriculture' on page 22 undefined on input line 10
+2026-12-22T09:50:35.6444527Z   Latex failed to resolve 4 citation(s)
+2026-12-22T09:50:35.6444880Z Latexmk: All targets (main.pdf) are up-to-date
+2026-12-22T09:50:35.6445224Z 

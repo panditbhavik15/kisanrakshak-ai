@@ -1,0 +1,11 @@
+CI job 157539270465 (run 51026470619) on ubuntu-latest
+Commands:
+  pdflatex --version | head -n 1
+  bibtex --version | head -n 1
+  latexmk --version | head -n 1
+  kpsewhich elsarticle.cls
+Outputs:
+pdfTeX 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian)
+BibTeX 0.99d (TeX Live 2025/Debian)
+Latexmk, John Collins, 15 June 2025. Version 4.87
+/usr/share/texlive/texmf-dist/tex/latex/elsarticle/elsarticle.cls
