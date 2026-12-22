@@ -143,15 +143,6 @@ This project is licensed under AGPL-3.0 (see License). Contributions welcome: fo
 
 KisanRakshak AI — design and architecture research. Detect Early. Act Smart. Save Crops.
 
-## Phase 6: Advisory, R cross-validation, Docker, CI
-
-Repository layout now includes advisory/, analysis/, docker/, scripts/, .github/.
-R 4.x is used for statistical cross-validation only; Python remains the pipeline.
-Quickstart: `python -m advisory.eval.run_eval --gold advisory/eval/gold_set.yaml --out eval/outputs/phase6/advisory_eval/`; `bash analysis/run_all.sh`; `docker compose run --rm research`.
-Reproducibility: see docker/README.md and .github/workflows/reproduce.yml.
-Current status: Knowledge base is English-only; multilingual support covers template scaffolding only. LLM-based generation is specified as an interface but not executed in this repository.
-
-
 ## Phase 7: Federated edge decision aggregation
 
 Repository layout now includes federated/, benchmark/, proto/, scripts/generate_publication_manifest.py.

@@ -4,9 +4,6 @@
 
 If you discover a security vulnerability in KisanRakshak AI, please report it privately to the maintainers instead of opening a public issue.
 
-- Email: panditbhavik67@gmail.com
-- Subject line: "Security: KisanRakshak AI"
-
 Please include:
 - A description of the vulnerability.
 - Steps to reproduce.
