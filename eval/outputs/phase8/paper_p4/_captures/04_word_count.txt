@@ -1,0 +1,12 @@
+01_introduction.tex: 737
+02_related_work.tex: 864
+03_problem.tex: 418
+04_architecture.tex: 1040
+05_protocol.tex: 712
+06_privacy_threat_model.tex: 551
+07_non_iid_failure_policy.tex: 506
+08_simulation_evaluation.tex: 801
+09_threats_to_validity.tex: 309
+10_limitations.tex: 338
+11_conclusion.tex: 229
+TOTAL body words (rough): 6505

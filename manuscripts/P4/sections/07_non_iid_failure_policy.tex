@@ -1,0 +1,39 @@
+\section{Non-IID partitioning and failure policy}
+\label{sec:non_iid_failure_policy}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.75\textwidth]{figures/fig4_non_iid_partitions.png}
+\caption{Non-IID partitions by crop stage (illustrative, synthetic).}
+\label{fig:non_iid_partitions}
+\end{figure}
+
+\subsection{Why non-IID partitioning}
+\label{subsec:noniid_why}
+
+Partitions are deliberately non-IID to stress the aggregation of decision statistics and to simulate realistic inter-farm variation. Farms differ in crop stage, weather, and pest pressure. A partitioning that mixed all farms uniformly would hide the skew that a real federation would face. The paper does not claim that the federation recovers from non-IID partitions; there is no model to recover. It exposes the skew through the partition report.
+
+The non-IID construction is a feature of the simulation, not a bug to be fixed. It makes the aggregate reflect the participating clients rather than an idealized uniform sample. A downstream consumer must account for the skew.
+
+\subsection{How partitions are constructed}
+\label{subsec:noniid_how}
+
+The partitioner in \texttt{federated/partitioning.py} sorts timesteps by crop stage and distributes contiguous chunks to clients. Each client therefore tends to see a subset of crop stages. The partition report records, per client, the total timestep count and the crop-stage distribution. Figure~\ref{fig:non_iid_partitions} shows the resulting skew for the typical scenario.
+
+The partitioning is deterministic given the scenario, the number of clients, and the seed. This supports reproducibility. The skew is visible in the partition report, which is a captured artifact.
+
+\subsection{What FDA does not do about non-IID}
+\label{subsec:noniid_does_not}
+
+FDA does not re-weight clients, does not renormalize client contributions, and does not claim to recover from non-IID partitions. It exposes the skew through the partition report and lets the aggregate reflect the participating clients. This is a deliberate limitation: the paper reports what the aggregation produces, not an unbiased estimate.
+
+A more sophisticated aggregator could re-weight clients by their size or by a representativeness measure. FDA does not do this, because such re-weighting would require assumptions about the population that the paper does not make. The aggregate is a summary of the responding clients, not an estimate of a population parameter.
+
+\subsection{Failure handling}
+\label{subsec:noniid_failure}
+
+Clients that drop out are skipped, not imputed. Their absence is recorded in clients\_skipped. The aggregate reflects only the clients that responded. Granted escalations never exceed the configured maximum reviews per window in any window, because the escalation gate enforces the budget independently of federation. Dropped clients do not appear in the aggregate.
+
+Skipping rather than imputing is consistent with the non-IID stance: the paper reports what happened, not what would have happened. Imputation would require a model of the missing client, which FDA does not have.
+
+The failure policy is conservative: it prefers to report less than to invent more. A round with one responding client still produces an aggregate, but the skipped count makes the limitation visible.

@@ -1,0 +1,16 @@
+\begin{table}[htbp]
+\centering
+\caption{DP epsilon sweep (illustrative noise; no formal DP guarantee claimed).}
+\label{tab:dp_epsilon_sweep}
+\begin{tabular}{rrll}
+\toprule
+$\epsilon$ & Aggregated total decisions & Tier histogram (final round) & Total absolute noise applied \\
+\midrule
+0.1 & 3 & Monitor 0, Scout 0, Treat-now 0, Escalate 0 & illustrative, not reported \\
+1.0 & 3 & Monitor 0, Scout 0, Treat-now 0, Escalate 0 & illustrative, not reported \\
+10.0 & 3 & Monitor 0, Scout 0, Treat-now 0, Escalate 0 & illustrative, not reported \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+Source: eval/outputs/phase7/sweeps/sweeps.csv and eps\_* subdirectories; illustrative, synthetic data.
+\end{table}

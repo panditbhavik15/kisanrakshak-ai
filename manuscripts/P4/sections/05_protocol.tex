@@ -1,0 +1,51 @@
+\section{Protocol}
+\label{sec:protocol}
+
+The protocol is specified in protobuf and is language-neutral. Figure~\ref{fig:privacy_data_flow} shows the transmitted versus not-transmitted boundary. Table~\ref{tab:proto_inventory} lists the messages.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.9\textwidth]{figures/fig2_privacy_data_flow.png}
+\caption{Privacy data-flow: fields transmitted to the server versus fields that stay on the device. Design-level diagram.}
+\label{fig:privacy_data_flow}
+\end{figure}
+
+\input{tables/table2_proto_inventory}
+
+\subsection{Protocol overview}
+\label{subsec:proto_overview}
+
+The protocol follows a three-message sequence. The server broadcasts a RoundStart message carrying the round id, schema version, and configuration as JSON. Each client runs its local pipeline and sends a ClientUpdate carrying its ClientStatistics and a timestamp. The server aggregates the received statistics and returns an AggregationResult carrying the AggregatedStatistics and a timestamp. Clients that do not respond within the round are recorded as skipped and are not imputed.
+
+The sequence is deliberately simple. It mirrors the standard request-response pattern and avoids the complexity of peer-to-peer protocols. The server is the coordinator; clients are responders. There is no client-to-client communication.
+
+\subsection{Message specification}
+\label{subsec:proto_messages}
+
+The message definitions are in \texttt{proto/kisanrakshak/federated/v1/federation.proto}. Six messages are defined: RoundStart, UrgencyHistogram, ClientStatistics, ClientUpdate, AggregatedStatistics, and AggregationResult. UrgencyHistogram is a reusable entry carrying a tier and a count. ClientStatistics carries the per-client aggregate: schema version, client id, round id, the urgency histogram, escalation count, total decisions, and DP metadata. AggregatedStatistics carries the server-side result: round id, schema version, aggregated urgency counts, aggregated escalation count, aggregated total decisions, clients participated, and clients skipped. The wrapper messages ClientUpdate and AggregationResult add a timestamp.
+
+The choice of protobuf over a custom JSON protocol is motivated by language neutrality and compactness. Protobuf provides a schema, code generation for multiple languages, and compact binary encoding. The measured payload size is 73 bytes for ClientStatistics and ClientUpdate, as reported in Table~\ref{tab:benchmark}.
+
+The Python wrapper in \texttt{federated/messages.py} converts between dictionaries and protobuf messages. It requires the generated protobuf code under \texttt{build/generated/}, which is produced by \texttt{proto/compile.sh} and is not committed. Without the generated code, the wrapper raises an import error. This keeps the generated code out of version control.
+
+\subsection{Client participation and skipping}
+\label{subsec:proto_participation}
+
+Clients with zero total decisions are skipped by the FedAvg routine, because an average over zero-decision clients would be meaningless. Clients that fail to respond are added to the skipped count by the server. Skipped clients are not imputed: their absence is recorded, not filled in. The participation counts are part of the AggregatedStatistics, so coverage is visible per round.
+
+Skipping rather than imputing is a deliberate policy. Imputation would invent data for missing clients and would hide coverage problems. Skipping makes the gap visible. A downstream consumer can see how many clients responded and decide whether the round is usable.
+
+\subsection{Non-IID partitioning}
+\label{subsec:proto_noniid}
+
+Partitions are deliberately non-IID. The partitioner sorts timesteps by crop stage and distributes contiguous chunks to clients, so that each client tends to see a subset of crop stages. This stresses the aggregation of decision statistics. The paper does not claim that the federation recovers from non-IID partitions; there is no model to recover. The partition report documents the skew per client.
+
+\subsection{Versioning}
+\label{subsec:proto_versioning}
+
+Each message carries a schema\_version field. The server rejects unknown versions. This allows the protocol to evolve without silently misinterpreting older clients. The current schema version is 1.0.0. A client on an older schema that the server does not recognize is rejected rather than partially parsed. This is strict, but it prevents silent data corruption.
+
+\subsection{Field-level detail}
+\label{subsec:proto_fields}
+
+RoundStart carries round\_id, schema\_version, and config\_json. The config is serialized as JSON so that the server can change parameters without changing the protocol. ClientStatistics carries eight fields, including the repeated urgency histogram. AggregatedStatistics carries seven fields. The repeated histograms are the only structured sub-messages; all other fields are scalars. This keeps the protocol simple and the payload small, as shown in Table~\ref{tab:benchmark}.

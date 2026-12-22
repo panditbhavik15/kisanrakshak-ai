@@ -1,0 +1,28 @@
+CITATION AUDIT
+========================================
+total unique cite keys: 12
+keys in references.bib: 10
+TODO_ keys: 2
+missing keys: 0
+
+All keys:
+  TODO_federated_learning_agriculture
+  TODO_geospatial_surveillance_agriculture
+  bonawitz2017practical
+  bonawitz2019towards
+  dwork2014algorithmic
+  kairouz2021advances
+  mcmahan2017communication
+  pandit_p1_preprint_pending
+  pandit_p2_preprint_pending
+  pandit_p3_preprint_pending
+  pandit_p5_preprint_pending
+  pandit_p6_preprint_pending
+
+TODO keys:
+  TODO_federated_learning_agriculture
+  TODO_geospatial_surveillance_agriculture
+
+Missing keys:
+
+TODO ratio: 2/12 = 0.17

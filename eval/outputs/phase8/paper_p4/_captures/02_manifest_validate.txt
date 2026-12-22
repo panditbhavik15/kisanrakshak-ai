@@ -1,0 +1,12 @@
+MANIFEST: docs/publication_manifest/P4.yaml
+keys: ['working_title', 'claim', 'code_directories', 'primary_figures', 'primary_tables', 'reproduction_commands', 'test_files', 'limitations_file']
+working_title: PASS
+claim: PASS
+code_directories: PASS
+primary_figures: PASS
+primary_tables: PASS
+reproduction_commands: PASS
+test_files: PASS
+limitations_file: PASS
+missing paths: none
+VALIDATION: PASS

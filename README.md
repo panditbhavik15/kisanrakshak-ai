@@ -127,6 +127,10 @@ See docs/limitations.md. Summary: no hardware, no field validation, synthetic ca
 | P5 | economics/, sim/ (Phase 5 scenarios), eval/outputs/phase5/ |
 | P7 | federated/, benchmark/, eval/outputs/phase7/ |
 
+## Manuscripts
+
+- Paper P4: `manuscripts/P4/main.tex` (compiled PDF at `manuscripts/P4/main.pdf`).
+
 ## Paper → code traceability
 
 See docs/paper_map.md (placeholder).

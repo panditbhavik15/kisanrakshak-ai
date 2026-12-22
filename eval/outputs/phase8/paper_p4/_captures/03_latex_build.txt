@@ -1,0 +1,3 @@
+LaTeX build: CI run 51063503367, job latex-compile, conclusion=success.
+No local LaTeX toolchain; verification via GitHub Actions.
+Compiled PDF: 27 pages, 434908 bytes.

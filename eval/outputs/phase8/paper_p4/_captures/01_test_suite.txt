@@ -1,0 +1,11 @@
+......................Wrote C:\Users\Bhavik\AppData\Local\Temp\pytest-of-Bhavik\pytest-25\test_gold_eval_runs0\evalout\gold_eval_results.csv and C:\Users\Bhavik\AppData\Local\Temp\pytest-of-Bhavik\pytest-25\test_gold_eval_runs0\evalout\gold_eval_summary.txt
+.Wrote C:\Users\Bhavik\AppData\Local\Temp\tmpsb3el3cg\gold_eval_results.csv and C:\Users\Bhavik\AppData\Local\Temp\tmpsb3el3cg\gold_eval_summary.txt
+.Wrote C:\Users\Bhavik\AppData\Local\Temp\tmp_nmkkxki\gold_eval_results.csv and C:\Users\Bhavik\AppData\Local\Temp\tmp_nmkkxki\gold_eval_summary.txt
+....done
+.....s...............................................compiled
+......................................uuuuuu.............................Wrote 10 rounds to eval/outputs/phase7/_tmp_typical
+.Wrote 12 rounds to eval/outputs/phase7/_tmp_failure
+........Wrote 10 rounds to eval/outputs/phase7/_tmp_det1
+Wrote 10 rounds to eval/outputs/phase7/_tmp_det2
+..............................................
+202 passed, 1 skipped, 6 subtests passed in 13.85s

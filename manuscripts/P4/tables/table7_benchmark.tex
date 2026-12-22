@@ -1,0 +1,26 @@
+\begin{table}[htbp]
+\centering
+\caption{Benchmark stage timings on the development machine (illustrative, synthetic).}
+\label{tab:benchmark}
+\begin{tabular}{lr}
+\toprule
+Stage & Mean wall-clock (s) \\
+\midrule
+fusion & $1.56\times10^{-3}$ \\
+uncertainty & $1.65\times10^{-3}$ \\
+twin & $1.62\times10^{-3}$ \\
+economics & $1.63\times10^{-3}$ \\
+client\_aggregation & $1.51\times10^{-3}$ \\
+server\_aggregation & $1.60\times10^{-3}$ \\
+proto\_serialize & $3.36\times10^{-5}$ \\
+proto\_deserialize & $1.75\times10^{-5}$ \\
+Total round & $9.70\times10^{-3}$ \\
+\midrule
+Proto payload & Size (bytes) \\
+ClientStatistics & 73 \\
+ClientUpdate & 73 \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+Source: eval/outputs/phase7/benchmark/stage\_timings.csv and proto\_payload\_bytes.txt; development machine, not edge device.
+\end{table}

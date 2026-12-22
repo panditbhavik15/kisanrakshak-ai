@@ -1,0 +1,6 @@
+PROTO INVENTORY CHECK
+========================================
+proto messages: 6
+messages in Table 2: 6
+missing: none
+messages: AggregatedStatistics, AggregationResult, ClientStatistics, ClientUpdate, RoundStart, UrgencyHistogram

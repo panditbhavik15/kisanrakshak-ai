@@ -1,0 +1,122 @@
+P4 CLIENT SIMULATION CHECK
+========================================
+client: 93 hits
+   This paper proposes Federated Decision Aggregation (FDA): clients run the existing decision pipeline locally and transmit only decision statistics. Un
+   federated decision aggregation \sep decision statistics \sep protobuf protocol \sep differential privacy \sep non-IID partitions \sep simulated client
+   This paper proposes Federated Decision Aggregation (FDA): clients run the existing decision pipeline locally and transmit only decision statistics. Un
+   The contribution is design-level and consists of four items. First, the paper defines a federated decision-aggregation design in which clients run the
+   The paper makes the distinction between federated decision aggregation and federated learning explicit. In standard federated learning, clients train 
+   Federated learning (FL) trains a shared model across decentralized clients that hold local data. The foundational method, FedAvg, averages client mode
+   FDA differs from FL in what is aggregated. FDA aggregates decision statistics, such as counts of urgency tiers and escalation outcomes, rather than mo
+   Secure aggregation protocols provide cryptographic protection for client updates in FL deployments. Bonawitz et al. describe a practical secure aggreg
+   Existing agricultural federated systems focus on model training; they require labeled data, model management, and training infrastructure. For smallho
+   Given a stream of UrgencyDecision records produced locally on each simulated client, produce regional aggregates, including tier histograms, escalatio
+   \item[R1] Raw records never leave the client. This is verified by the data-flow specification: only aggregate fields cross the client-server boundary.
+   \item[R2] Only aggregate statistics cross the boundary: tier histograms, escalation counts, total counts, DP-noise metadata, schema version, client id
+   \item[R3] Client participation is recorded per round, including clients that are skipped.
+   \item[R4] The aggregation is deterministic given the same client statistics and seed.
+   The input stream is synthetic. Each client runs the full local pipeline on a partition of a scenario, producing UrgencyDecision records that are reduc
+   The problem is not to improve the per-farm decision. The per-farm decision is produced by the local pipeline, which is described in the companion pape
+   This section presents the federated decision-aggregation architecture. Figure~\ref{fig:federation_architecture} shows the client-server boundary. Tabl
+   \caption{Federation architecture. Clients run the local pipeline and transmit decision statistics; the server aggregates them into regional views. Des
+   This paper proposes Federated Decision Aggregation (FDA): clients run the existing decision pipeline locally and transmit only decision statistics. Un
+   FDA is not federated learning. It does not train a model, does not average weights, and does not exchange gradients. It does not produce a global mode
+   The distinction matters for the claims. A reviewer who has heard "federated learning" will assume gradient exchange, weight averaging, and privacy gua
+   \subsection{Client-side pipeline}
+   \label{subsec:arch_client_pipeline}
+   Each client runs the full local pipeline described in the companion papers: fusion of heterogeneous records into a RiskAssessment~\cite{pandit_p2_prep
+   The local pipeline is unchanged by federation. A client in the federation runs the same code as a standalone deployment. The only addition is the aggr
+   \subsection{Client-side aggregator}
+   \label{subsec:arch_client_agg}
+   The client-side aggregator in \texttt{federated/client.py} runs the local pipeline for each timestep in the client's partition, computes tier counts a
+   The server-side aggregator in \texttt{federated/server.py} and \texttt{federated/fedavg.py} performs FedAvg over the decision statistics. It filters c
+   FedAvg here means averaging decision statistics, not model weights. The routine is deterministic given the same client statistics. The server also att
+   The averaging is over the active clients only. A client with zero decisions does not contribute. This is a deliberate choice: including zero-decision 
+   The edge device in this paper is a simulated client. No real hardware is measured. Wall-clock timings in Section~\ref{sec:simulation_evaluation} are f
+   The architecture maps to repositories as follows: \texttt{federated/} implements edge aggregation, including the client, server, FedAvg routine, parti
+   The regional views are derived from the aggregate, not from raw records. A hotspot view groups aggregate risk by region, but the region is derived fro
+   The protocol follows a three-message sequence. The server broadcasts a RoundStart message carrying the round id, schema version, and configuration as 
+   The sequence is deliberately simple. It mirrors the standard request-response pattern and avoids the complexity of peer-to-peer protocols. The server 
+   The message definitions are in \texttt{proto/kisanrakshak/federated/v1/federation.proto}. Six messages are defined: RoundStart, UrgencyHistogram, Clie
+   The choice of protobuf over a custom JSON protocol is motivated by language neutrality and compactness. Protobuf provides a schema, code generation fo
+   \subsection{Client participation and skipping}
+   Clients with zero total decisions are skipped by the FedAvg routine, because an average over zero-decision clients would be meaningless. Clients that 
+   Skipping rather than imputing is a deliberate policy. Imputation would invent data for missing clients and would hide coverage problems. Skipping make
+   Partitions are deliberately non-IID. The partitioner sorts timesteps by crop stage and distributes contiguous chunks to clients, so that each client t
+   Each message carries a schema\_version field. The server rejects unknown versions. This allows the protocol to evolve without silently misinterpreting
+   RoundStart carries round\_id, schema\_version, and config\_json. The config is serialized as JSON so that the server can change parameters without cha
+   The threat model assumes an honest-but-curious server and clients that may drop out. The server follows the protocol but may attempt to infer informat
+   Four mitigations are specified. First, no raw records are transmitted: only aggregate fields cross the boundary, which mitigates raw record leakage. T
+   The epsilon values in the configuration are placeholders. A real DP analysis would require a sensitivity analysis for the aggregate counts, a composit
+   The residual risks are: the server sees aggregate counts; coverage drops when clients skip; no formal DP guarantee exists; replay protection is not cr
+   The non-IID construction is a feature of the simulation, not a bug to be fixed. It makes the aggregate reflect the participating clients rather than a
+   The partitioner in \texttt{federated/partitioning.py} sorts timesteps by crop stage and distributes contiguous chunks to clients. Each client therefor
+   The partitioning is deterministic given the scenario, the number of clients, and the seed. This supports reproducibility. The skew is visible in the p
+   FDA does not re-weight clients, does not renormalize client contributions, and does not claim to recover from non-IID partitions. It exposes the skew 
+   A more sophisticated aggregator could re-weight clients by their size or by a representativeness measure. FDA does not do this, because such re-weight
+   Clients that drop out are skipped, not imputed. Their absence is recorded in clients\_skipped. The aggregate reflects only the clients that responded.
+   Skipping rather than imputing is consistent with the non-IID stance: the paper reports what happened, not what would have happened. Imputation would r
+   The failure policy is conservative: it prefers to report less than to invent more. A round with one responding client still produces an aggregate, but
+   \item \texttt{p7\_typical}: 10 rounds, 4 simulated clients, drop probability 0.0.
+   \item \texttt{p7\_failure\_heavy}: 12 rounds, 4 simulated clients, drop probability 0.3.
+   In \texttt{p7\_typical}, clients\_skipped is 0 in every round and aggregated counts are stable across rounds. The aggregated total decisions per round
+   \caption{Client count sweep trace (illustrative, synthetic).}
+   Table~\ref{tab:client_count_sweep} shows the client count sweep: how aggregate totals scale with the number of simulated clients. Table~\ref{tab:dp_ep
+   \input{tables/table4_client_count_sweep}
+   The client count sweep shows how aggregate totals scale with n\_clients; this is a design-level observation, not a scaling study. With 2 clients the a
+   The failure rate sweep shows how skip rate affects coverage; no claim about real network reliability is made. At drop probability 0.0, all 4 clients p
+   The benchmark shows per-stage wall-clock timings and byte counts; these are development-machine timings and serialized protobuf payload sizes, not edg
+   \textbf{[FUTURE WORK: deployment on real hardware in a smallholder network; formal differential-privacy analysis; empirical privacy-attack evaluation;
+   The partition report for the typical scenario shows four clients with 3 timesteps each, distributed across crop stages from vegetative to maturation. 
+   \paragraph{Internal validity.} Clients are simulated; partitions are synthetic; the network is not simulated at the packet level. The aggregation logi
+   \paragraph{External validity.} No field deployment, no real devices, no real connectivity, and no real farmer data. The results may not transfer to a 
+   \paragraph{Additional threat.} The simulation does not model network latency, packet loss, or adversarial clients. A real federation would face all th
+   \item Clients are simulated; no real device or network is involved.
+   \paragraph{Additional limitation.} The number of clients in the simulation is small (2 to 8). Behaviour at larger scales is not characterized. The swe
+   \paragraph{Scale limitation.} The simulation uses 2 to 8 clients. Larger federations are not characterized. The design may or may not scale; that is a
+   This paper specified Federated Decision Aggregation (FDA) as a design for cross-farm surveillance without centralizing raw records. Clients run the ex
+   The repository enables others to reproduce the design, inspect the contracts, and extend the simulation with additional clients, scenarios, or mitigat
+   FederatedClient & Runs the local pipeline per client and aggregates per-round tier counts & Timesteps (scenario) & ClientStatistics & federated/client
+   FederatedServer & Orchestrates a round and aggregates client statistics & Client updates & AggregatedStatistics & federated/server.py \\
+   FedAvg routine & Averages decision statistics over active clients & Client statistics list & Aggregated counts, participated/skipped & federated/fedav
+   Partitioner & Splits a scenario into non-IID client partitions & Scenario path, n\_clients, seed & Client-to-timesteps map, partition report & federat
+   ClientStatistics & schema\_version, client\_id, round\_id, urgency\_counts (repeated), escalation\_count, total\_decisions, dp\_epsilon, dp\_noise\_ap
+   ClientUpdate & statistics, timestamp\_unix & Wrapper carrying ClientStatistics with timestamp \\
+   AggregatedStatistics & round\_id, schema\_version, aggregated\_urgency\_counts (repeated), aggregated\_escalation\_count, aggregated\_total\_decisions
+   Client dropout & Clients fail to respond in a round & Dropped clients skipped, not imputed; recorded in clients\_skipped & Coverage drops in that roun
+   Replay & Stale messages replayed & round\_id and client\_id binding & Not cryptographically verified \\
+   Poisoning & Malicious client inflates counts & Median-of-means option specified, not implemented & No runtime protection \\
+   \caption{Client count sweep (illustrative, synthetic).}
+   \label{tab:client_count_sweep}
+   n\_clients & Aggregated total decisions (mean) & Clients participated (mean) & Per-round timing mean (s) \\
+   Source: eval/outputs/phase7/sweeps/sweeps.csv and nclients\_* subdirectories; illustrative, synthetic data.
+   Drop probability & Clients participated (mean) & Clients skipped (mean) & Aggregated tier histogram (final round) \\
+   client\_aggregation & $1.51\times10^{-3}$ \\
+   ClientStatistics & 73 \\
+   ClientUpdate & 73 \\
+device: 18 hits
+   This paper proposes Federated Decision Aggregation (FDA): clients run the existing decision pipeline locally and transmit only decision statistics. Un
+   This paper proposes Federated Decision Aggregation (FDA): clients run the existing decision pipeline locally and transmit only decision statistics. Un
+   The paper also states what it does not do, so that reviewers are not left to infer the boundaries. It does not train a model, does not average weights
+   FDA differs from FL in what is aggregated. FDA aggregates decision statistics, such as counts of urgency tiers and escalation outcomes, rather than mo
+   Existing agricultural federated systems focus on model training across farms. Such systems require labeled data, model management, and training infras
+   The input stream is synthetic. Each client runs the full local pipeline on a partition of a scenario, producing UrgencyDecision records that are reduc
+   This paper proposes Federated Decision Aggregation (FDA): clients run the existing decision pipeline locally and transmit only decision statistics. Un
+   The edge device in this paper is a simulated client. No real hardware is measured. Wall-clock timings in Section~\ref{sec:simulation_evaluation} are f
+   \caption{Privacy data-flow: fields transmitted to the server versus fields that stay on the device. Design-level diagram.}
+   The evaluation is design-level. These are not performance results. No accuracy, precision, recall, or F1 is claimed. No real device, real network, or 
+   The benchmark shows per-stage wall-clock timings and byte counts; these are development-machine timings and serialized protobuf payload sizes, not edg
+   \paragraph{External validity.} No field deployment, no real devices, no real connectivity, and no real farmer data. The results may not transfer to a 
+   \paragraph{Construct validity.} ``Privacy'' here means a specified noise mechanism, not a formal guarantee. ``Aggregation'' means decision statistics,
+   \item No hardware validation: no sensor, camera, or field device is integrated or tested; no on-farm capture reliability is claimed.
+   \item Clients are simulated; no real device or network is involved.
+   The contribution is design-level: it defines the aggregation, specifies the protocol, presents the threat model, and documents the limitations. It doe
+   The repository enables others to reproduce the design, inspect the contracts, and extend the simulation with additional clients, scenarios, or mitigat
+   Source: eval/outputs/phase7/benchmark/stage\_timings.csv and proto\_payload\_bytes.txt; development machine, not edge device.
+edge: 6 hits
+   The edge device in this paper is a simulated client. No real hardware is measured. Wall-clock timings in Section~\ref{sec:simulation_evaluation} are f
+   The architecture maps to repositories as follows: \texttt{federated/} implements edge aggregation, including the client, server, FedAvg routine, parti
+   The benchmark shows per-stage wall-clock timings and byte counts; these are development-machine timings and serialized protobuf payload sizes, not edg
+   \paragraph{Construct validity.} ``Privacy'' here means a specified noise mechanism, not a formal guarantee. ``Aggregation'' means decision statistics,
+   Source: docs/architecture/federated\_edge.md; illustrative, synthetic data.
+   Source: eval/outputs/phase7/benchmark/stage\_timings.csv and proto\_payload\_bytes.txt; development machine, not edge device.

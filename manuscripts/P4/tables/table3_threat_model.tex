@@ -1,0 +1,19 @@
+\begin{table}[htbp]
+\centering
+\caption{Threat model for the federated decision-aggregation layer.}
+\label{tab:threat_model}
+\begin{tabular}{llll}
+\toprule
+Threat & Description & Mitigation specified & Residual risk \\
+\midrule
+Honest-but-curious server & Server aggregates but may inspect inputs & Only aggregates transmitted; no raw records & Server observes aggregate counts \\
+Client dropout & Clients fail to respond in a round & Dropped clients skipped, not imputed; recorded in clients\_skipped & Coverage drops in that round \\
+Repeated-aggregate inference & Repeated queries infer individual farms & Laplace noise on aggregates (illustrative) & No formal differential-privacy guarantee \\
+Replay & Stale messages replayed & round\_id and client\_id binding & Not cryptographically verified \\
+Poisoning & Malicious client inflates counts & Median-of-means option specified, not implemented & No runtime protection \\
+Schema mismatch & Unknown schema version & Server rejects unknown versions & Requires version discipline \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+Source: docs/architecture/federated\_privacy.md; illustrative, synthetic data.
+\end{table}

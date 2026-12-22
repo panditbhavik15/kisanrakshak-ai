@@ -1,0 +1,20 @@
+FIGURE INVENTORY
+========================================
+fig1_federation_architecture.png: 79663 bytes
+fig2_privacy_data_flow.png: 57690 bytes
+fig3_fedavg_trace.png: 26010 bytes
+fig4_non_iid_partitions.png: 34611 bytes
+fig5_dp_epsilon_sweep.png: 19424 bytes
+fig6_communication_cost.png: 24696 bytes
+fig7_round_timeline.png: 31514 bytes
+total figures: 7
+
+TABLE INVENTORY
+table1_component_spec.tex: caption=True label=True
+table2_proto_inventory.tex: caption=True label=True
+table3_threat_model.tex: caption=True label=True
+table4_client_count_sweep.tex: caption=True label=True
+table5_dp_epsilon_sweep.tex: caption=True label=True
+table6_failure_rate_sweep.tex: caption=True label=True
+table7_benchmark.tex: caption=True label=True
+total tables: 7

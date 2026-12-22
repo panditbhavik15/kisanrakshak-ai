@@ -1,0 +1,99 @@
+P4 PRIVACY CLAIMS CHECK
+========================================
+privacy: 48 hits
+   This paper proposes Federated Decision Aggregation (FDA): clients run the existing decision pipeline locally and transmit only decision statistics. Un
+   federated decision aggregation \sep decision statistics \sep protobuf protocol \sep differential privacy \sep non-IID partitions \sep simulated client
+   \input{sections/06_privacy_threat_model}
+   title={Practical secure aggregation for privacy-preserving machine learning},
+   title={The Algorithmic Foundations of Differential Privacy},
+   Smallholder crop-health data cannot leave the farm in raw form, yet regional surveillance requires cross-farm aggregates. Connectivity is intermittent
+   This paper proposes Federated Decision Aggregation (FDA): clients run the existing decision pipeline locally and transmit only decision statistics. Un
+   The contribution is design-level and consists of four items. First, the paper defines a federated decision-aggregation design in which clients run the
+   The paper makes the distinction between federated decision aggregation and federated learning explicit. In standard federated learning, clients train 
+   The remainder of the paper is organized as follows. Section~\ref{sec:related_work} reviews related work and positions FDA against federated learning, 
+   The paper also states what it does not do, so that reviewers are not left to infer the boundaries. It does not train a model, does not average weights
+   Federated learning (FL) trains a shared model across decentralized clients that hold local data. The foundational method, FedAvg, averages client mode
+   \subsection{Secure aggregation and privacy-preserving protocols}
+   Secure aggregation protocols provide cryptographic protection for client updates in FL deployments. Bonawitz et al. describe a practical secure aggreg
+   \subsection{Differential privacy}
+   Differential privacy provides a formal framework for bounding the disclosure risk of aggregate statistics~\cite{dwork2014algorithmic}. The framework d
+   Agricultural decision-support systems combine sensing, prediction, and management tasks. Broader reviews describe the breadth of applications without 
+   The seed bibliography for this paper contains five verified sources on federated learning and differential privacy. Additional citations for agricultu
+   The problem is not to improve the per-farm decision. The per-farm decision is produced by the local pipeline, which is described in the companion pape
+   The requirements are not all equally weighted. R1 and R2 are the core privacy requirements; R3 and R4 support auditability; R5 supports interoperabili
+   This paper proposes Federated Decision Aggregation (FDA): clients run the existing decision pipeline locally and transmit only decision statistics. Un
+   The distinction matters for the claims. A reviewer who has heard "federated learning" will assume gradient exchange, weight averaging, and privacy gua
+   The client-side aggregator in \texttt{federated/client.py} runs the local pipeline for each timestep in the client's partition, computes tier counts a
+   The architecture maps to repositories as follows: \texttt{federated/} implements edge aggregation, including the client, server, FedAvg routine, parti
+   The protocol is specified in protobuf and is language-neutral. Figure~\ref{fig:privacy_data_flow} shows the transmitted versus not-transmitted boundar
+   \includegraphics[width=0.9\textwidth]{figures/fig2_privacy_data_flow.png}
+   \caption{Privacy data-flow: fields transmitted to the server versus fields that stay on the device. Design-level diagram.}
+   \label{fig:privacy_data_flow}
+   \section{Privacy threat model}
+   \label{sec:privacy_threat_model}
+   \label{subsec:privacy_threats}
+   \label{subsec:privacy_mitigations}
+   Four mitigations are specified. First, no raw records are transmitted: only aggregate fields cross the boundary, which mitigates raw record leakage. T
+   \label{subsec:privacy_limits}
+   The privacy mechanism is a design specification. No formal differential-privacy guarantee is claimed; the epsilon values are illustrative. No empirica
+   The privacy mechanism is specified, not formally verified. The epsilon values are illustrative. No formal DP guarantee is claimed.
+   \label{subsec:privacy_residual}
+   The residual risks are: the server sees aggregate counts; coverage drops when clients skip; no formal DP guarantee exists; replay protection is not cr
+   \textbf{[FUTURE WORK: deployment on real hardware in a smallholder network; formal differential-privacy analysis; empirical privacy-attack evaluation;
+   \paragraph{Construct validity.} ``Privacy'' here means a specified noise mechanism, not a formal guarantee. ``Aggregation'' means decision statistics,
+   \item The privacy mechanism is specified, not formally verified; no formal DP guarantee is claimed.
+   What would change each limitation: real field data and a deployment study would address the data and deployment items; a formal differential-privacy a
+   The contribution is design-level: it defines the aggregation, specifies the protocol, presents the threat model, and documents the limitations. It doe
+   The repository enables others to reproduce the design, inspect the contracts, and extend the simulation with additional clients, scenarios, or mitigat
+   The design is intentionally modest. It does not overclaim, and it leaves the hard problems, such as real deployment and formal privacy, to future work
+   Privacy helper & Applies Laplace noise to aggregate counts & Counts, epsilon, seed & Noisy counts & federated/privacy.py \\
+   Repeated-aggregate inference & Repeated queries infer individual farms & Laplace noise on aggregates (illustrative) & No formal differential-privacy g
+   Source: docs/architecture/federated\_privacy.md; illustrative, synthetic data.
+differential privacy: 7 hits
+   federated decision aggregation \sep decision statistics \sep protobuf protocol \sep differential privacy \sep non-IID partitions \sep simulated client
+   title={The Algorithmic Foundations of Differential Privacy},
+   The remainder of the paper is organized as follows. Section~\ref{sec:related_work} reviews related work and positions FDA against federated learning, 
+   \subsection{Differential privacy}
+   Differential privacy provides a formal framework for bounding the disclosure risk of aggregate statistics~\cite{dwork2014algorithmic}. The framework d
+   The seed bibliography for this paper contains five verified sources on federated learning and differential privacy. Additional citations for agricultu
+   The client-side aggregator in \texttt{federated/client.py} runs the local pipeline for each timestep in the client's partition, computes tier counts a
+DP: 18 hits
+   \label{subsec:rw_dp}
+   \item[R2] Only aggregate statistics cross the boundary: tier histograms, escalation counts, total counts, DP-noise metadata, schema version, client id
+   The client-side aggregator in \texttt{federated/client.py} runs the local pipeline for each timestep in the client's partition, computes tier counts a
+   The message definitions are in \texttt{proto/kisanrakshak/federated/v1/federation.proto}. Six messages are defined: RoundStart, UrgencyHistogram, Clie
+   Four mitigations are specified. First, no raw records are transmitted: only aggregate fields cross the boundary, which mitigates raw record leakage. T
+   The epsilon values in the configuration are placeholders. A real DP analysis would require a sensitivity analysis for the aggregate counts, a composit
+   The privacy mechanism is specified, not formally verified. The epsilon values are illustrative. No formal DP guarantee is claimed.
+   The residual risks are: the server sees aggregate counts; coverage drops when clients skip; no formal DP guarantee exists; replay protection is not cr
+   \includegraphics[width=0.7\textwidth]{figures/fig5_dp_epsilon_sweep.png}
+   \caption{DP epsilon sweep (illustrative, synthetic).}
+   \label{fig:dp_sweep}
+   Table~\ref{tab:client_count_sweep} shows the client count sweep: how aggregate totals scale with the number of simulated clients. Table~\ref{tab:dp_ep
+   \input{tables/table5_dp_epsilon_sweep}
+   The DP epsilon sweep shows how illustrative noise affects aggregate counts; no formal DP guarantee is claimed. Across epsilon values 0.1, 1.0, and 10.
+   \item The privacy mechanism is specified, not formally verified; no formal DP guarantee is claimed.
+   ClientStatistics & schema\_version, client\_id, round\_id, urgency\_counts (repeated), escalation\_count, total\_decisions, dp\_epsilon, dp\_noise\_ap
+   \caption{DP epsilon sweep (illustrative noise; no formal DP guarantee claimed).}
+   \label{tab:dp_epsilon_sweep}
+epsilon: 15 hits
+   Differential privacy provides a formal framework for bounding the disclosure risk of aggregate statistics~\cite{dwork2014algorithmic}. The framework d
+   Four mitigations are specified. First, no raw records are transmitted: only aggregate fields cross the boundary, which mitigates raw record leakage. T
+   The privacy mechanism is a design specification. No formal differential-privacy guarantee is claimed; the epsilon values are illustrative. No empirica
+   The epsilon values in the configuration are placeholders. A real DP analysis would require a sensitivity analysis for the aggregate counts, a composit
+   The privacy mechanism is specified, not formally verified. The epsilon values are illustrative. No formal DP guarantee is claimed.
+   \includegraphics[width=0.7\textwidth]{figures/fig5_dp_epsilon_sweep.png}
+   \caption{DP epsilon sweep (illustrative, synthetic).}
+   Table~\ref{tab:client_count_sweep} shows the client count sweep: how aggregate totals scale with the number of simulated clients. Table~\ref{tab:dp_ep
+   \input{tables/table5_dp_epsilon_sweep}
+   The DP epsilon sweep shows how illustrative noise affects aggregate counts; no formal DP guarantee is claimed. Across epsilon values 0.1, 1.0, and 10.
+   Privacy helper & Applies Laplace noise to aggregate counts & Counts, epsilon, seed & Noisy counts & federated/privacy.py \\
+   ClientStatistics & schema\_version, client\_id, round\_id, urgency\_counts (repeated), escalation\_count, total\_decisions, dp\_epsilon, dp\_noise\_ap
+   \caption{DP epsilon sweep (illustrative noise; no formal DP guarantee claimed).}
+   \label{tab:dp_epsilon_sweep}
+   $\epsilon$ & Aggregated total decisions & Tier histogram (final round) & Total absolute noise applied \\
+privacy-preserving: 4 hits
+   title={Practical secure aggregation for privacy-preserving machine learning},
+   \subsection{Secure aggregation and privacy-preserving protocols}
+   Secure aggregation protocols provide cryptographic protection for client updates in FL deployments. Bonawitz et al. describe a practical secure aggreg
+   Agricultural decision-support systems combine sensing, prediction, and management tasks. Broader reviews describe the breadth of applications without 

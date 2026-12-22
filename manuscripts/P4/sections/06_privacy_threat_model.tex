@@ -1,0 +1,36 @@
+\section{Privacy threat model}
+\label{sec:privacy_threat_model}
+
+Table~\ref{tab:threat_model} lists the threats, specified mitigations, and residual risks.
+
+\input{tables/table3_threat_model}
+
+\subsection{Threat model}
+\label{subsec:privacy_threats}
+
+The threat model assumes an honest-but-curious server and clients that may drop out. The server follows the protocol but may attempt to infer information about individual clients from the aggregates it receives. Clients may fail to respond in a round. The model does not assume malicious clients with fabricated statistics beyond the poisoning case noted in the table; that case is specified but not implemented.
+
+The honest-but-curious assumption is weaker than a malicious-server assumption. It means the server does not deviate from the protocol, but it may analyze the data it receives. This is a realistic starting point for a design paper, but it is not a security proof.
+
+\subsection{Mitigations specified (not verified)}
+\label{subsec:privacy_mitigations}
+
+Four mitigations are specified. First, no raw records are transmitted: only aggregate fields cross the boundary, which mitigates raw record leakage. The transmitted fields are tier histograms, escalation counts, total counts, DP-noise metadata, schema version, client id, and round id. Second, Laplace noise is applied to aggregate counts, which mitigates repeated-aggregate inference; no formal differential-privacy guarantee is claimed, and the epsilon values are illustrative~\cite{dwork2014algorithmic}. Third, round id and client id binding mitigates replay. Fourth, a median-of-means aggregation option is specified to mitigate poisoning, but it is not implemented.
+
+Real secure aggregation systems require transport-layer security and cryptographic primitives~\cite{bonawitz2017practical,bonawitz2019towards}. FDA does not implement these and does not claim to. A real deployment would need them. The gap between the specified mitigations and a real secure system is substantial, and the paper states it explicitly rather than implying otherwise.
+
+\subsection{Honest limitations}
+\label{subsec:privacy_limits}
+
+The privacy mechanism is a design specification. No formal differential-privacy guarantee is claimed; the epsilon values are illustrative. No empirical privacy attack has been evaluated. No network latency has been measured, because no real network is involved. The noise mechanism is illustrative and is not a substitute for a formal analysis.
+
+The epsilon values in the configuration are placeholders. A real DP analysis would require a sensitivity analysis for the aggregate counts, a composition analysis across rounds, and an account of the client participation pattern. None of these is provided. The noise is added to show where in the pipeline it would go, not to claim a guarantee.
+
+The privacy mechanism is specified, not formally verified. The epsilon values are illustrative. No formal DP guarantee is claimed.
+
+\subsection{Residual risk summary}
+\label{subsec:privacy_residual}
+
+The residual risks are: the server sees aggregate counts; coverage drops when clients skip; no formal DP guarantee exists; replay protection is not cryptographic; poisoning has no runtime protection. These are stated as limitations, not as solved problems. A real deployment would need to address each before any privacy claim could be made.
+
+The threat model is a design artifact, not a proof. It lists what is mitigated and what is not, and it does not claim completeness. A formal treatment would require a defined adversary model, a proof of the noise mechanism, and an empirical evaluation. None is provided.

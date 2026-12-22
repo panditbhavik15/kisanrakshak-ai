@@ -1,0 +1,19 @@
+\begin{table}[htbp]
+\centering
+\caption{Protobuf message inventory for the federated protocol.}
+\label{tab:proto_inventory}
+\begin{tabular}{lll}
+\toprule
+Message & Fields & Purpose \\
+\midrule
+RoundStart & round\_id, schema\_version, config\_json & Server broadcasts round id and config \\
+UrgencyHistogram & tier, count & Per-tier count entry \\
+ClientStatistics & schema\_version, client\_id, round\_id, urgency\_counts (repeated), escalation\_count, total\_decisions, dp\_epsilon, dp\_noise\_applied & Per-client aggregate decision statistics \\
+ClientUpdate & statistics, timestamp\_unix & Wrapper carrying ClientStatistics with timestamp \\
+AggregatedStatistics & round\_id, schema\_version, aggregated\_urgency\_counts (repeated), aggregated\_escalation\_count, aggregated\_total\_decisions, clients\_participated, clients\_skipped & Server-side aggregate result \\
+AggregationResult & aggregated, timestamp\_unix & Wrapper carrying AggregatedStatistics with timestamp \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+Source: proto/kisanrakshak/federated/v1/federation.proto; illustrative, synthetic data.
+\end{table}
