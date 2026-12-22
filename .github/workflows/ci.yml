@@ -110,8 +110,8 @@ jobs:
       - name: Compile manuscript
         run: |
           set -euo pipefail
-          if [ -f manuscripts/P1/main.tex ]; then
-            cd manuscripts/P1
+          if [ -f manuscripts/P6/main.tex ]; then
+            cd manuscripts/P6
             latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex
             cp main.pdf "$RUNNER_TEMP/paper-p1.pdf"
           else
