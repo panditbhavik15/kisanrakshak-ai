@@ -4,8 +4,6 @@
 |---|---|---|---|---|---|
 | 1 | AUTHOR | main.tex front matter, \author | Real author name(s) | Replace Author Name | HIGH |
 | 2 | AFFILIATION | main.tex front matter, \affiliation | Real institution, city, country | Replace placeholder values | HIGH |
-| 3 | CITATION | Section 2.4; TODO_agricultural_advisory_systems | Verified source on agricultural advisory systems | Add BibTeX entry, replace key, update audit | HIGH |
-| 4 | CITATION | Section 2.5; TODO_multilingual_agricultural_nlp | Verified source on multilingual agricultural NLP | Add BibTeX entry, replace key, update audit | HIGH |
 | 5 | SELF-CITATION | Sections 1, 3; pandit_p1_preprint_pending | P1 preprint posted | Update title/venue/DOI once posted | LOW |
 | 6 | SELF-CITATION | Sections 1, 3; pandit_p2_preprint_pending | P2 preprint posted | Update title/venue/DOI once posted | LOW |
 | 7 | SELF-CITATION | Sections 1, 7; pandit_p3_preprint_pending | P3 preprint posted | Update title/venue/DOI once posted | LOW |
