@@ -1,0 +1,21 @@
+fields: 8 missing: []
+dir uncertainty -> True
+dir sim -> True
+dir eval -> True
+dir docs -> True
+dir schemas -> True
+dir utils -> True
+figure docs/architecture/uncertainty.md -> True 1103
+figure eval/outputs/phase3/figures/reliability_before_after.png -> True 29120
+figure eval/outputs/phase3/figures/escalation_rate_vs_threshold.png -> True 30912
+figure eval/outputs/phase3/figures/budget_adherence.png -> True 29648
+figure eval/outputs/phase3/figures/reason_breakdown.png -> True 20484
+table uncertainty/config.yaml -> True
+table docs/architecture/uncertainty.md -> True
+table eval/outputs/phase3/sweeps/threshold_sweep.csv -> True
+table eval/outputs/phase3/sweeps/budget_sweep.csv -> True
+test tests/test_uncertainty.py -> True
+test tests/test_sim_p3.py -> True
+test tests/test_schemas.py -> True
+limitations docs/limitations.md -> True
+PASS

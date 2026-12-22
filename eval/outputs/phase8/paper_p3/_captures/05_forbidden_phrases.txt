@@ -1,0 +1,11 @@
+achieves: 0
+outperform: 0
+state-of-the-art: 0
+validated on field: 0
+tested on farms: 0
+our results show: 0
+in the field: 0
+accuracy: 3
+precision: 2
+recall: 2
+F1: 2
