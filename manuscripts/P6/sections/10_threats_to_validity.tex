@@ -1,0 +1,40 @@
+\section{Threats to validity}
+\label{sec:threats}
+
+\paragraph{Internal validity.}
+The gold set is small and self-authored. The expected answers were
+defined by the authors, so the evaluation cannot be independent. The
+language coverage is template-only. The knowledge base is small and
+hand-curated, and its entries come from one source. Any bias in that
+source carries into the responses.
+
+\paragraph{External validity.}
+No real farmer queries were used. There is no field deployment and no
+longitudinal use. The knowledge base is small and hand-curated, and
+most crop-disease combinations are absent. The system has not been
+tested with users, and no usability claim is made.
+
+\paragraph{Construct validity.}
+Faithfulness by construction assumes that the knowledge-base entries are
+correct. If an entry is wrong, the response is wrong but faithful to a
+wrong source. The construction property does not imply correctness of
+the source. The refusal policy also assumes that the escalation signal
+is meaningful; if it is not, the escalation-required branch may fire
+incorrectly.
+
+\paragraph{Conclusion validity.}
+No statistical inference is performed. There is no comparison against
+LLM-based advisory systems. The results support design-level
+verification only. The gold set is too small for rate estimates, and
+the expected answers are not independent. No predictive-performance
+claim is made.
+\paragraph{Additional threat: single source.}
+All knowledge-base entries cite the same source. A bias or error in that
+source propagates to every response. The audit can trace a response to
+the source, but it cannot detect an error in the source. A second
+verified source would reduce this threat.
+
+\paragraph{Additional threat: template rigidity.}
+The template may omit nuance that a human advisor would include. The
+response is safe but may be less useful. This is the expressiveness
+cost noted in Section~\ref{sec:generation}.

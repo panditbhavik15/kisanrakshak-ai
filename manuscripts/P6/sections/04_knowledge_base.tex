@@ -1,0 +1,97 @@
+\section{Knowledge base}
+\label{sec:knowledge-base}
+
+\subsection{Entry schema}
+\label{sec:kb-schema}
+Table~\ref{tab:kb-schema} lists the required fields of a knowledge-base
+entry. The schema is enforced by \texttt{advisory/kb\_loader.py}. An entry
+must carry a non-empty citation; the citation is the field that makes the
+entry auditable. The knowledge base is small (twelve entries) and curated
+by hand. No claim of completeness is made; the absent crop-disease
+combinations are exactly what the refusal policy catches.
+
+The schema separates content from control. Content fields are summary and
+recommended action, which appear in the response. Control fields are
+urgency tier, citation, and source type, which govern whether the entry
+can be used and how it is cited. The entry identifier is the key used
+throughout the pipeline.
+
+\input{tables/table1_kb_schema}
+
+\subsection{Load-time validation}
+\label{sec:kb-validation}
+Entries are validated when the knowledge base is loaded. An entry missing
+any required field raises an error. An entry with an empty citation is
+rejected, not silently dropped. This is the enforcement of R2: no entry
+without a citation can enter the retrieval index. The loader also rejects
+entries whose summary or recommended action contains the forbidden
+numeric-claim words ``probability'' or ``accuracy''. This keeps the
+knowledge base free of unsupported quantitative claims.
+
+Validation happens before retrieval. A rejected entry never reaches the
+index, so it can never be cited. The failure is loud rather than silent,
+which makes the knowledge base auditable: an entry that is absent is
+absent because it failed validation, not because it was dropped
+quietly.
+
+\subsection{Knowledge-base provenance}
+\label{sec:kb-provenance}
+Table~\ref{tab:kb-entries} lists every entry. All twelve entries cite the
+same source, \cite{icar2016handbook}. The source type is
+\texttt{extension\_manual} for all entries. No entry is marked
+``ILLUSTRATIVE --- no literature source''; every entry carries a citation.
+The knowledge-base content is English only; this is a deliberate limit,
+discussed in Section~\ref{sec:multilingual-audit}.
+
+Using one source for all entries is a limitation, not a design choice to
+celebrate. It means the knowledge base is not a synthesis of multiple
+sources. It does mean that every entry can be traced to a single
+verifiable document, which is what the audit requires.
+
+\input{tables/table2_kb_entries}
+
+\subsection{Coverage and known gaps}
+\label{sec:kb-coverage}
+The knowledge base covers twelve crop-disease or crop-pest conditions:
+aphid on cotton, bacterial leaf blight on rice, early blight on tomato,
+fungal leaf spot on groundnut, late blight on potato, nitrogen deficiency,
+potassium deficiency, powdery mildew on wheat, root rot on chickpea, stem
+borer on rice, whitefly on tomato, and yellow rust on wheat. Conditions
+not in the base cannot be answered; the refusal policy returns
+\texttt{no\_kb\_match} for them. The coverage gap is therefore a
+property of the base, not a failure of the layer.
+
+The gaps are honest and visible. A farmer asking about a condition not
+in the base receives a refusal, not an invented answer. Expanding the
+base is future work and requires verified sources for each new entry.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.8\textwidth]{figures/fig3_kb_coverage.png}
+\caption{Knowledge-base coverage by crop and condition. Source:
+\texttt{eval/outputs/phase6/figures/kb\_coverage.png}; illustrative,
+synthetic data.}
+\label{fig:kb-coverage}
+\end{figure}
+\subsection{Entry-level auditability}
+Each entry can be checked independently. A reviewer can open one YAML
+file and verify its fields, its citation, and its content. This is
+harder with a vector index or a learned retriever, where the
+contribution of each source is opaque. The knowledge base is small
+enough to read in full, which is a feature for an auditable system.
+
+\subsection{Why citation enforcement at load time}
+Citation enforcement could happen at generation time instead. Doing it
+at load time is stronger: an entry without a citation never enters the
+index, so it can never be retrieved or cited. Generation-time enforcement
+would have to check every retrieved entry on every query, and a bug
+could let an uncited entry through. Load-time enforcement makes the
+guarantee structural.
+
+\subsection{Entry fields in detail}
+The summary field states what the condition looks like and what to do.
+The recommended action field restates the action in shorter form. The
+urgency tier is one of Monitor, Scout, Treat-now, or Escalate. The
+citation field names the source. The source type records the kind of
+source. Together these fields are enough to produce a grounded response
+without any free text.

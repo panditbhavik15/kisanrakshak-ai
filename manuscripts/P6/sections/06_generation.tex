@@ -1,0 +1,110 @@
+\section{Generation}
+\label{sec:generation}
+
+\subsection{Template-based generation design}
+\label{sec:gen-template}
+The generator is template-based. It does not produce free text. It
+selects the top retrieved entry, extracts its summary, recommended
+action, and citation, and inserts them into a fixed template. The
+template only inserts knowledge-base fields; it adds no new claims. The
+response text has the form: advisory label, summary, recommended action
+label, action, source label, citation. A second citation may be added
+when another retrieved entry shares the urgency tier of the top entry.
+
+The template is fixed in source code. Changing the wording requires
+changing the template, which is a code change subject to review. This
+makes the generator auditable in the same way as the knowledge base.
+
+\subsection{What ``faithfulness by construction'' means}
+\label{sec:gen-faithful}
+Every sentence in the response is derived from a cited knowledge-base
+entry. The generator does not paraphrase, extend, or combine entries
+into new statements. The only operations are selection and insertion.
+Therefore the response cannot contain a claim that is not in the
+selected entry. This is what is meant by faithfulness by construction:
+it is a structural property of the generator, not a measured rate. The
+gold-set evaluation in Section~\ref{sec:gold-evaluation} confirms that
+the implementation behaves as designed; it does not measure a property of
+a generative model.
+
+The property holds only if the knowledge-base entries are correct. If an
+entry is wrong, the response is wrong but faithful to a wrong source.
+This is the construct-validity threat discussed in
+Section~\ref{sec:threats}.
+
+\subsection{Why this is stronger than measured faithfulness on an LLM system}
+\label{sec:gen-llm-compare}
+Measured faithfulness on an LLM-based system reports how often the output
+stays close to the retrieved material. It is a rate, and it can fall.
+Faithfulness by construction does not fall, because the generator cannot
+depart from the source. The cost is expressiveness: the responses are
+formulaic and cannot adapt their wording to the user. The trade-off is
+deliberate for a setting where an unsupported recommendation is worse
+than an awkward one. Hallucination risk in LLM-based generation is
+documented in \cite{ji2023survey}; the design here removes the
+generative step that can produce it rather than trying to detect it
+afterwards.
+
+\subsection{The LLM interface: specified but not executed}
+\label{sec:gen-llm}
+An LLM-based generator interface is specified in
+\texttt{advisory/generator\_llm\_interface.py}. It defines an abstract
+\texttt{generate(prompt, context)} method. No LLM is instantiated or
+called in this repository. The template-based generator is the
+reproducible path used in all CI runs and in this paper. The interface
+exists so that a future study can substitute an LLM-based generator
+without changing the retrieval, refusal, or audit components. The
+interface is not executed in this study, and no LLM-generated output
+appears in this paper.
+
+The interface is a boundary, not a feature. It documents where an LLM
+would plug in and what contract it would have to satisfy. It is not a
+claim that an LLM was used.
+
+\subsection{The grounded versus ungrounded comparison}
+\label{sec:gen-comparison}
+Figure~\ref{fig:grounded-comparison} shows a grounded response next to a
+hypothetical ungrounded LLM output. The ungrounded column is
+hypothetical: it is an illustration of the kind of text an ungrounded
+generator might produce, not a real LLM output from this study. The
+figure is included to make the design difference concrete, not to
+compare systems. No claim about LLM performance is made.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.8\textwidth]{figures/fig5_grounded_response.png}
+\caption{Example grounded response. Source:
+\texttt{eval/outputs/phase6/\_features/f1\_grounded\_response.png};
+illustrative, synthetic data.}
+\label{fig:grounded-response}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.9\textwidth]{figures/fig7_grounded_comparison.png}
+\caption{Grounded response next to a hypothetical ungrounded LLM output.
+The ungrounded column is hypothetical. Source:
+\texttt{eval/outputs/phase6/\_features/f4\_grounded\_comparison.png};
+illustrative, synthetic data.}
+\label{fig:grounded-comparison}
+\end{figure}
+\subsection{Template maintenance}
+The template is part of the codebase and is reviewed like any other
+code. Changing it changes every response, so changes are deliberate.
+The template does not depend on a model version or an API, which makes
+the output stable over time. This stability is a feature for an advisory
+system that farmers may rely on.
+
+\subsection{What the generator does not do}
+The generator does not rank entries beyond what retrieval provides. It
+does not combine entries into new statements. It does not paraphrase.
+It does not call an LLM. These omissions are deliberate: each omission
+removes a path by which an unsupported claim could enter the response.
+
+\subsection{Response assembly}
+The generator builds the response in a fixed order. It first adds the
+advisory label in the requested language. It then adds the summary and
+the recommended action from the top entry. It then adds the source label
+and the citation. If a second entry shares the urgency tier, its
+identifier is added to the citation list. The text never contains a
+token that is not in one of the cited entries.

@@ -1,0 +1,85 @@
+\section{Problem formalisation}
+\label{sec:problem}
+
+This paper is a companion to \cite{pandit_p1_preprint_pending} (architecture),
+\cite{pandit_p2_preprint_pending} (fusion),
+\cite{pandit_p3_preprint_pending} (escalation), and
+\cite{pandit_p5_preprint_pending} (explanation).
+
+\subsection{Inputs}
+\label{sec:problem-inputs}
+Given an UrgencyDecision (urgency tier, cost comparison, escalation
+flag), an ExplanationRecord (ranked factors with citations), and a
+RiskAssessment, produce an AdvisoryResponse for a farmer in a requested
+language. The response must be grounded in a curated knowledge base with
+citations. UrgencyDecision is defined in
+\cite{pandit_p5_preprint_pending} and
+\texttt{docs/architecture/economics.md}; the advisory layer treats it as
+an abstract input and does not recompute economic results. The
+ExplanationRecord comes from the digital-twin and explainability
+component \cite{pandit_p5_preprint_pending}. The RiskAssessment comes
+from the fusion component \cite{pandit_p2_preprint_pending}. The
+advisory layer does not recompute any of these; it consumes them.
+
+The three inputs carry different information. The UrgencyDecision carries
+the action tier and the escalation signal. The ExplanationRecord carries
+the ranked factors and their citations. The RiskAssessment carries the
+underlying risk score and context. The advisory layer uses the first to
+decide whether to refuse, the second to build the query, and the third as
+additional query material.
+
+\subsection{Outputs}
+\label{sec:problem-outputs}
+The output is an AdvisoryResponse. It contains a response identifier, a
+language, an urgency tier, a text body, a list of citations, a list of
+knowledge-base entry identifiers used, a refusal flag, a refusal reason,
+and a source tag. The text body is either a grounded response or a
+refusal message. The citations list is empty on refusal. The audit log
+records every field.
+
+\subsection{Requirements}
+\label{sec:problem-requirements}
+The advisory layer must satisfy five requirements:
+
+\begin{description}
+\item[R1] Every sentence in the response must derive from a cited
+knowledge-base entry. This is the grounding requirement.
+\item[R2] Knowledge-base entries without citations are rejected at load
+time, not silently dropped. This is the citation-enforcement
+requirement.
+\item[R3] Refusal is a first-class outcome, not a failure mode. This is
+the safety requirement.
+\item[R4] The escalation signal from Phase 3 must be honoured: when the
+escalation signal is true and the retrieved entries cannot cover the
+tier, the layer refuses with reason \texttt{escalation\_required} rather
+than guessing. This is the escalation requirement.
+\item[R5] Every decision, response or refusal, must be written to an
+audit log. This is the auditability requirement.
+\end{description}
+
+\subsection{Why these requirements}
+\label{sec:problem-why}
+R1 and R2 together make the knowledge base the single source of truth
+for advisory text. R3 prevents the system from answering when it should
+not. R4 ties the advisory layer to the uncertainty component, so that a
+case flagged for expert review is not answered by a lower-tier
+recommendation. R5 makes every decision inspectable after the fact.
+Together they define an advisory layer that is conservative by design:
+it prefers refusal to unsupported advice.
+
+No results are reported in this section. The requirements are design
+statements that the implementation either satisfies or does not; the
+gold-set evaluation in Section~\ref{sec:gold-evaluation} checks them.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/fig1_advisory_pipeline.png}
+\caption{Advisory pipeline architecture. Source:
+\texttt{docs/architecture/advisory.md}. Design-level diagram.}
+\label{fig:advisory-pipeline}
+\end{figure}
+\subsection{Scope of the advisory layer}
+The advisory layer does not perform detection, fusion, or escalation. It
+consumes their outputs. It does not store data or serve users. It
+produces a response object and an audit record. Keeping the layer narrow
+makes it testable and substitutable.

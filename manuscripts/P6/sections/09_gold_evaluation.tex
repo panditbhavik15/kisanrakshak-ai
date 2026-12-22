@@ -1,0 +1,102 @@
+\section{Gold-set evaluation}
+\label{sec:gold-evaluation}
+
+\subsection{Gold set description}
+\label{sec:gold-description}
+The gold set contains 20 synthetic questions: 15 answerable and 5
+refusal-expected. The questions span English, Hindi, and Marathi. Every
+question is marked synthetic. The expected entry identifiers and refusal
+reasons were defined by the authors. The set is small and self-authored;
+it supports design-level verification, not field validation.
+
+The answerable questions name a crop and a condition that appears in the
+knowledge base. The refusal-expected questions name out-of-scope topics
+such as stock prices, jokes, tractor engines, yield prediction, and an
+unknown disease. The mix exercises both the grounded path and the refusal
+path.
+
+\subsection{Why the gold set is small}
+\label{sec:gold-small}
+A gold set of twenty questions cannot support statistical claims. It is
+large enough to exercise the retrieval, refusal, and generation paths
+across languages and conditions. It is not large enough to estimate a
+field-level refusal rate or to compare against other systems. The paper
+does not present it as a benchmark. A larger and independently authored
+set would be needed for stronger claims.
+
+\subsection{Faithfulness check}
+\label{sec:gold-faithfulness}
+The implementation check confirms the construction property: every
+grounded response contains only text derived from its cited
+knowledge-base entries. The observed faithfulness rate is 1.0 on a
+synthetic gold set of 20 questions. This is a check that the
+implementation behaves as designed, not a measurement of a generative
+model. No LLM was run to produce any result in this paper.
+
+The check is mechanical: it verifies that each sentence in the response
+matches a field of a cited entry. It does not judge quality, usefulness,
+or correctness of the underlying agronomic content.
+
+\subsection{Refusal rate and reason breakdown}
+\label{sec:gold-refusal}
+The overall refusal rate is 0.40 on the synthetic gold set of 20
+questions. Table~\ref{tab:gold-eval} reports the summary metrics.
+Figure~\ref{fig:refusal-rate} shows the refusal rate by reason. The
+refusal-expected questions refuse as designed. Some answerable questions
+also refuse, because the retrieved entry does not match the urgency tier;
+this is the intended behaviour of the refusal policy, not a failure.
+
+The refusal reasons in the gold set are predominantly
+\texttt{no\_kb\_match} for the out-of-scope questions and
+\texttt{tier\_not\_covered} for some answerable questions. No
+\texttt{escalation\_required} refusal occurs in the gold set, because
+none of the gold questions carries an escalation signal. That branch is
+tested in the unit tests instead.
+
+\input{tables/table5_gold_eval}
+
+\subsection{Expected-entry match rate}
+\label{sec:gold-match}
+The expected-entry match rate is 0.65 on the synthetic gold set of 20
+questions. A match means the top retrieved entry equals the expected
+entry. Mismatches occur when BM25 ranks a related but different entry
+first; this is a retrieval behaviour, not a generation failure. The
+mismatches are visible in the gold-set results and are not hidden.
+
+\subsection{What these results do and do not show}
+\label{sec:gold-scope}
+The results show that the implementation behaves as designed: grounded
+responses cite entries, and refusal fires on out-of-scope queries. They
+do not show generalisation to real farmer queries, comparison against
+LLM-based systems, or a field-level hallucination rate. The results are
+illustrative and synthetic.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.8\textwidth]{figures/fig4_refusal_rate_by_reason.png}
+\caption{Refusal rate by reason on the synthetic gold set of 20
+questions. Source:
+\texttt{eval/outputs/phase6/figures/refusal\_rate\_by\_reason.png};
+illustrative, synthetic data.}
+\label{fig:refusal-rate}
+\end{figure}
+\subsection{Interpreting the refusal rate}
+A refusal rate of 0.40 on the synthetic gold set means that eight of
+twenty questions refused. Five of those were refusal-expected. Three
+answerable questions refused because of tier mismatch. The rate is a
+property of this knowledge base and this gold set, not a general
+property of the system. A different knowledge base or gold set would
+produce a different rate.
+
+\subsection{What a larger evaluation would require}
+A larger evaluation would require more questions, independently
+authored expected answers, and a second reviewer. It would also require
+a verified bilingual knowledge base to test multilingual generation
+properly. None of these are available in this repository, and the paper
+does not pretend otherwise.
+
+\subsection{Language coverage in the gold set}
+The gold set includes questions in English, Hindi, and Marathi. The
+refusal and grounded paths are exercised in all three languages. The
+knowledge-base content remains English in all cases. The language of the
+response scaffolding changes; the cited content does not.

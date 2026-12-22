@@ -1,0 +1,106 @@
+\section{Related work}
+\label{sec:related-work}
+
+\subsection{Retrieval-augmented generation and grounding}
+Retrieval-augmented generation conditions a generator on documents
+retrieved from an external source \cite{lewis2020retrieval}. The idea is
+that the retrieved documents constrain the generator and reduce the
+chance of unsupported statements. The method has been applied to
+knowledge-intensive natural language tasks, where the answer depends on
+facts that are not stored in the model parameters. In an advisory
+setting, the retrieved documents would be agronomic recommendations, and
+the generator would turn them into farmer-facing text.
+
+The reduction in hallucination risk is real but partial. The generator
+remains free to paraphrase, extend, or ignore the retrieved material.
+Evaluation of retrieval-augmented systems therefore reports a
+faithfulness rate, which is the fraction of output statements that are
+supported by the retrieved material. That rate can fall, and it depends
+on the generator, the retriever, and the prompt. The advisory layer in
+this paper takes a different position: it removes the generative step
+altogether and derives every sentence from a retrieved entry by
+template. The retrieved entries are not prompts; they are the source of
+every sentence.
+
+\subsection{Hallucination in generated text}
+Hallucination in natural language generation is the production of text
+that is fluent but unsupported by the available evidence
+\cite{ji2023survey}. The survey distinguishes intrinsic hallucination,
+where the output contradicts the source, from extrinsic hallucination,
+where the output adds information not present in the source. Both are
+relevant to advisory text. An agronomic recommendation that contradicts
+its source can cause crop loss; a recommendation that adds an
+unsupported claim can be equally harmful.
+
+The risk is acute in high-stakes advisory settings such as agriculture,
+where an unsupported recommendation can lead to wasted inputs or crop
+loss. The design response in this paper is not to claim that
+hallucination is solved. The response is narrower and structural: remove
+the generative step that can hallucinate, enforce citation-bearing
+sources, and refuse when no source supports the query. Refusal is the
+safety mechanism; citation enforcement is the audit mechanism.
+
+\subsection{BM25 and classic information retrieval}
+BM25 is a standard probabilistic retrieval function
+\cite{robertson2009probabilistic}. It scores documents by term
+frequency and inverse document frequency with a length normalisation.
+BM25 is widely used as a strong baseline for text retrieval and is well
+understood. The retriever here is a pure-Python re-implementation of
+BM25 with no third-party library. The reason is reproducibility and
+inspectability: the retrieval step can be re-run and read without an
+external dependency. The paper does not present the BM25 implementation
+as a contribution; BM25 is a mature method. The contribution is the
+integration of BM25 retrieval with citation enforcement and a refusal
+policy.
+
+\subsection{Agricultural advisory and extension systems}
+\cite{TODO_agricultural_advisory_systems} Agricultural advisory systems
+range from rule-based expert systems to LLM-based chatbots. Extension
+services traditionally deliver advice through human agents, which does
+not scale to all farmers. Automated systems have used rule bases, case
+bases, and, more recently, language models. The related work in this
+area is thin in the current repository and is left as a placeholder; no
+claim about existing systems is made beyond the general observation that
+template-based generators grounded in a citation-bearing knowledge base
+are uncommon in the open literature surveyed here. Any further citation
+would be fabricated, and the paper does not fabricate citations.
+
+\subsection{Multilingual agricultural AI}
+\cite{TODO_multilingual_agricultural_nlp} Multilingual support in
+agricultural AI is often claimed broadly. Claims of multilingual
+capability usually rest on translated interfaces or on models trained on
+multiple languages. The claim here is narrow and specific: template
+scaffolding in English, Hindi, and Marathi, with English-only
+knowledge-base content. The paper does not claim general multilingual
+advisory capability, and it does not claim that the knowledge base has
+been verified in any language other than English.
+
+\subsection{Gap statement}
+Existing agricultural advisory systems either use LLM-based generation
+with unresolved hallucination risk, or template-based generation that is
+not grounded in a citation-bearing knowledge base. A template-based
+generator with citation enforcement at load time and a refusal policy
+with an escalation branch is missing. That gap is the contribution of
+this paper. The paper does not claim to close the gap for all settings;
+it presents a design and a small synthetic evaluation.
+\subsection{Template-based generation in practice}
+Template-based generation is often dismissed as limited. In practice it
+is predictable, auditable, and cheap to run. The limitation is
+expressiveness: the output cannot adapt to the user's wording. For
+advisory text, where the cost of an unsupported claim is high, the
+limitation is acceptable. The paper does not claim that template-based
+generation is superior in all settings; it claims that it is the right
+choice for this setting.
+
+\subsection{The role of citations in advisory text}
+A citation in advisory text does two things. It tells the farmer where
+the recommendation comes from, and it lets a reviewer check the
+recommendation. The knowledge base enforces citations at load time, so
+no entry can reach the index without one. This is stronger than
+attaching citations after generation, which can be wrong or missing.
+
+\subsection{Why not a vector retriever}
+A vector retriever could replace BM25. It was not used because it
+requires a model and is harder to inspect. BM25 is transparent: the
+score is a function of token overlap. For an auditable advisory layer,
+transparency outweighs the possible gains from semantic retrieval.

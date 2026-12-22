@@ -1,0 +1,44 @@
+working_title: "KisanRakshak AI: retrieval-grounded, template-based multilingual advisory with citation enforcement and refusal policy"
+claim: >
+  KisanRakshak AI specifies a retrieval-grounded advisory layer that turns an
+  UrgencyDecision, an ExplanationRecord, and a RiskAssessment into a
+  farmer-facing AdvisoryResponse. The layer retrieves entries from a small
+  curated knowledge base with BM25, enforces non-empty citations at load time,
+  generates responses from templates so that every sentence derives from a
+  cited KB entry (faithfulness by construction), supports template scaffolding
+  in English, Hindi, and Marathi with English-only KB content, and treats
+  refusal as a first-class outcome with four reasons including an
+  escalation-required branch tied to the Phase 3 escalation signal. Every
+  response and refusal is written to an audit log. The LLM-based generator
+  interface is specified but not executed in this study. The layer is
+  implemented as an open research artifact with deterministic simulation
+  runners, and all quantitative outputs are illustrative and synthetic; no
+  field validation, no farmer study, and no comparison against LLM-based
+  advisory systems is claimed.
+code_directories:
+  - advisory
+  - eval
+  - docs
+  - schemas
+  - utils
+primary_figures:
+  - docs/architecture/advisory.md
+  - eval/outputs/phase6/figures/kb_coverage.png
+  - eval/outputs/phase6/figures/refusal_rate_by_reason.png
+  - eval/outputs/phase6/figures/faithfulness_by_language.png
+  - eval/outputs/phase6/_features/f1_grounded_response.png
+  - eval/outputs/phase6/_features/f3_multilingual.png
+  - eval/outputs/phase6/_features/f4_grounded_comparison.png
+primary_tables:
+  - docs/architecture/advisory.md
+  - advisory/config.yaml
+  - advisory/kb/entries/
+  - eval/outputs/phase6/advisory_eval/gold_eval_results.csv
+  - eval/outputs/phase6/advisory_eval/gold_eval_summary.txt
+reproduction_commands:
+  - "python -m utils.schema_validator"
+  - "python -m pytest -q"
+  - "python -m advisory.eval.run_eval --gold advisory/eval/gold_set.yaml --out eval/outputs/phase6/advisory_eval"
+test_files:
+  - tests/test_advisory.py
+limitations_file: docs/limitations.md

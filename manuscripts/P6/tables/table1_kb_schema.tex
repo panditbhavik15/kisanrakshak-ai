@@ -1,0 +1,20 @@
+\begin{table}[htbp]
+\centering
+\caption{Knowledge-base entry schema. Source: \texttt{advisory/kb\_loader.py}
+and \texttt{advisory/kb/README.md}; illustrative, synthetic data.}
+\label{tab:kb-schema}
+\begin{tabular}{llll}
+\toprule
+Field & Type & Required & Notes \\
+\midrule
+entry\_id & string & yes & Unique key, e.g. kb\_early\_blight \\
+crop & string & yes & Crop name or ``general'' \\
+disease\_or\_pest & string & yes & Condition name \\
+summary & string & yes & Sourced descriptive text \\
+recommended\_action & string & yes & Sourced action text \\
+urgency\_tier & string & yes & Monitor, Scout, Treat-now, Escalate \\
+citation & string & yes & Non-empty; rejected if empty \\
+source\_type & string & yes & e.g. extension\_manual \\
+\bottomrule
+\end{tabular}
+\end{table}

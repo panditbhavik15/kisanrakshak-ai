@@ -1,0 +1,39 @@
+\section{Limitations}
+\label{sec:limitations}
+
+The knowledge base is small and hand-curated, with twelve entries. It
+does not cover most crop-disease combinations, and the absent ones are
+handled by refusal. Expanding it requires verified sources for each new
+entry.
+
+Knowledge-base content is English only. Template scaffolding exists in
+three languages, but no verified bilingual knowledge base exists. A
+farmer who reads Hindi or Marathi sees a translated interface and an
+English recommendation.
+
+Generation is template-based. Responses are formulaic and cannot adapt
+their wording to the user. An LLM-based generator interface is specified
+but not executed; no LLM is run in this study. The trade-off between
+expressiveness and faithfulness is not tested.
+
+The gold set is twenty synthetic questions authored for this study. It
+is not a benchmark and does not support statistical claims. The expected
+answers were defined by the authors.
+
+There is no field evaluation, no farmer evaluation, and no comparison
+against LLM-based advisory systems. All quantitative outputs are
+illustrative and synthetic. No hardware or deployment claim is made.
+
+What would change each limitation: a larger verified knowledge base would
+widen coverage; a verified bilingual knowledge base would widen language
+support; executing the LLM interface under a controlled study would test
+the trade-off between expressiveness and faithfulness; a larger and
+independently authored gold set would support stronger verification;
+field deployment would test the design with real queries.
+The single-source knowledge base is a further limitation. All entries
+cite the same handbook, so the base is not a synthesis of sources. This
+keeps provenance simple but narrows coverage.
+
+The audit log records decisions but does not evaluate them. A reviewer
+must still judge whether a refusal was appropriate. The log makes the
+judgement possible; it does not make it automatic.

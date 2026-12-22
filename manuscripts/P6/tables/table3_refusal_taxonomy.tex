@@ -1,0 +1,16 @@
+\begin{table}[htbp]
+\centering
+\caption{Refusal reason taxonomy. Source: \texttt{advisory/refusal.py};
+illustrative, synthetic data.}
+\label{tab:refusal-taxonomy}
+\begin{tabular}{lll}
+\toprule
+Reason & Condition & Design intent \\
+\midrule
+no\_kb\_match & BM25 returns no results & No source supports the query \\
+low\_retrieval\_score & Top score below threshold & Retrieved material too weak \\
+tier\_not\_covered & No retrieved entry matches the urgency tier & Source does not cover the case \\
+escalation\_required & Phase 3 escalation signal is true and no Treat-now or Escalate entry is available & Defer to expert rather than guess \\
+\bottomrule
+\end{tabular}
+\end{table}

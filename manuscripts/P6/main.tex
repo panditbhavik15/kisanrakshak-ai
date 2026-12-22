@@ -1,0 +1,72 @@
+\documentclass[preprint,12pt]{elsarticle}
+
+\journal{Artificial Intelligence in Agriculture}
+
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{siunitx}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{geometry}
+
+\begin{document}
+
+\begin{frontmatter}
+
+\title{KisanRakshak AI: retrieval-grounded, template-based multilingual advisory with citation enforcement and refusal policy}
+
+\author{Bhavik Pandit}
+\affiliation{organization={Indian Institute of Technology}, addressline={TODO}, city={TODO}, postcode={TODO}, country={India}}
+
+\begin{abstract}
+This paper presents the advisory layer of KisanRakshak AI, an open
+decision-support architecture for crop disease and pest risk. The layer
+turns an UrgencyDecision, an ExplanationRecord, and a RiskAssessment into a
+farmer-facing AdvisoryResponse. It retrieves entries from a curated
+knowledge base with BM25, enforces non-empty citations at load time, and
+generates responses from templates so that every sentence derives from a
+cited knowledge-base entry; faithfulness is therefore guaranteed by
+construction. The layer supports template scaffolding in English, Hindi, and
+Marathi with English-only knowledge-base content. Refusal is a first-class
+outcome, with four reasons including an escalation-required branch tied to
+the Phase 3 escalation signal. Every response and refusal is written to an
+audit log. An LLM-based generator interface is specified but is not
+executed in this study. The layer is implemented as a deterministic
+simulation harness with versioned schemas, tests, captured synthetic runs,
+and a reproducible build. The contribution is architectural and
+design-level: all quantitative outputs are illustrative and synthetic, and
+no field validation, farmer study, or comparison against LLM-based advisory
+systems is claimed. Evaluation is on a synthetic gold set of 20 questions.
+\end{abstract}
+
+\begin{keyword}
+retrieval-grounded advisory \sep knowledge base \sep BM25 \sep
+template-based generation \sep faithfulness by construction \sep refusal
+policy \sep multilingual scaffolding \sep audit log
+\end{keyword}
+
+\end{frontmatter}
+
+\input{sections/01_introduction}
+\input{sections/02_related_work}
+\input{sections/03_problem}
+\input{sections/04_knowledge_base}
+\input{sections/05_retrieval}
+\input{sections/06_generation}
+\input{sections/07_refusal_policy}
+\input{sections/08_multilingual_audit}
+\input{sections/09_gold_evaluation}
+\input{sections/10_threats_to_validity}
+\input{sections/11_limitations}
+\input{sections/12_conclusion}
+
+\bibliographystyle{elsarticle-num}
+\bibliography{references}
+
+% TODO: fill CRediT author contribution statement
+% TODO: fill Data Availability Statement
+% TODO: fill Declaration of Competing Interest
+
+\end{document}

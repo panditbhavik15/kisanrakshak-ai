@@ -1,0 +1,95 @@
+\section{Refusal policy}
+\label{sec:refusal-policy}
+
+\subsection{Refusal as a design property}
+\label{sec:refusal-design}
+Refusal is a first-class outcome, not a failure mode. A system that
+always produces an answer is forced to answer unsupported queries. The
+advisory layer instead refuses when no knowledge-base entry supports the
+query, when the retrieved material is too weak, when no retrieved entry
+matches the urgency tier, or when an escalation signal is present and
+the knowledge base cannot cover the case. Refusal is therefore a safety
+mechanism, not an error state.
+
+Treating refusal as a first-class outcome changes the interface. The
+response object carries a refusal flag and a refusal reason, so a caller
+can distinguish a grounded answer from a refusal without parsing text.
+The audit log records the reason. This makes refusal measurable and
+inspectable.
+
+\subsection{The four refusal reasons and their conditions}
+\label{sec:refusal-reasons}
+Table~\ref{tab:refusal-taxonomy} lists the four reasons and their
+conditions. \texttt{no\_kb\_match} fires when BM25 returns no results.
+\texttt{low\_retrieval\_score} fires when the top score is below the
+configured threshold. \texttt{tier\_not\_covered} fires when the urgency
+tier is not represented among the retrieved entries.
+\texttt{escalation\_required} fires in the case described in the next
+subsection.
+
+The conditions are checked in order. A query with no results refuses
+first, regardless of tier. A query with weak results refuses before tier
+coverage is considered. This ordering keeps the policy simple and
+predictable.
+
+\input{tables/table3_refusal_taxonomy}
+
+\subsection{The escalation-required branch}
+\label{sec:refusal-escalation}
+The tie-in to Phase 3 is as follows. When the escalation signal from the
+uncertainty gate is true, the advisory layer checks whether any retrieved
+entry covers a \texttt{Treat-now} or \texttt{Escalate} tier. If none
+does, it refuses with \texttt{escalation\_required} rather than
+producing a lower-tier answer. This honours the Phase 3 decision that the
+case needs expert review \cite{pandit_p3_preprint_pending}. The layer
+does not override an escalation signal.
+
+The branch exists because a lower-tier answer to an escalated case would
+undermine the escalation gate. If the uncertainty component says the case
+needs an expert, the advisory layer must not answer it with a monitoring
+recommendation. Refusal defers to the expert instead of guessing.
+
+\subsection{Why refusal mitigates unsupported claims}
+\label{sec:refusal-why}
+Refusal reduces the chance that an unsupported recommendation reaches a
+farmer. Hallucination risk in LLM-based generation is documented in
+\cite{ji2023survey}; refusal is one design mitigation among several. The
+paper does not claim that the system prevents hallucination or
+eliminates it. It claims only that refusal removes the opportunity to
+hallucinate on queries for which no source exists.
+
+\subsection{The refusal rate is not a field measurement}
+\label{sec:refusal-rate}
+The refusal rate reported in Section~\ref{sec:gold-evaluation} is
+measured on a synthetic gold set of twenty questions. It supports
+design-level verification: the refusal policy fires on the queries it
+was designed to refuse. It is not a measurement of how often a deployed
+system would refuse.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.9\textwidth]{figures/fig2_refusal_decision_tree.png}
+\caption{Refusal decision tree. Source: \texttt{advisory/refusal.py}.
+Design-level diagram.}
+\label{fig:refusal-tree}
+\end{figure}
+\subsection{Refusal and user experience}
+Refusal can frustrate users who expect an answer. The design accepts
+this cost. An unsupported answer is worse than no answer in a setting
+where the advice may affect a crop. The refusal message is short and
+states that the request cannot be answered from the available knowledge
+base. It does not guess or offer a partial answer.
+
+\subsection{Refusal and the audit log}
+The audit log records the refusal reason. This makes refusal patterns
+visible: a high rate of \texttt{no\_kb\_match} may indicate a coverage
+gap in the knowledge base. The log therefore serves two purposes, audit
+and diagnosis. Both depend on the refusal reason being recorded
+explicitly.
+
+\subsection{Refusal message}
+The refusal message is a fixed string in the requested language. It
+states that the request cannot be answered from the available knowledge
+base. It does not explain why, because the reason is internal. The audit
+log carries the reason for reviewers. This keeps the farmer-facing text
+simple and avoids leaking implementation details.

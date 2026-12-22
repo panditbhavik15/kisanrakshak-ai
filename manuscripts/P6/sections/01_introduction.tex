@@ -1,0 +1,83 @@
+\section{Introduction}
+\label{sec:introduction}
+
+Farmers need actionable, sourced advice rather than model outputs. In a
+crop-risk decision-support system, the upstream components produce a risk
+assessment, a set of ranked contributing factors, and an urgency tier.
+None of these outputs is directly readable by a farmer. The advisory layer
+is the component that turns them into guidance a farmer can act on. This
+paper presents that layer for KisanRakshak AI, an open decision-support
+architecture for crop disease and pest risk in smallholder agriculture.
+
+The problem is not only presentation. Advisory text that is not grounded
+in a verified source can mislead. Large language model (LLM) based
+advisory systems carry a hallucination risk: they can produce fluent text
+that is unsupported by any source \cite{ji2023survey}. Retrieval-augmented
+generation can reduce that risk by conditioning generation on retrieved
+documents \cite{lewis2020retrieval}, but it does not remove it, because
+the generator can still depart from the retrieved material. The design
+chosen here takes a different route: the generator is template-based, and
+every sentence in the response is derived from a cited knowledge-base
+entry. Faithfulness is therefore a structural property of the design, not
+a measured rate on a generator.
+
+The advisory layer takes three inputs: an UrgencyDecision, an
+ExplanationRecord, and a RiskAssessment. It builds a query, retrieves
+entries from a curated knowledge base with BM25, applies a refusal policy,
+and either emits a grounded response or refuses. Refusal is a first-class
+outcome with four reasons, not an error state. The layer supports
+template scaffolding in English, Hindi, and Marathi, while the
+knowledge-base content stays English. Every response and every refusal is
+written to an audit log. An LLM-based generator interface is specified
+for future work but is not instantiated or executed in this study.
+
+The contribution is architectural and design-level. The knowledge base is
+small (twelve entries) and curated by hand. The gold-set evaluation uses
+twenty synthetic questions authored for this study. No field validation,
+farmer study, or comparison against LLM-based advisory systems is
+claimed. The paper makes the design decisions, data contracts, refusal
+conditions, and open limitations explicit.
+
+The paper is a companion to
+\cite{pandit_p1_preprint_pending} (architecture),
+\cite{pandit_p2_preprint_pending} (fusion),
+\cite{pandit_p3_preprint_pending} (escalation), and
+\cite{pandit_p5_preprint_pending} (explanation). It focuses on the
+advisory layer that turns an UrgencyDecision and an ExplanationRecord into
+a farmer-facing, sourced advisory.
+
+Contributions:
+\begin{enumerate}
+\item A retrieval-grounded advisory architecture in which BM25 retrieval,
+citation enforcement, refusal policy, template generation, multilingual
+scaffolding, and audit logging are composed into one deterministic
+pipeline.
+\item A template-based generator in which faithfulness holds by
+construction: every sentence derives from a cited knowledge-base entry,
+and no free text is generated.
+\item A refusal policy with four reasons, including an
+escalation-required branch that honours the Phase 3 escalation signal
+rather than guessing.
+\item A knowledge base whose entries are rejected at load time if they
+lack a citation, making the base auditable entry by entry.
+\item A small synthetic gold-set evaluation that supports design-level
+verification and no more.
+\end{enumerate}
+
+The paper is organised as follows. Section~\ref{sec:related-work}
+positions the work against retrieval-augmented generation, hallucination
+risk, BM25, and agricultural advisory. Section~\ref{sec:problem}
+formalises the advisory problem and lists the requirements. Sections
+\ref{sec:knowledge-base} and \ref{sec:retrieval} describe the knowledge
+base and the retriever. Section~\ref{sec:generation} presents the
+template generator and the LLM interface boundary.
+Section~\ref{sec:refusal-policy} presents the refusal policy.
+Section~\ref{sec:multilingual-audit} describes multilingual scaffolding
+and the audit log. Section~\ref{sec:gold-evaluation} reports the
+synthetic gold-set evaluation. Sections~\ref{sec:threats} and
+\ref{sec:limitations} state threats to validity and limitations.
+Section~\ref{sec:conclusion} concludes.
+The advisory layer is the last component a farmer sees. Upstream components
+may be complex, but the advice must be simple, sourced, and safe. The
+design here favours refusal over unsupported advice, and sourcing over
+fluency. These choices are visible in every section that follows.

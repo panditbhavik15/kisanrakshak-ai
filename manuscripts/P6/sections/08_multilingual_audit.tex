@@ -1,0 +1,67 @@
+\section{Multilingual scaffolding and audit trail}
+\label{sec:multilingual-audit}
+
+\subsection{Multilingual scope}
+\label{sec:multilingual-scope}
+Table~\ref{tab:multilingual-scope} states the scope. Template scaffolding
+is translated into English, Hindi, and Marathi. Knowledge-base content is
+English only. The paper does not claim multilingual advisory capability
+in the general sense; it claims template scaffolding in three languages
+with English-only knowledge-base content. Translating knowledge-base
+content without a verified source would introduce unsourced claims, which
+conflicts with the citation-enforcement design. A verified bilingual
+knowledge base is future work.
+
+The scope is narrow but honest. A farmer who reads Hindi or Marathi
+sees a translated interface and an English recommendation. The
+recommendation is still sourced and citable. The alternative, a
+translated recommendation with no verified source, would break the
+grounding property.
+
+\input{tables/table4_multilingual_scope}
+
+\subsection{Why the narrow scope}
+\label{sec:multilingual-why}
+The narrow scope follows from the design. The knowledge base is the source
+of truth for every sentence in the response. If the knowledge-base
+content is not verified in a second language, the response cannot be
+verified either. Template labels can be translated safely because they
+carry no factual content. This is why only the scaffolding is translated.
+
+The cost of the narrow scope is that the advisory text is partly
+English. The benefit is that every factual sentence remains sourced. The
+trade-off is deliberate.
+
+\subsection{Audit trail}
+\label{sec:audit-trail}
+Every response and every refusal is written to an audit log. The log
+records the response identifier, timestamp, language, urgency tier,
+knowledge-base entry identifiers used, citations, refusal flag, refusal
+reason, query, top retriever entry and score, and a synthetic note. The
+log makes each decision inspectable after the fact. Determinism holds:
+the same inputs produce the same log entries.
+
+The audit log is what makes the layer auditable rather than merely
+grounded. A grounded response that is not logged cannot be checked
+afterwards. The log preserves the query, the retrieval result, and the
+decision, so a reviewer can replay the decision and see why it was made.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.8\textwidth]{figures/fig6_multilingual.png}
+\caption{Multilingual scaffolding example. Source:
+\texttt{eval/outputs/phase6/\_features/f3\_multilingual.png};
+illustrative, synthetic data.}
+\label{fig:multilingual}
+\end{figure}
+\subsection{Determinism of the audit log}
+The audit log is deterministic given the inputs. The timestamp is the
+only non-deterministic field, and it is recorded as observed. All other
+fields are derived from the inputs and the knowledge base. A replay of
+the same inputs produces the same decision and the same citations.
+
+\subsection{What the audit log does not contain}
+The audit log does not contain farmer identity, location, or personal
+data. It contains the query and the decision. This keeps the log useful
+for review without collecting sensitive information. The scope of the
+log is a design choice and is stated here.

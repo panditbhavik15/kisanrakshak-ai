@@ -1,0 +1,28 @@
+\section{Conclusion}
+\label{sec:conclusion}
+
+This paper presented the advisory layer of KisanRakshak AI: a
+retrieval-grounded architecture with a citation-bearing knowledge base,
+BM25 retrieval, a refusal policy with four reasons including an
+escalation-required branch, a template-based generator with faithfulness
+by construction, template scaffolding in three languages with
+English-only knowledge-base content, and an audit log. The LLM-based
+generator interface is specified but not executed. The layer is
+implemented as a deterministic simulation harness with versioned schemas,
+tests, captured synthetic runs, and a reproducible build.
+
+The repository enables others to inspect the design, re-run the
+evaluation, and substitute components such as the generator or the
+knowledge base without changing the retrieval, refusal, or audit parts.
+The refusal policy and the audit log make the layer auditable rather than
+merely grounded.
+
+The contribution is architectural and design-level. The knowledge base
+is small, the gold set is synthetic, and no field validation or
+comparison against LLM-based systems is claimed. Future work includes
+expanding and verifying the knowledge base, executing the LLM interface
+under a controlled study, and evaluating the design with real farmer
+queries.
+The refusal policy and the audit log are as important as the generation
+step. Together they make the advisory layer conservative, inspectable,
+and safe to deploy in a setting where unsupported advice can cause harm.

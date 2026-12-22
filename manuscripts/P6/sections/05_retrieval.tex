@@ -1,0 +1,82 @@
+\section{Retrieval}
+\label{sec:retrieval}
+
+\subsection{Why BM25 in pure Python}
+\label{sec:retrieval-why}
+BM25 is a mature retrieval function \cite{robertson2009probabilistic}.
+It is well understood, cheap to compute, and needs no training data.
+The implementation here is a pure-Python re-implementation with no
+third-party library. The reason is reproducibility and inspectability:
+the retrieval step can be re-run and read without an external
+dependency. A reviewer can read the scorer in one file and verify the
+ranking by hand on a small example. The paper does not present the BM25
+implementation as a contribution.
+
+\subsection{Tokenizer and scoring}
+\label{sec:retrieval-tokenizer}
+The tokenizer lowercases the text and extracts alphanumeric tokens. The
+scorer uses the standard BM25 formula with parameters $k_1 = 1.5$ and
+$b = 0.75$. Term frequency is counted per document; inverse document
+frequency uses the standard smoothing. The document for each entry is
+built by concatenating its scalar fields, so every field contributes to
+retrieval. Retrieval is deterministic: the same query always returns the
+same ranking.
+
+The parameters are the conventional defaults. They are not tuned on the
+gold set. Tuning them would risk overfitting a twenty-question set and
+would not be defensible.
+
+\subsection{Ranking and tie-breaking}
+\label{sec:retrieval-ranking}
+Results are sorted by score descending, then by entry identifier
+ascending. The tie-break makes the output reproducible even when two
+entries have identical scores. Without the tie-break, equal scores could
+produce different orderings on different runs or platforms. The top $k$
+entries are returned, with $k = 3$ in the current design. Returning more
+than one entry lets the generator cite additional entries that share the
+urgency tier.
+
+\subsection{Top-k selection}
+\label{sec:retrieval-topk}
+The number of retrieved entries is configurable through
+\texttt{advisory/config.yaml}. The default is three. Retrieved entries
+that do not match the urgency tier are still returned; the refusal policy
+decides whether they are usable. This separation keeps retrieval simple
+and puts the decision logic in one place.
+
+\subsection{Empty-query and no-match behaviour}
+\label{sec:retrieval-nomatch}
+An empty query returns no results. A query whose top score is zero or
+negative returns no results. In both cases the refusal policy returns
+\texttt{no\_kb\_match}. This keeps retrieval and refusal cleanly
+separated: retrieval reports what it found, and refusal decides what to
+do about it. Retrieval never refuses; it only reports.
+
+\subsection{Query construction}
+\label{sec:retrieval-query}
+The query is built from the inputs. Fields such as disease, crop, and
+query are taken from the UrgencyDecision and the RiskAssessment. Top
+factors and their conditions are taken from the ExplanationRecord. If no
+field yields a token, a default query is used so that retrieval always
+has something to score. The query builder is deterministic and does not
+use the LLM interface.
+\subsection{Determinism and reproducibility}
+Determinism is a stated property of the pipeline. The same query, the
+same knowledge base, and the same parameters always produce the same
+ranking. This matters for an audit: a reviewer can replay a query and
+get the same result. BM25 is deterministic by construction, and the
+tie-break removes the last source of variation.
+
+\subsection{What retrieval does not do}
+Retrieval does not judge correctness. It ranks entries by lexical
+overlap with the query. A high score means the entry is relevant, not
+that it is true. Correctness is a property of the knowledge base, not of
+the retriever. The refusal policy does not fix an incorrect entry; it
+only refuses when no entry is relevant.
+
+\subsection{Scoring example in words}
+For a query about early blight on tomato, the tokens early, blight, and
+tomato match the early blight entry strongly. Other entries that share
+tokens such as blight or tomato receive lower scores. The top entry is
+the one whose full text overlaps the query most. The ranking is
+explainable by reading the entry text and the query tokens.
