@@ -1,0 +1,15 @@
+\section{Conclusion}
+\label{sec:conclusion}
+
+This paper specified Federated Decision Aggregation (FDA) as a design for cross-farm surveillance without centralizing raw records. Clients run the existing decision pipeline locally and transmit only decision statistics. A server performs FedAvg over those statistics. The protocol is specified in protobuf. A threat model with specified mitigations accompanies the design. A simulation harness exercises the design end-to-end on synthetic data.
+
+The contribution is design-level: it defines the aggregation, specifies the protocol, presents the threat model, and documents the limitations. It does not train a model, does not claim a privacy guarantee, and does not measure real devices or networks.
+
+The repository enables others to reproduce the design, inspect the contracts, and extend the simulation with additional clients, scenarios, or mitigations. All quantitative outputs are illustrative and synthetic, and no field validation, real device, or formal privacy guarantee is claimed. The open questions are deployment on real hardware, formal differential-privacy analysis, empirical privacy-attack evaluation, real-network latency measurement, and comparison against federated-learning baselines.
+
+The paper deliberately stops at the design and simulation level. The next steps are field deployment, formal analysis, and comparison, none of which is claimed here.
+
+The design is intentionally modest. It does not overclaim, and it leaves the hard problems, such as real deployment and formal privacy, to future work.
+
+
+End of section.

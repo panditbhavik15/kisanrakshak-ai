@@ -1,0 +1,19 @@
+\begin{table}[htbp]
+\centering
+\caption{Component specification for the federated decision-aggregation layer.}
+\label{tab:component_spec}
+\begin{tabular}{lllll}
+\toprule
+Component & Responsibility & Inputs & Outputs & Repo path \\
+\midrule
+FederatedClient & Runs the local pipeline per client and aggregates per-round tier counts & Timesteps (scenario) & ClientStatistics & federated/client.py \\
+FederatedServer & Orchestrates a round and aggregates client statistics & Client updates & AggregatedStatistics & federated/server.py \\
+FedAvg routine & Averages decision statistics over active clients & Client statistics list & Aggregated counts, participated/skipped & federated/fedavg.py \\
+Partitioner & Splits a scenario into non-IID client partitions & Scenario path, n\_clients, seed & Client-to-timesteps map, partition report & federated/partitioning.py \\
+Privacy helper & Applies Laplace noise to aggregate counts & Counts, epsilon, seed & Noisy counts & federated/privacy.py \\
+Proto wrapper & Converts statistics to and from protobuf & Stats dictionary & Proto message & federated/messages.py \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+Source: docs/architecture/federated\_edge.md; illustrative, synthetic data.
+\end{table}

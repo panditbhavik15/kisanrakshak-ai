@@ -1,0 +1,61 @@
+\section{Architecture}
+\label{sec:architecture}
+
+This section presents the federated decision-aggregation architecture. Figure~\ref{fig:federation_architecture} shows the client-server boundary. Table~\ref{tab:component_spec} lists the components.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/fig1_federation_architecture.png}
+\caption{Federation architecture. Clients run the local pipeline and transmit decision statistics; the server aggregates them into regional views. Design-level diagram; clients simulated.}
+\label{fig:federation_architecture}
+\end{figure}
+
+\input{tables/table1_component_spec}
+
+\subsection{What federated decision aggregation is (and what it is not)}
+\label{subsec:arch_what}
+
+This paper proposes Federated Decision Aggregation (FDA): clients run the existing decision pipeline locally and transmit only decision statistics. Unlike federated learning, FDA does not aggregate model weights, does not exchange gradients, and does not perform model training. The privacy mechanism is specified, not formally verified; the clients are simulated; no real device or network is involved.
+
+FDA is not federated learning. It does not train a model, does not average weights, and does not exchange gradients. It does not produce a global model. It aggregates decision statistics, such as counts of urgency tiers and escalation outcomes, using a FedAvg-style routine applied to those counts. The result is a regional surveillance view, not a trained model. The term "federated" is used in the sense of combining contributions from multiple clients under a central coordinator, not in the machine-learning sense of federated optimization.
+
+The distinction matters for the claims. A reviewer who has heard "federated learning" will assume gradient exchange, weight averaging, and privacy guarantees from the FL literature. Every one of those assumptions is wrong for this paper. FDA aggregates UrgencyDecision histograms. It does not touch model parameters. It does not require training data on the client beyond what the local pipeline already processes. It does not claim a privacy guarantee.
+
+\subsection{Client-side pipeline}
+\label{subsec:arch_client_pipeline}
+
+Each client runs the full local pipeline described in the companion papers: fusion of heterogeneous records into a RiskAssessment~\cite{pandit_p2_preprint_pending}, calibrated escalation~\cite{pandit_p3_preprint_pending}, rule-based digital twin and explanation~\cite{pandit_p5_preprint_pending}, and economics mapping to an UrgencyDecision. P4 does not duplicate those components; it consumes their output. The client-side aggregator reduces the per-timestep UrgencyDecision stream into per-round ClientStatistics: a tier histogram, an escalation count, and a total count.
+
+The local pipeline is unchanged by federation. A client in the federation runs the same code as a standalone deployment. The only addition is the aggregator that summarizes the output. This means the federation layer can be added or removed without affecting the per-farm decision.
+
+\subsection{Client-side aggregator}
+\label{subsec:arch_client_agg}
+
+The client-side aggregator in \texttt{federated/client.py} runs the local pipeline for each timestep in the client's partition, computes tier counts across the four urgency tiers (Monitor, Scout, Treat-now, Escalate), counts escalations, and totals the decisions. It then optionally applies Laplace noise to these counts when differential privacy is enabled in the configuration. The output is a ClientStatistics record containing the tier histogram, escalation count, total count, client id, round id, schema version, and DP metadata. No raw record, no leaf image, no weather trace, and no per-farm identifier is included.
+
+The aggregator is deterministic given the same input timesteps and configuration. The order of timesteps does not affect the counts, because the output is a summary. This determinism supports requirement R4.
+
+\subsection{Server-side aggregator}
+\label{subsec:arch_server_agg}
+
+The server-side aggregator in \texttt{federated/server.py} and \texttt{federated/fedavg.py} performs FedAvg over the decision statistics. It filters clients whose total decision count is zero, averages the tier counts, escalation count, and total count across the active clients, and reports the number of clients that participated and the number that were skipped. Clients that drop out are skipped, not imputed. The result is an AggregatedStatistics record with aggregated tier counts, aggregated escalation count, aggregated total decisions, and participation counts.
+
+FedAvg here means averaging decision statistics, not model weights. The routine is deterministic given the same client statistics. The server also attaches the round id and schema version, and rejects unknown schema versions.
+
+The averaging is over the active clients only. A client with zero decisions does not contribute. This is a deliberate choice: including zero-decision clients would dilute the aggregate with no information. The skipped count makes the coverage visible.
+
+\subsection{Regional outputs}
+\label{subsec:arch_regional}
+
+The server produces three regional views: a hotspot view grouping aggregate risk by region, an escalation pattern view showing where escalations concentrate, and an urgency histogram showing the distribution of urgency tiers across the federation. These views are design-level outputs of the aggregation; they are not validated against real regional data.
+
+The edge device in this paper is a simulated client. No real hardware is measured. Wall-clock timings in Section~\ref{sec:simulation_evaluation} are from a development machine. The client is a Python process running the local pipeline on a partition of a synthetic scenario; it is not a device, a sensor node, or an embedded system.
+
+\subsection{Implementation traceability}
+\label{subsec:arch_trace}
+
+The architecture maps to repositories as follows: \texttt{federated/} implements edge aggregation, including the client, server, FedAvg routine, partitioner, privacy helper, and proto wrapper; \texttt{proto/} holds the language-neutral message specification; \texttt{sim/} provides the simulation runners that exercise the federation; \texttt{eval/} holds captured outputs and sweeps; \texttt{benchmark/} holds the stage-timing harness. The local pipeline components that the client runs are described in the companion papers and are not duplicated here. This separation keeps the federation layer independent of the per-farm decision logic.
+
+The aggregation is the only new computation in the federation layer. Everything else is reused from the companion components. This keeps the blast radius of the federation layer small: a defect in aggregation affects only the regional view, not the per-farm decision.
+
+The regional views are derived from the aggregate, not from raw records. A hotspot view groups aggregate risk by region, but the region is derived from the client id and the scenario, not from per-farm coordinates. The client does not transmit coordinates.

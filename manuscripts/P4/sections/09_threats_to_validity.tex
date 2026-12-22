@@ -1,0 +1,14 @@
+\section{Threats to validity}
+\label{sec:threats_to_validity}
+
+\paragraph{Internal validity.} Clients are simulated; partitions are synthetic; the network is not simulated at the packet level. The aggregation logic is exercised on synthetic data, so defects in real-world integration would not be caught. The determinism of the FedAvg routine and the partitioner supports reproducibility, but reproducibility of a simulation is not evidence of correctness in deployment.
+
+\paragraph{External validity.} No field deployment, no real devices, no real connectivity, and no real farmer data. The results may not transfer to a real smallholder network. The number of clients, the drop probabilities, and the scenario lengths are illustrative. A real federation would have different participation patterns, different data distributions, and different failure modes.
+
+\paragraph{Construct validity.} ``Privacy'' here means a specified noise mechanism, not a formal guarantee. ``Aggregation'' means decision statistics, not model weights. Wall-clock timings are from a development machine, not an edge device. ``Non-IID'' describes the partitions, not a recovery claim. The term "federated" is used in a non-standard sense and must be read with the qualification given in the introduction.
+
+\paragraph{Conclusion validity.} No statistical inference is performed. No comparison against federated-learning baselines is made. The sweeps are descriptive, not inferential. No accuracy, precision, recall, or F1 is claimed. The observations in Section~\ref{sec:simulation_evaluation} describe the captured runs; they are not generalized to other scenarios or scales.
+
+\paragraph{Additional threat.} The simulation does not model network latency, packet loss, or adversarial clients. A real federation would face all three. The timing figures therefore describe computation only.
+
+\paragraph{Measurement threat.} The wall-clock timings are measured on a development machine with a single process. They are not representative of embedded hardware or of a multi-process deployment. They describe the cost of the computation, not the cost of a deployment.

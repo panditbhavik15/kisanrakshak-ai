@@ -1,0 +1,50 @@
+P4 FL DISTINCTION CHECK
+========================================
+federated learning: 17 hits
+   This paper proposes Federated Decision Aggregation (FDA): clients run the existing decision pipeline locally and transmit only decision statistics. Un
+   title={Advances and open problems in federated learning},
+   title={Towards federated learning at scale: System design},
+   This paper proposes Federated Decision Aggregation (FDA): clients run the existing decision pipeline locally and transmit only decision statistics. Un
+   The paper makes the distinction between federated decision aggregation and federated learning explicit. In standard federated learning, clients train 
+   The remainder of the paper is organized as follows. Section~\ref{sec:related_work} reviews related work and positions FDA against federated learning, 
+   \subsection{Federated learning foundations}
+   Federated learning (FL) trains a shared model across decentralized clients that hold local data. The foundational method, FedAvg, averages client mode
+   Secure aggregation protocols provide cryptographic protection for client updates in FL deployments. Bonawitz et al. describe a practical secure aggreg
+   \subsection{Federated learning in agriculture}
+   Existing agricultural federated systems focus on model training across farms. Such systems require labeled data, model management, and training infras
+   Existing agricultural federated systems focus on model training; they require labeled data, model management, and training infrastructure. For smallho
+   The seed bibliography for this paper contains five verified sources on federated learning and differential privacy. Additional citations for agricultu
+   This paper proposes Federated Decision Aggregation (FDA): clients run the existing decision pipeline locally and transmit only decision statistics. Un
+   FDA is not federated learning. It does not train a model, does not average weights, and does not exchange gradients. It does not produce a global mode
+   The distinction matters for the claims. A reviewer who has heard "federated learning" will assume gradient exchange, weight averaging, and privacy gua
+   \item No comparison to federated learning is made; sweeps are descriptive.
+weight aggregation: 0 hits
+gradient exchange: 1 hits
+   The distinction matters for the claims. A reviewer who has heard "federated learning" will assume gradient exchange, weight averaging, and privacy gua
+model averaging: 0 hits
+federated training: 0 hits
+global model: 3 hits
+   The paper makes the distinction between federated decision aggregation and federated learning explicit. In standard federated learning, clients train 
+   FDA differs from FL in what is aggregated. FDA aggregates decision statistics, such as counts of urgency tiers and escalation outcomes, rather than mo
+   FDA is not federated learning. It does not train a model, does not average weights, and does not exchange gradients. It does not produce a global mode
+aggregated model: 0 hits
+FL: 19 hits
+   \label{subsec:rw_fl}
+   Federated learning (FL) trains a shared model across decentralized clients that hold local data. The foundational method, FedAvg, averages client mode
+   FDA differs from FL in what is aggregated. FDA aggregates decision statistics, such as counts of urgency tiers and escalation outcomes, rather than mo
+   Secure aggregation protocols provide cryptographic protection for client updates in FL deployments. Bonawitz et al. describe a practical secure aggreg
+   \label{subsec:rw_fl_ag}
+   A direct comparison between FDA and a federated-learning baseline is not attempted in this paper, because the two approaches optimize different object
+   Given a stream of UrgencyDecision records produced locally on each simulated client, produce regional aggregates, including tier histograms, escalatio
+   \item[R1] Raw records never leave the client. This is verified by the data-flow specification: only aggregate fields cross the client-server boundary.
+   The distinction matters for the claims. A reviewer who has heard "federated learning" will assume gradient exchange, weight averaging, and privacy gua
+   The protocol is specified in protobuf and is language-neutral. Figure~\ref{fig:privacy_data_flow} shows the transmitted versus not-transmitted boundar
+   \includegraphics[width=0.9\textwidth]{figures/fig2_privacy_data_flow.png}
+   \caption{Privacy data-flow: fields transmitted to the server versus fields that stay on the device. Design-level diagram.}
+   \label{fig:privacy_data_flow}
+   The non-IID construction is a feature of the simulation, not a bug to be fixed. It makes the aggregate reflect the participating clients rather than a
+   FDA does not re-weight clients, does not renormalize client contributions, and does not claim to recover from non-IID partitions. It exposes the skew 
+   Clients that drop out are skipped, not imputed. Their absence is recorded in clients\_skipped. The aggregate reflects only the clients that responded.
+   The client count sweep shows how aggregate totals scale with n\_clients; this is a design-level observation, not a scaling study. With 2 clients the a
+   Reproducibility: the Docker image and CI workflow allow one-command regeneration; see the repository README for commands. The simulation runners are d
+   Poisoning & Malicious client inflates counts & Median-of-means option specified, not implemented & No runtime protection \\

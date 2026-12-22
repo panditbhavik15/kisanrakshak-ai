@@ -1,0 +1,53 @@
+\documentclass[preprint,12pt]{elsarticle}
+
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{amsmath}
+\usepackage{url}
+
+\journal{Internet of Things}
+
+% Figures 1 and 2 are rendered by manuscripts/P4/figures/render_figures.py
+% using matplotlib. Figures 3 and 5 are copies of Phase 7 capture figures;
+% figures 4, 6, and 7 are rendered from Phase 7 data by the same script.
+
+\begin{document}
+
+\begin{frontmatter}
+
+\title{KisanRakshak AI: federated decision aggregation for cross-farm surveillance without centralizing raw records}
+
+\author{Bhavik Pandit}
+\affiliation{organization={KisanRakshak AI Research Group}, city={Ahmedabad}, country={India}}
+
+\begin{abstract}
+This paper proposes Federated Decision Aggregation (FDA): clients run the existing decision pipeline locally and transmit only decision statistics. Unlike federated learning, FDA does not aggregate model weights, does not exchange gradients, and does not perform model training. The privacy mechanism is specified, not formally verified; the clients are simulated; no real device or network is involved. The paper specifies a federated decision-aggregation layer that turns per-farm UrgencyDecision streams into regional surveillance statistics, including tier histograms, escalation counts, and coverage metrics, without transmitting raw farm records or per-farm identifiers. A server performs FedAvg over the decision statistics. The protocol is specified in a language-neutral form using protobuf. The privacy mechanism applies Laplace noise to aggregate counts and is specified, not formally verified. Clients are simulated; no real device, no real network, and no model training or weight exchange is involved. The layer is implemented as an open research artifact with deterministic simulation runners, and all quantitative outputs are illustrative and synthetic. No field validation, no real device, and no formal privacy guarantee is claimed.
+\end{abstract}
+
+\begin{keyword}
+federated decision aggregation \sep decision statistics \sep protobuf protocol \sep differential privacy \sep non-IID partitions \sep simulated clients \sep smallholder agriculture
+\end{keyword}
+
+\end{frontmatter}
+
+\input{sections/01_introduction}
+\input{sections/02_related_work}
+\input{sections/03_problem}
+\input{sections/04_architecture}
+\input{sections/05_protocol}
+\input{sections/06_privacy_threat_model}
+\input{sections/07_non_iid_failure_policy}
+\input{sections/08_simulation_evaluation}
+\input{sections/09_threats_to_validity}
+\input{sections/10_limitations}
+\input{sections/11_conclusion}
+
+\bibliographystyle{elsarticle-num}
+\bibliography{references}
+
+% TODO: fill CRediT author contribution statement
+% TODO: fill Data Availability Statement
+% TODO: fill Declaration of Competing Interest
+
+\end{document}

@@ -1,0 +1,25 @@
+FORBIDDEN PHRASE CHECK
+========================================
+achieves: 0 hits
+outperform: 0 hits
+state-of-the-art: 0 hits
+validated on field: 0 hits
+tested on farms: 0 hits
+our results show: 0 hits
+in the field: 0 hits
+accuracy: 3 hits
+   The evaluation is design-level. These are not performance results. No accuracy, precision, recall, or F1 is claimed. No 
+   \paragraph{Conclusion validity.} No statistical inference is performed. No comparison against federated-learning baselin
+   \item No benchmark evaluation: no accuracy, precision, recall, or F1 claims can be made.
+precision: 3 hits
+   The evaluation is design-level. These are not performance results. No accuracy, precision, recall, or F1 is claimed. No 
+   \paragraph{Conclusion validity.} No statistical inference is performed. No comparison against federated-learning baselin
+   \item No benchmark evaluation: no accuracy, precision, recall, or F1 claims can be made.
+recall: 3 hits
+   The evaluation is design-level. These are not performance results. No accuracy, precision, recall, or F1 is claimed. No 
+   \paragraph{Conclusion validity.} No statistical inference is performed. No comparison against federated-learning baselin
+   \item No benchmark evaluation: no accuracy, precision, recall, or F1 claims can be made.
+F1: 3 hits
+   The evaluation is design-level. These are not performance results. No accuracy, precision, recall, or F1 is claimed. No 
+   \paragraph{Conclusion validity.} No statistical inference is performed. No comparison against federated-learning baselin
+   \item No benchmark evaluation: no accuracy, precision, recall, or F1 claims can be made.

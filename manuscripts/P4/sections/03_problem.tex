@@ -1,0 +1,20 @@
+\section{Problem formulation}
+\label{sec:problem}
+
+Given a stream of UrgencyDecision records produced locally on each simulated client, produce regional aggregates, including tier histograms, escalation counts, and coverage metrics, without transmitting raw records or per-farm details. The UrgencyDecision is the output of the economics layer described in the companion paper on the digital twin~\cite{pandit_p5_preprint_pending} and in the architecture paper~\cite{pandit_p1_preprint_pending}; it carries an urgency tier, a risk score, and an escalation flag. The advisory layer that consumes the UrgencyDecision is described in the companion paper on retrieval-grounded multilingual advisory~\cite{pandit_p6_preprint_pending}. P4 treats UrgencyDecision as an abstract input type and claims no economics contribution; the field definitions are in docs/architecture/economics.md.
+
+The problem is subject to five requirements.
+
+\begin{itemize}
+\item[R1] Raw records never leave the client. This is verified by the data-flow specification: only aggregate fields cross the client-server boundary.
+\item[R2] Only aggregate statistics cross the boundary: tier histograms, escalation counts, total counts, DP-noise metadata, schema version, client id, and round id.
+\item[R3] Client participation is recorded per round, including clients that are skipped.
+\item[R4] The aggregation is deterministic given the same client statistics and seed.
+\item[R5] The protocol is specified in a language-neutral form, namely protobuf.
+\end{itemize}
+
+The input stream is synthetic. Each client runs the full local pipeline on a partition of a scenario, producing UrgencyDecision records that are reduced to per-round ClientStatistics. The server aggregates these statistics. No real farm data, no real device, and no real network is involved. The economics parameters that produce the UrgencyDecision are illustrative and tagged as such in the companion work; P4 inherits them as an input type and does not validate or claim them.
+
+The problem is not to improve the per-farm decision. The per-farm decision is produced by the local pipeline, which is described in the companion papers. The problem is to combine those decisions across farms into a regional view while keeping raw records local. This is a surveillance problem, not a learning problem: the output is an aggregate, not a model. The aggregation must be deterministic, auditable, and honest about what it does not do: it does not recover from non-IID partitions, it does not impute missing clients, and it does not guarantee privacy.
+
+The requirements are not all equally weighted. R1 and R2 are the core privacy requirements; R3 and R4 support auditability; R5 supports interoperability. A design that satisfies R1 and R2 but not R3 would still protect raw records but would be un-auditable.

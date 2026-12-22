@@ -1,0 +1,72 @@
+\section{Simulation evaluation}
+\label{sec:simulation_evaluation}
+
+The evaluation is design-level. These are not performance results. No accuracy, precision, recall, or F1 is claimed. No real device, real network, or field data is involved.
+
+Two named scenarios exercise the federation end-to-end via the Phase 7 simulation runner:
+
+\begin{itemize}
+\item \texttt{p7\_typical}: 10 rounds, 4 simulated clients, drop probability 0.0.
+\item \texttt{p7\_failure\_heavy}: 12 rounds, 4 simulated clients, drop probability 0.3.
+\end{itemize}
+
+In \texttt{p7\_typical}, clients\_skipped is 0 in every round and aggregated counts are stable across rounds. The aggregated total decisions per round is 3, and the aggregated escalation count is 2. In \texttt{p7\_failure\_heavy}, clients\_skipped is greater than 0 in some rounds; granted escalations never exceed the configured maximum reviews per window in any window; dropped clients do not appear in the aggregate. The aggregated total decisions per round is 4, with 1 Treat-now and 1 Escalate in the final round. Figure~\ref{fig:round_timeline} shows the round timeline for the typical scenario.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.8\textwidth]{figures/fig7_round_timeline.png}
+\caption{Round timeline for \texttt{p7\_typical} (illustrative, synthetic).}
+\label{fig:round_timeline}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.7\textwidth]{figures/fig3_fedavg_trace.png}
+\caption{Client count sweep trace (illustrative, synthetic).}
+\label{fig:fedavg_trace}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.7\textwidth]{figures/fig5_dp_epsilon_sweep.png}
+\caption{DP epsilon sweep (illustrative, synthetic).}
+\label{fig:dp_sweep}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.7\textwidth]{figures/fig6_communication_cost.png}
+\caption{Serialized protobuf payload size (development machine).}
+\label{fig:comm_cost}
+\end{figure}
+
+Table~\ref{tab:client_count_sweep} shows the client count sweep: how aggregate totals scale with the number of simulated clients. Table~\ref{tab:dp_epsilon_sweep} shows the DP epsilon sweep: how illustrative noise affects aggregate counts. Table~\ref{tab:failure_rate_sweep} shows the failure rate sweep: how skip rate affects coverage. Table~\ref{tab:benchmark} shows per-stage wall-clock timings and byte counts.
+
+\input{tables/table4_client_count_sweep}
+\input{tables/table5_dp_epsilon_sweep}
+\input{tables/table6_failure_rate_sweep}
+\input{tables/table7_benchmark}
+
+The client count sweep shows how aggregate totals scale with n\_clients; this is a design-level observation, not a scaling study. With 2 clients the aggregate total is 6; with 4 clients it is 3; with 8 clients it is 2. The trend reflects the partition sizes, not a performance claim.
+
+The DP epsilon sweep shows how illustrative noise affects aggregate counts; no formal DP guarantee is claimed. Across epsilon values 0.1, 1.0, and 10.0, the aggregated total decisions remain 3, and the tier histogram is unchanged in the captured runs. The noise is added to show where in the pipeline it would go.
+
+The failure rate sweep shows how skip rate affects coverage; no claim about real network reliability is made. At drop probability 0.0, all 4 clients participate and 0 are skipped. At 0.3, 3 clients participate and 1 is skipped on average. The aggregate still reports 4 total decisions, because the FedAvg averages over the active clients.
+
+The benchmark shows per-stage wall-clock timings and byte counts; these are development-machine timings and serialized protobuf payload sizes, not edge-device latency or network cost. Each pipeline stage takes roughly 1.5 to 1.65 milliseconds on the development machine. The full round takes about 9.7 milliseconds. Serializing a ClientStatistics message takes 3.36e-5 seconds; deserializing takes 1.75e-5 seconds. The ClientStatistics payload is 73 bytes.
+
+Reproducibility: the Docker image and CI workflow allow one-command regeneration; see the repository README for commands. The simulation runners are deterministic given the same seed. The captures under eval/outputs/phase7/ record the exact outputs.
+
+\textbf{[FUTURE WORK: deployment on real hardware in a smallholder network; formal differential-privacy analysis; empirical privacy-attack evaluation; real-network latency measurements; expansion to more clients; transport-layer security.]}
+
+\subsection{Captured artifacts}
+\label{subsec:sim_captures}
+
+The captured artifacts under \texttt{eval/outputs/phase7/} include rounds.csv, rounds.json, aggregation\_audit.jsonl, partition\_report.json, summary.txt, and README.txt for each scenario, plus sweeps.csv, sweeps.json, stage\_timings.csv, stage\_timings.json, and proto\_payload\_bytes.txt for the sweeps and benchmark. These artifacts are the evidence base for the tables and figures in this paper. They are illustrative and synthetic.
+
+The simulation is deterministic given the seed. Re-running the sweeps produces identical numbers. This determinism is a property of the design, not of the underlying phenomenon, and it should not be mistaken for evidence that real-world results would be stable.
+
+The partition report for the typical scenario shows four clients with 3 timesteps each, distributed across crop stages from vegetative to maturation. This skew is what makes the aggregate a summary of heterogeneous clients rather than a uniform sample.
+
+
+The figures and tables are traceable to files in the repository, as listed in the figure and table inventory note.

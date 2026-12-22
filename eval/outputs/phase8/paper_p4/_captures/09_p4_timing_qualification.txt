@@ -1,0 +1,69 @@
+P4 TIMING QUALIFICATION CHECK
+========================================
+latency: 6 hits
+   The privacy mechanism is a design specification. No formal differential-privacy guarantee is claimed; the epsilon values are illustrative. No empirica
+   The benchmark shows per-stage wall-clock timings and byte counts; these are development-machine timings and serialized protobuf payload sizes, not edg
+   \textbf{[FUTURE WORK: deployment on real hardware in a smallholder network; formal differential-privacy analysis; empirical privacy-attack evaluation;
+   \paragraph{Additional threat.} The simulation does not model network latency, packet loss, or adversarial clients. A real federation would face all th
+   What would change each limitation: real field data and a deployment study would address the data and deployment items; a formal differential-privacy a
+   The repository enables others to reproduce the design, inspect the contracts, and extend the simulation with additional clients, scenarios, or mitigat
+wall-clock: 6 hits
+   The edge device in this paper is a simulated client. No real hardware is measured. Wall-clock timings in Section~\ref{sec:simulation_evaluation} are f
+   Table~\ref{tab:client_count_sweep} shows the client count sweep: how aggregate totals scale with the number of simulated clients. Table~\ref{tab:dp_ep
+   The benchmark shows per-stage wall-clock timings and byte counts; these are development-machine timings and serialized protobuf payload sizes, not edg
+   \paragraph{Construct validity.} ``Privacy'' here means a specified noise mechanism, not a formal guarantee. ``Aggregation'' means decision statistics,
+   \paragraph{Measurement threat.} The wall-clock timings are measured on a development machine with a single process. They are not representative of emb
+   Stage & Mean wall-clock (s) \\
+timing: 11 hits
+   The edge device in this paper is a simulated client. No real hardware is measured. Wall-clock timings in Section~\ref{sec:simulation_evaluation} are f
+   The architecture maps to repositories as follows: \texttt{federated/} implements edge aggregation, including the client, server, FedAvg routine, parti
+   Table~\ref{tab:client_count_sweep} shows the client count sweep: how aggregate totals scale with the number of simulated clients. Table~\ref{tab:dp_ep
+   The benchmark shows per-stage wall-clock timings and byte counts; these are development-machine timings and serialized protobuf payload sizes, not edg
+   The captured artifacts under \texttt{eval/outputs/phase7/} include rounds.csv, rounds.json, aggregation\_audit.jsonl, partition\_report.json, summary.
+   \paragraph{Construct validity.} ``Privacy'' here means a specified noise mechanism, not a formal guarantee. ``Aggregation'' means decision statistics,
+   \paragraph{Additional threat.} The simulation does not model network latency, packet loss, or adversarial clients. A real federation would face all th
+   \paragraph{Measurement threat.} The wall-clock timings are measured on a development machine with a single process. They are not representative of emb
+   n\_clients & Aggregated total decisions (mean) & Clients participated (mean) & Per-round timing mean (s) \\
+   \caption{Benchmark stage timings on the development machine (illustrative, synthetic).}
+   Source: eval/outputs/phase7/benchmark/stage\_timings.csv and proto\_payload\_bytes.txt; development machine, not edge device.
+ms: 33 hits
+   \usepackage{amsmath}
+   This paper proposes Federated Decision Aggregation (FDA): clients run the existing decision pipeline locally and transmit only decision statistics. Un
+   title={Advances and open problems in federated learning},
+   booktitle={Proceedings of Machine Learning and Systems},
+   Smallholder crop-health data cannot leave the farm in raw form, yet regional surveillance requires cross-farm aggregates. Connectivity is intermittent
+   KisanRakshak AI is an open decision-support architecture for crop disease and pest risk in smallholder agriculture. Companion papers describe its fusi
+   The contribution is design-level and consists of four items. First, the paper defines a federated decision-aggregation design in which clients run the
+   The glossary of terms is consistent with the companion papers, so that cross-references resolve without ambiguity.
+   Federated learning (FL) trains a shared model across decentralized clients that hold local data. The foundational method, FedAvg, averages client mode
+   FDA differs from FL in what is aggregated. FDA aggregates decision statistics, such as counts of urgency tiers and escalation outcomes, rather than mo
+   Secure aggregation protocols provide cryptographic protection for client updates in FL deployments. Bonawitz et al. describe a practical secure aggreg
+   Differential privacy provides a formal framework for bounding the disclosure risk of aggregate statistics~\cite{dwork2014algorithmic}. The framework d
+   Agricultural decision-support systems combine sensing, prediction, and management tasks. Broader reviews describe the breadth of applications without 
+   Existing agricultural federated systems focus on model training across farms. Such systems require labeled data, model management, and training infras
+   Existing agricultural federated systems focus on model training; they require labeled data, model management, and training infrastructure. For smallho
+   Given a stream of UrgencyDecision records produced locally on each simulated client, produce regional aggregates, including tier histograms, escalatio
+   \item[R2] Only aggregate statistics cross the boundary: tier histograms, escalation counts, total counts, DP-noise metadata, schema version, client id
+   The problem is not to improve the per-farm decision. The per-farm decision is produced by the local pipeline, which is described in the companion pape
+   The distinction matters for the claims. A reviewer who has heard "federated learning" will assume gradient exchange, weight averaging, and privacy gua
+   The server-side aggregator in \texttt{federated/server.py} and \texttt{federated/fedavg.py} performs FedAvg over the decision statistics. It filters c
+   Skipping rather than imputing is a deliberate policy. Imputation would invent data for missing clients and would hide coverage problems. Skipping make
+   RoundStart carries round\_id, schema\_version, and config\_json. The config is serialized as JSON so that the server can change parameters without cha
+   Four mitigations are specified. First, no raw records are transmitted: only aggregate fields cross the boundary, which mitigates raw record leakage. T
+   Real secure aggregation systems require transport-layer security and cryptographic primitives~\cite{bonawitz2017practical,bonawitz2019towards}. FDA do
+   The residual risks are: the server sees aggregate counts; coverage drops when clients skip; no formal DP guarantee exists; replay protection is not cr
+   Partitions are deliberately non-IID to stress the aggregation of decision statistics and to simulate realistic inter-farm variation. Farms differ in c
+   \item No field trial: the system has not been deployed to or tested with real farms; usability and adoption claims are unsupported.
+   \item No benchmark evaluation: no accuracy, precision, recall, or F1 claims can be made.
+   \item No backend or persistence: data lives in frontend mock modules; multi-user, sync, and scale claims are unsupported.
+   What would change each limitation: real field data and a deployment study would address the data and deployment items; a formal differential-privacy a
+   This paper specified Federated Decision Aggregation (FDA) as a design for cross-farm surveillance without centralizing raw records. Clients run the ex
+   The design is intentionally modest. It does not overclaim, and it leaves the hard problems, such as real deployment and formal privacy, to future work
+   Repeated-aggregate inference & Repeated queries infer individual farms & Laplace noise on aggregates (illustrative) & No formal differential-privacy g
+byte: 6 hits
+   The choice of protobuf over a custom JSON protocol is motivated by language neutrality and compactness. Protobuf provides a schema, code generation fo
+   Table~\ref{tab:client_count_sweep} shows the client count sweep: how aggregate totals scale with the number of simulated clients. Table~\ref{tab:dp_ep
+   The benchmark shows per-stage wall-clock timings and byte counts; these are development-machine timings and serialized protobuf payload sizes, not edg
+   The captured artifacts under \texttt{eval/outputs/phase7/} include rounds.csv, rounds.json, aggregation\_audit.jsonl, partition\_report.json, summary.
+   Proto payload & Size (bytes) \\
+   Source: eval/outputs/phase7/benchmark/stage\_timings.csv and proto\_payload\_bytes.txt; development machine, not edge device.

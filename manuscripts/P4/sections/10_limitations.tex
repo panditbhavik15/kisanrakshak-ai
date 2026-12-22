@@ -1,0 +1,28 @@
+\section{Limitations}
+\label{sec:limitations}
+
+The limitations below follow docs/limitations.md and are restated for the federated layer.
+
+\begin{itemize}
+\item All inputs are mock or synthetic; no field validation is claimed.
+\item No hardware validation: no sensor, camera, or field device is integrated or tested; no on-farm capture reliability is claimed.
+\item No field trial: the system has not been deployed to or tested with real farms; usability and adoption claims are unsupported.
+\item No longitudinal deployment: no time series of real farm outcomes exists.
+\item No benchmark evaluation: no accuracy, precision, recall, or F1 claims can be made.
+\item No real ML inference: detection returns fixed mock results; fusion and uncertainty are exercised on synthetic data.
+\item No backend or persistence: data lives in frontend mock modules; multi-user, sync, and scale claims are unsupported.
+\item Thresholds are configuration constants, not validated policies; escalation behaviour is illustrative.
+\item Clients are simulated; no real device or network is involved.
+\item The privacy mechanism is specified, not formally verified; no formal DP guarantee is claimed.
+\item No comparison to federated learning is made; sweeps are descriptive.
+\item No model training or gradient aggregation is performed.
+\end{itemize}
+
+What would change each limitation: real field data and a deployment study would address the data and deployment items; a formal differential-privacy analysis would address the privacy item; a real-network measurement study would address the latency item; a comparison study against federated-learning baselines would address the comparison item. Until then, the paper remains a design contribution with an executable simulation harness.
+
+\paragraph{Additional limitation.} The number of clients in the simulation is small (2 to 8). Behaviour at larger scales is not characterized. The sweep is illustrative of the design, not a scaling study.
+
+\paragraph{Scale limitation.} The simulation uses 2 to 8 clients. Larger federations are not characterized. The design may or may not scale; that is an open question.
+
+
+The manuscript follows the same structure as the companion papers, with numbered requirements, explicit limitations, and a placeholder register.

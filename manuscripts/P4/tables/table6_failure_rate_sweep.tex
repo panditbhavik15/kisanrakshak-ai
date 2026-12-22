@@ -1,0 +1,16 @@
+\begin{table}[htbp]
+\centering
+\caption{Failure rate sweep (illustrative, synthetic).}
+\label{tab:failure_rate_sweep}
+\begin{tabular}{rrrll}
+\toprule
+Drop probability & Clients participated (mean) & Clients skipped (mean) & Aggregated tier histogram (final round) \\
+\midrule
+0.0 & 4.00 & 0.00 & Monitor 0, Scout 0, Treat-now 1, Escalate 1 \\
+0.1 & 3.33 & 0.67 & Monitor 0, Scout 0, Treat-now 1, Escalate 1 \\
+0.3 & 2.50 & 1.50 & Monitor 0, Scout 0, Treat-now 1, Escalate 1 \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+Source: eval/outputs/phase7/sweeps/sweeps.csv and fail\_* subdirectories; illustrative, synthetic data.
+\end{table}

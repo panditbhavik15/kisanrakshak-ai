@@ -1,0 +1,58 @@
+working_title: "KisanRakshak AI: federated decision aggregation for cross-farm surveillance without centralizing raw records"
+claim: >
+  KisanRakshak AI specifies a federated decision-aggregation (FDA) layer that turns
+  per-farm UrgencyDecision streams into regional surveillance statistics (tier
+  histograms, escalation counts, coverage metrics) without transmitting raw farm
+  records or per-farm identifiers. Clients run the existing decision pipeline
+  locally and transmit only decision statistics; a server performs FedAvg over
+  those statistics. The protocol is specified in a language-neutral form
+  (protobuf). The privacy mechanism (Laplace noise on aggregate counts) is
+  specified, not formally verified. Clients are simulated; no real device, no
+  real network, and no model training or weight exchange is involved. The layer
+  is implemented as an open research artifact with deterministic simulation
+  runners, and all quantitative outputs are illustrative and synthetic; no field
+  validation, no real device, and no formal privacy guarantee is claimed.
+code_directories:
+  - federated
+  - proto
+  - sim
+  - eval
+  - schemas
+  - utils
+  - fusion
+  - uncertainty
+  - twin
+  - economics
+  - advisory
+  - docs
+primary_figures:
+  - docs/architecture/federated_edge.md
+  - docs/architecture/federated_protocol.md
+  - docs/architecture/federated_privacy.md
+  - eval/outputs/phase7/figures/epsilon_sweep.png
+  - eval/outputs/phase7/figures/failure_rate_sweep.png
+  - eval/outputs/phase7/figures/nclients_sweep.png
+  - eval/outputs/phase7/p7_typical/rounds.csv
+primary_tables:
+  - docs/architecture/federated_edge.md
+  - docs/architecture/federated_protocol.md
+  - docs/architecture/federated_privacy.md
+  - proto/kisanrakshak/federated/v1/federation.proto
+  - federated/config.yaml
+  - eval/outputs/phase7/p7_typical/rounds.csv
+  - eval/outputs/phase7/p7_failure_heavy/rounds.csv
+  - eval/outputs/phase7/sweeps/sweeps.csv
+  - eval/outputs/phase7/benchmark/stage_timings.csv
+  - eval/outputs/phase7/benchmark/proto_payload_bytes.txt
+reproduction_commands:
+  - "python -m utils.schema_validator"
+  - "python -m pytest -q"
+  - "python -m sim.p7_runner --scenario p7_typical --out eval/outputs/phase7/p7_typical"
+  - "python -m sim.p7_runner --scenario p7_failure_heavy --out eval/outputs/phase7/p7_failure_heavy"
+  - "python -m benchmark.run_benchmark --scenario p7_typical --out eval/outputs/phase7/benchmark"
+  - "python -m eval.p7_sweeps"
+test_files:
+  - tests/test_federated.py
+  - tests/test_sim_p7.py
+  - tests/test_benchmark.py
+limitations_file: docs/limitations.md

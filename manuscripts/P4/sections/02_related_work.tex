@@ -1,0 +1,41 @@
+\section{Related work}
+\label{sec:related_work}
+
+\subsection{Federated learning foundations}
+\label{subsec:rw_fl}
+
+Federated learning (FL) trains a shared model across decentralized clients that hold local data. The foundational method, FedAvg, averages client model weights after local training rounds~\cite{mcmahan2017communication}. The federated-learning landscape, including open problems around heterogeneity, communication, privacy, and system design, is surveyed by Kairouz et al.~\cite{kairouz2021advances}. That survey identifies client heterogeneity, communication cost, and privacy as central open problems. FDA addresses a different problem: it does not train a model and therefore does not face the training-specific challenges of client drift, non-IID data harming convergence, or model staleness. Instead, FDA faces aggregation challenges: how to combine decision statistics across clients with unequal participation, how to record skipped clients, and how to keep raw records local.
+
+FDA differs from FL in what is aggregated. FDA aggregates decision statistics, such as counts of urgency tiers and escalation outcomes, rather than model weights or gradients. FDA performs no training and produces no global model. Where FL requires labeled data, model management, and training infrastructure on each client, FDA requires only that each client runs the existing decision pipeline and reports aggregate counts. The clients in FDA are simulated; no real device is involved.
+
+\subsection{Secure aggregation and privacy-preserving protocols}
+\label{subsec:rw_secure}
+
+Secure aggregation protocols provide cryptographic protection for client updates in FL deployments. Bonawitz et al. describe a practical secure aggregation protocol for privacy-preserving machine learning~\cite{bonawitz2017practical}, and a system design for federated learning at scale~\cite{bonawitz2019towards}. These protocols use cryptographic primitives to prevent the server from inspecting individual client updates while still allowing the aggregate to be computed. They are comparison points for FDA, not components of it. FDA does not implement secure aggregation, does not use cryptographic primitives, and does not claim the protections that those systems provide. A real deployment of FDA would need a transport layer and cryptographic protections comparable to those systems; that work is future work and is not claimed here.
+
+\subsection{Differential privacy}
+\label{subsec:rw_dp}
+
+Differential privacy provides a formal framework for bounding the disclosure risk of aggregate statistics~\cite{dwork2014algorithmic}. The framework defines sensitivity, noise mechanisms such as the Laplace mechanism, and composition properties that allow privacy budgets to be tracked across multiple queries. FDA applies Laplace noise to aggregate counts, following the spirit of that framework, but makes no formal differential-privacy guarantee. The epsilon values in the configuration are illustrative. No sensitivity analysis, composition analysis, or formal proof is provided, and no empirical privacy-attack evaluation has been performed. Differential privacy is cited here as context for what a formal guarantee would require, which FDA does not provide.
+
+\subsection{Agricultural AI and geospatial surveillance}
+\label{subsec:rw_ag}
+
+Agricultural decision-support systems combine sensing, prediction, and management tasks. Broader reviews describe the breadth of applications without specifying an integrated architecture for smallholder conditions~\cite{TODO_geospatial_surveillance_agriculture}. The geospatial layer of KisanRakshak AI places assessments in farm and regional context and supports hotspot aggregation, as described in the companion architecture paper~\cite{pandit_p1_preprint_pending}. The federated layer extends this to cross-farm aggregates of decision statistics. Verified citations for geospatial surveillance and privacy-preserving aggregation in crop-health decision support are not yet in the seed bibliography; the placeholder above marks the gap.
+
+\subsection{Federated learning in agriculture}
+\label{subsec:rw_fl_ag}
+
+Existing agricultural federated systems focus on model training across farms. Such systems require labeled data, model management, and training infrastructure on each participant. For smallholder deployment, where devices are constrained and connectivity is intermittent, an architecture that federates decisions rather than weights is missing. FDA addresses that gap by aggregating UrgencyDecision outputs, which are already produced by the local pipeline, rather than training or averaging models. Verified citations for federated learning in agriculture are not yet in the seed bibliography~\cite{TODO_federated_learning_agriculture}.
+
+\subsection{Gap statement}
+\label{subsec:rw_gap}
+
+Existing agricultural federated systems focus on model training; they require labeled data, model management, and training infrastructure. For smallholder deployment, an architecture that federates decisions rather than weights is missing. FDA fills that gap: it aggregates UrgencyDecision outputs that the local pipeline already produces, requires no training infrastructure, and specifies the protocol in a language-neutral form. The trade is that FDA provides no model improvement across clients; it provides regional surveillance statistics only. The contribution is therefore complementary to federated learning, not a replacement for it.
+
+\subsection{Comparison dimensions}
+\label{subsec:rw_compare}
+
+A direct comparison between FDA and a federated-learning baseline is not attempted in this paper, because the two approaches optimize different objectives. FL optimizes a shared model; FDA produces regional aggregates. Comparing them would require a common metric that neither provides. The paper therefore positions FDA as complementary, not competing, and leaves a comparison study to future work.
+
+The seed bibliography for this paper contains five verified sources on federated learning and differential privacy. Additional citations for agricultural federated learning and geospatial surveillance are left as placeholders, because verified sources for those specific topics are not in the seed list.
