@@ -70,3 +70,18 @@ jobs:
           path: |
             eval/outputs/phase*/**
             analysis/outputs/**
+
+
+  phase7:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -r requirements.txt
+      - run: |
+          python -m sim.p7_runner --scenario p7_typical --out eval/outputs/phase7/p7_typical
+          python -m sim.p7_runner --scenario p7_failure_heavy --out eval/outputs/phase7/p7_failure_heavy
+          python -m benchmark.run_benchmark --scenario p7_typical --out eval/outputs/phase7/benchmark
+          python eval/p7_sweeps.py

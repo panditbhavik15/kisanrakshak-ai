@@ -1,0 +1,48 @@
+{
+  "NOTE": "illustrative, synthetic",
+  "metadata": {
+    "rounds": 5
+  },
+  "rows": [
+    {
+      "stage": "fusion",
+      "wall_clock_seconds": 0.0015632599992386532,
+      "peak_rss_kb": null
+    },
+    {
+      "stage": "uncertainty",
+      "wall_clock_seconds": 0.0016521599995030557,
+      "peak_rss_kb": null
+    },
+    {
+      "stage": "twin",
+      "wall_clock_seconds": 0.001622660001157783,
+      "peak_rss_kb": null
+    },
+    {
+      "stage": "economics",
+      "wall_clock_seconds": 0.0016310200000589248,
+      "peak_rss_kb": null
+    },
+    {
+      "stage": "client_aggregation",
+      "wall_clock_seconds": 0.0015104199999768752,
+      "peak_rss_kb": null
+    },
+    {
+      "stage": "server_aggregation",
+      "wall_clock_seconds": 0.0015976200003933628,
+      "peak_rss_kb": null
+    },
+    {
+      "stage": "proto_serialize",
+      "wall_clock_seconds": 3.3560001611476764e-05,
+      "peak_rss_kb": null
+    },
+    {
+      "stage": "proto_deserialize",
+      "wall_clock_seconds": 1.7460000526625664e-05,
+      "peak_rss_kb": null
+    }
+  ]
+}

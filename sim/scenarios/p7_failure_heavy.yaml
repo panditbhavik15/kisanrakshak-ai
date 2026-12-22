@@ -1,0 +1,6 @@
+name: p7_failure_heavy
+purpose: Phase 7 federation over escalation-heavy scenario with client failures (illustrative, synthetic).
+source_scenario: p5_full_pipeline_escalation_heavy
+n_clients: 4
+n_rounds: 12
+drop_probability: 0.3

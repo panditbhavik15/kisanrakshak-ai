@@ -16,3 +16,9 @@ python eval/p5_sweeps.py
 python -m advisory.eval.run_eval --gold advisory/eval/gold_set.yaml --out eval/outputs/phase6/advisory_eval
 bash analysis/run_all.sh
 echo "REPRODUCE_ALL OK"
+python -m sim.p7_runner --scenario p7_typical --out eval/outputs/phase7/p7_typical
+python -m sim.p7_runner --scenario p7_failure_heavy --out eval/outputs/phase7/p7_failure_heavy
+python -m benchmark.run_benchmark --scenario p7_typical --out eval/outputs/phase7/benchmark
+python eval/p7_sweeps.py
+python scripts/generate_publication_manifest.py
+echo "PHASE7 OK"
