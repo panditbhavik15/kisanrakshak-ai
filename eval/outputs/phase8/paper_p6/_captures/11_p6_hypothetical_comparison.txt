@@ -1,0 +1,4 @@
+manuscripts/P6/sections/06_generation.tex:67:hypothetical ungrounded LLM output. The ungrounded column is
+manuscripts/P6/sections/06_generation.tex:68:hypothetical: it is an illustration of the kind of text an ungrounded
+manuscripts/P6/sections/06_generation.tex:85:\caption{Grounded response next to a hypothetical ungrounded LLM output.
+manuscripts/P6/sections/06_generation.tex:86:The ungrounded column is hypothetical. Source:

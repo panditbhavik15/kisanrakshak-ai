@@ -1,0 +1,40 @@
+manuscripts/P6/sections/01_introduction.tex:13:in a verified source can mislead. Large language model (LLM) based
+manuscripts/P6/sections/01_introduction.tex:31:written to an audit log. An LLM-based generator interface is specified
+manuscripts/P6/sections/01_introduction.tex:37:farmer study, or comparison against LLM-based advisory systems is
+manuscripts/P6/sections/01_introduction.tex:73:template generator and the LLM interface boundary.
+manuscripts/P6/sections/02_related_work.tex:19:on the generator, the retriever, and the prompt. The advisory layer in
+manuscripts/P6/sections/02_related_work.tex:22:template. The retrieved entries are not prompts; they are the source of
+manuscripts/P6/sections/02_related_work.tex:58:range from rule-based expert systems to LLM-based chatbots. Extension
+manuscripts/P6/sections/02_related_work.tex:79:Existing agricultural advisory systems either use LLM-based generation
+manuscripts/P6/sections/05_retrieval.tex:62:use the LLM interface.
+manuscripts/P6/sections/06_generation.tex:35:\subsection{Why this is stronger than measured faithfulness on an LLM system}
+manuscripts/P6/sections/06_generation.tex:36:\label{sec:gen-llm-compare}
+manuscripts/P6/sections/06_generation.tex:37:Measured faithfulness on an LLM-based system reports how often the output
+manuscripts/P6/sections/06_generation.tex:43:than an awkward one. Hallucination risk in LLM-based generation is
+manuscripts/P6/sections/06_generation.tex:48:\subsection{The LLM interface: specified but not executed}
+manuscripts/P6/sections/06_generation.tex:49:\label{sec:gen-llm}
+manuscripts/P6/sections/06_generation.tex:50:An LLM-based generator interface is specified in
+manuscripts/P6/sections/06_generation.tex:51:\texttt{advisory/generator\_llm\_interface.py}. It defines an abstract
+manuscripts/P6/sections/06_generation.tex:52:\texttt{generate(prompt, context)} method. No LLM is instantiated or
+manuscripts/P6/sections/06_generation.tex:55:exists so that a future study can substitute an LLM-based generator
+manuscripts/P6/sections/06_generation.tex:57:interface is not executed in this study, and no LLM-generated output
+manuscripts/P6/sections/06_generation.tex:60:The interface is a boundary, not a feature. It documents where an LLM
+manuscripts/P6/sections/06_generation.tex:62:claim that an LLM was used.
+manuscripts/P6/sections/06_generation.tex:67:hypothetical ungrounded LLM output. The ungrounded column is
+manuscripts/P6/sections/06_generation.tex:69:generator might produce, not a real LLM output from this study. The
+manuscripts/P6/sections/06_generation.tex:71:compare systems. No claim about LLM performance is made.
+manuscripts/P6/sections/06_generation.tex:85:\caption{Grounded response next to a hypothetical ungrounded LLM output.
+manuscripts/P6/sections/06_generation.tex:101:It does not call an LLM. These omissions are deliberate: each omission
+manuscripts/P6/sections/07_refusal_policy.tex:55:farmer. Hallucination risk in LLM-based generation is documented in
+manuscripts/P6/sections/09_gold_evaluation.tex:34:model. No LLM was run to produce any result in this paper.
+manuscripts/P6/sections/09_gold_evaluation.tex:71:LLM-based systems, or a field-level hallucination rate. The results are
+manuscripts/P6/sections/10_threats_to_validity.tex:27:LLM-based advisory systems. The results support design-level
+manuscripts/P6/sections/11_limitations.tex:15:their wording to the user. An LLM-based generator interface is specified
+manuscripts/P6/sections/11_limitations.tex:16:but not executed; no LLM is run in this study. The trade-off between
+manuscripts/P6/sections/11_limitations.tex:24:against LLM-based advisory systems. All quantitative outputs are
+manuscripts/P6/sections/11_limitations.tex:29:support; executing the LLM interface under a controlled study would test
+manuscripts/P6/sections/12_conclusion.tex:9:English-only knowledge-base content, and an audit log. The LLM-based
+manuscripts/P6/sections/12_conclusion.tex:22:comparison against LLM-based systems is claimed. Future work includes
+manuscripts/P6/sections/12_conclusion.tex:23:expanding and verifying the knowledge base, executing the LLM interface
+manuscripts/P6/main.tex:34:audit log. An LLM-based generator interface is specified but is not
+manuscripts/P6/main.tex:39:no field validation, farmer study, or comparison against LLM-based advisory

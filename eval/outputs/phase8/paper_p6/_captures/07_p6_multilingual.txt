@@ -1,0 +1,23 @@
+manuscripts/P6/sections/01_introduction.tex:52:citation enforcement, refusal policy, template generation, multilingual
+manuscripts/P6/sections/01_introduction.tex:75:Section~\ref{sec:multilingual-audit} describes multilingual scaffolding
+manuscripts/P6/sections/02_related_work.tex:68:\subsection{Multilingual agricultural AI}
+manuscripts/P6/sections/02_related_work.tex:69:\cite{TODO_multilingual_agricultural_nlp} Multilingual support in
+manuscripts/P6/sections/02_related_work.tex:70:agricultural AI is often claimed broadly. Claims of multilingual
+manuscripts/P6/sections/02_related_work.tex:74:knowledge-base content. The paper does not claim general multilingual
+manuscripts/P6/sections/04_knowledge_base.tex:44:discussed in Section~\ref{sec:multilingual-audit}.
+manuscripts/P6/sections/08_multilingual_audit.tex:1:\section{Multilingual scaffolding and audit trail}
+manuscripts/P6/sections/08_multilingual_audit.tex:2:\label{sec:multilingual-audit}
+manuscripts/P6/sections/08_multilingual_audit.tex:4:\subsection{Multilingual scope}
+manuscripts/P6/sections/08_multilingual_audit.tex:5:\label{sec:multilingual-scope}
+manuscripts/P6/sections/08_multilingual_audit.tex:6:Table~\ref{tab:multilingual-scope} states the scope. Template scaffolding
+manuscripts/P6/sections/08_multilingual_audit.tex:8:English only. The paper does not claim multilingual advisory capability
+manuscripts/P6/sections/08_multilingual_audit.tex:21:\input{tables/table4_multilingual_scope}
+manuscripts/P6/sections/08_multilingual_audit.tex:24:\label{sec:multilingual-why}
+manuscripts/P6/sections/08_multilingual_audit.tex:51:\includegraphics[width=0.8\textwidth]{figures/fig6_multilingual.png}
+manuscripts/P6/sections/08_multilingual_audit.tex:52:\caption{Multilingual scaffolding example. Source:
+manuscripts/P6/sections/08_multilingual_audit.tex:53:\texttt{eval/outputs/phase6/\_features/f3\_multilingual.png};
+manuscripts/P6/sections/08_multilingual_audit.tex:55:\label{fig:multilingual}
+manuscripts/P6/sections/09_gold_evaluation.tex:94:a verified bilingual knowledge base to test multilingual generation
+manuscripts/P6/main.tex:17:\title{KisanRakshak AI: retrieval-grounded, template-based multilingual advisory with citation enforcement and refusal policy}
+manuscripts/P6/main.tex:46:policy \sep multilingual scaffolding \sep audit log
+manuscripts/P6/main.tex:58:\input{sections/08_multilingual_audit}

@@ -1,0 +1,13 @@
+manuscripts/P6/sections/01_introduction.tex:14:advisory systems carry a hallucination risk: they can produce fluent text
+manuscripts/P6/sections/01_introduction.tex:68:positions the work against retrieval-augmented generation, hallucination
+manuscripts/P6/sections/02_related_work.tex:14:The reduction in hallucination risk is real but partial. The generator
+manuscripts/P6/sections/02_related_work.tex:25:\subsection{Hallucination in generated text}
+manuscripts/P6/sections/02_related_work.tex:26:Hallucination in natural language generation is the production of text
+manuscripts/P6/sections/02_related_work.tex:28:\cite{ji2023survey}. The survey distinguishes intrinsic hallucination,
+manuscripts/P6/sections/02_related_work.tex:29:where the output contradicts the source, from extrinsic hallucination,
+manuscripts/P6/sections/02_related_work.tex:38:hallucination is solved. The response is narrower and structural: remove
+manuscripts/P6/sections/02_related_work.tex:80:with unresolved hallucination risk, or template-based generation that is
+manuscripts/P6/sections/06_generation.tex:43:than an awkward one. Hallucination risk in LLM-based generation is
+manuscripts/P6/sections/07_refusal_policy.tex:55:farmer. Hallucination risk in LLM-based generation is documented in
+manuscripts/P6/sections/07_refusal_policy.tex:57:paper does not claim that the system prevents hallucination or
+manuscripts/P6/sections/09_gold_evaluation.tex:71:LLM-based systems, or a field-level hallucination rate. The results are

@@ -1,0 +1,14 @@
+CI run 51050710545, job 157621821047, commit b2315a4
+pdfTeX 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian)
+BibTeX 0.99d (TeX Live 2025/Debian)
+Latexmk 4.87
+elsarticle.cls /usr/share/texlive/texmf-dist/tex/latex/elsarticle/elsarticle.cls
+
+Final pass:
+1741:2026-12-22T11:54:53.4663711Z Latexmk: All targets (main.pdf) are up-to-date
+
+Undefined citations (intentional TODO placeholders only):
+2026-12-22T11:54:53.4661840Z   Citation `TODO_agricultural_advisory_systems' on page 4 undefined on input line 57
+2026-12-22T11:54:53.4662945Z   Citation `TODO_multilingual_agricultural_nlp' on page 4 undefined on input line 69
+
+Errors: 0

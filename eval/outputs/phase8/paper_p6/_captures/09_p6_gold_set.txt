@@ -1,0 +1,23 @@
+manuscripts/P6/sections/05_retrieval.tex:26:gold set. Tuning them would risk overfitting a twenty-question set and
+manuscripts/P6/sections/07_refusal_policy.tex:64:measured on a synthetic gold set of twenty questions. It supports
+manuscripts/P6/sections/09_gold_evaluation.tex:4:\subsection{Gold set description}
+manuscripts/P6/sections/09_gold_evaluation.tex:6:The gold set contains 20 synthetic questions: 15 answerable and 5
+manuscripts/P6/sections/09_gold_evaluation.tex:18:\subsection{Why the gold set is small}
+manuscripts/P6/sections/09_gold_evaluation.tex:20:A gold set of twenty questions cannot support statistical claims. It is
+manuscripts/P6/sections/09_gold_evaluation.tex:32:synthetic gold set of 20 questions. This is a check that the
+manuscripts/P6/sections/09_gold_evaluation.tex:42:The overall refusal rate is 0.40 on the synthetic gold set of 20
+manuscripts/P6/sections/09_gold_evaluation.tex:49:The refusal reasons in the gold set are predominantly
+manuscripts/P6/sections/09_gold_evaluation.tex:52:\texttt{escalation\_required} refusal occurs in the gold set, because
+manuscripts/P6/sections/09_gold_evaluation.tex:60:The expected-entry match rate is 0.65 on the synthetic gold set of 20
+manuscripts/P6/sections/09_gold_evaluation.tex:77:\caption{Refusal rate by reason on the synthetic gold set of 20
+manuscripts/P6/sections/09_gold_evaluation.tex:84:A refusal rate of 0.40 on the synthetic gold set means that eight of
+manuscripts/P6/sections/09_gold_evaluation.tex:87:property of this knowledge base and this gold set, not a general
+manuscripts/P6/sections/09_gold_evaluation.tex:88:property of the system. A different knowledge base or gold set would
+manuscripts/P6/sections/09_gold_evaluation.tex:98:\subsection{Language coverage in the gold set}
+manuscripts/P6/sections/09_gold_evaluation.tex:99:The gold set includes questions in English, Hindi, and Marathi. The
+manuscripts/P6/sections/10_threats_to_validity.tex:5:The gold set is small and self-authored. The expected answers were
+manuscripts/P6/sections/10_threats_to_validity.tex:28:verification only. The gold set is too small for rate estimates, and
+manuscripts/P6/sections/11_limitations.tex:19:The gold set is twenty synthetic questions authored for this study. It
+manuscripts/P6/sections/11_limitations.tex:31:independently authored gold set would support stronger verification;
+manuscripts/P6/sections/12_conclusion.tex:21:is small, the gold set is synthetic, and no field validation or
+manuscripts/P6/main.tex:40:systems is claimed. Evaluation is on a synthetic gold set of 20 questions.

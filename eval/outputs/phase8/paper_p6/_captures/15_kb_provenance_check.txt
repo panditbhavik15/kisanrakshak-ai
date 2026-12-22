@@ -1,0 +1,3 @@
+KB entries: 12
+Entries in Table 2: 0
+Missing from Table 2: ['kb_aphid', 'kb_bacterial_leaf_blight', 'kb_early_blight', 'kb_fungal_leaf_spot', 'kb_late_blight', 'kb_nitrogen_deficiency', 'kb_potassium_deficiency', 'kb_powdery_mildew', 'kb_root_rot', 'kb_stem_borer', 'kb_whitefly', 'kb_yellow_rust']

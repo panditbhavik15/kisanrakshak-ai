@@ -1,0 +1,17 @@
+manuscripts/P6/sections/01_introduction.tex:21:entry. Faithfulness is therefore a structural property of the design, not
+manuscripts/P6/sections/01_introduction.tex:55:\item A template-based generator in which faithfulness holds by
+manuscripts/P6/sections/02_related_work.tex:17:faithfulness rate, which is the fraction of output statements that are
+manuscripts/P6/sections/06_generation.tex:18:\subsection{What ``faithfulness by construction'' means}
+manuscripts/P6/sections/06_generation.tex:24:selected entry. This is what is meant by faithfulness by construction:
+manuscripts/P6/sections/06_generation.tex:35:\subsection{Why this is stronger than measured faithfulness on an LLM system}
+manuscripts/P6/sections/06_generation.tex:37:Measured faithfulness on an LLM-based system reports how often the output
+manuscripts/P6/sections/06_generation.tex:39:Faithfulness by construction does not fall, because the generator cannot
+manuscripts/P6/sections/09_gold_evaluation.tex:27:\subsection{Faithfulness check}
+manuscripts/P6/sections/09_gold_evaluation.tex:28:\label{sec:gold-faithfulness}
+manuscripts/P6/sections/09_gold_evaluation.tex:31:knowledge-base entries. The observed faithfulness rate is 1.0 on a
+manuscripts/P6/sections/10_threats_to_validity.tex:18:Faithfulness by construction assumes that the knowledge-base entries are
+manuscripts/P6/sections/11_limitations.tex:17:expressiveness and faithfulness is not tested.
+manuscripts/P6/sections/11_limitations.tex:30:the trade-off between expressiveness and faithfulness; a larger and
+manuscripts/P6/sections/12_conclusion.tex:7:escalation-required branch, a template-based generator with faithfulness
+manuscripts/P6/main.tex:29:cited knowledge-base entry; faithfulness is therefore guaranteed by
+manuscripts/P6/main.tex:45:template-based generation \sep faithfulness by construction \sep refusal

@@ -1,0 +1,13 @@
+sections\01_introduction.tex 675
+sections\02_related_work.tex 911
+sections\03_problem.tex 588
+sections\04_knowledge_base.tex 757
+sections\05_retrieval.tex 657
+sections\06_generation.tex 864
+sections\07_refusal_policy.tex 718
+sections\08_multilingual_audit.tex 486
+sections\09_gold_evaluation.tex 776
+sections\10_threats_to_validity.tex 302
+sections\11_limitations.tex 299
+sections\12_conclusion.tex 225
+TOTAL 7258
