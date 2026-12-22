@@ -1,0 +1,55 @@
+\section{Pipeline integration}
+\label{sec:pipeline_integration}
+
+This section describes how the economics layer sits in the full pipeline. Figure~\ref{fig:pipeline_trace} shows the pipeline trace. Figure~\ref{fig:econ_arch} shows the architecture.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.85\textwidth]{figures/fig8_pipeline_trace.png}
+\caption{Pipeline trace (illustrative, synthetic).}
+\label{fig:pipeline_trace}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/fig1_economics_architecture.png}
+\caption{Economics layer architecture (design-level diagram; illustrative parameters).}
+\label{fig:econ_arch}
+\end{figure}
+
+\subsection{Inputs from prior layers}
+\label{subsec:pi_inputs}
+
+The economics layer consumes three inputs. The RiskAssessment comes from the fusion layer~\cite{pandit_p2_preprint_pending} and carries risk\_score and confidence. The EscalationDecision comes from the uncertainty layer~\cite{pandit_p3_preprint_pending} and carries escalate and reason. The crop\_stage and area\_hectares come from the crop stage record. The layer does not recompute any of these.
+
+Keeping the inputs as abstract types lets the economics layer be tested in isolation. A test can pass a mock RiskAssessment and EscalationDecision without running fusion or uncertainty. This is how the Phase 5 tests exercise the layer.
+
+\subsection{The escalation override}
+\label{subsec:pi_override}
+
+When the EscalationDecision says escalate, the economics layer produces tier Escalate with reason "uncertainty\_escalation", regardless of the cost model. This is the escalation override. It exists because the uncertainty layer has information the cost model does not: a low-confidence assessment should not drive an economic recommendation. The override defers to expert judgement.
+
+The override is the only branch that ignores the cost model. Every other branch uses the cost comparison. This asymmetry is deliberate: uncertainty trumps economics.
+
+\subsection{Outputs to downstream layers}
+\label{subsec:pi_outputs}
+
+The UrgencyDecision is consumed by two downstream layers. The advisory layer~\cite{pandit_p6_preprint_pending} turns it into a farmer-facing advisory response. The federation layer~\cite{pandit_p4_preprint_pending} aggregates urgency tiers across clients into regional surveillance statistics. The economics layer does not know about either consumer.
+
+This ignorance is by design. The economics layer produces one decision per assessment. What happens to that decision downstream is not its concern. This keeps the layer small and testable.
+
+\subsection{Reproducibility of the full pipeline}
+\label{subsec:pi_repro}
+
+The full pipeline runs deterministically given the same inputs and seed. The sim runner exercises the economics layer end-to-end. The provenance check runs at load time and raises if any parameter lacks an entry. The sensitivity analysis uses a fixed seed. Reproducibility is a property of the design, not of the underlying phenomenon.
+
+Reproducibility does not imply truth. A wrong model run twice gives the same wrong answer. The reproducibility here is about the code, not about the economics.
+
+\subsection{Testing the layer in isolation}
+\label{subsec:pi_testing}
+
+The economics layer is tested in isolation. The tests pass mock RiskAssessment and EscalationDecision objects and check the resulting tier and reason. They also check the cost comparison against hand-computed values. They check the provenance gate. They check the sensitivity functions. 26 tests pass.
+
+Testing in isolation is possible because the layer has a clean interface: inputs are dataclasses, outputs are dataclasses, and the config is a file. This is a design property that P7 claims as part of the contribution.
+
+The tests do not check economic correctness, because there is no ground truth. They check that the code matches the formulas in the docstring. A reviewer can compare the two.

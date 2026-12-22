@@ -1,0 +1,24 @@
+\section{Introduction}
+\label{sec:introduction}
+
+A farmer needs an actionable tier, not a probability. The tier must be defensible with a cost model that a reviewer can inspect. Existing decision-support architectures for crop disease and pest risk rarely articulate the economic logic behind a recommendation, and the thresholds that turn a risk score into an action are usually buried in configuration. This paper addresses that gap.
+
+This paper presents a design-level decision-urgency layer that maps a crop-health risk score to a four-tier action recommendation (Monitor, Scout, Treat-now, Escalate) through a parametric cost model. Every economic parameter is illustrative; no field economic data is used. The contribution is the architecture, the tier ladder, and the sensitivity-analysis harness, not a validated economic assessment.
+
+KisanRakshak AI is an open decision-support architecture for crop disease and pest risk in smallholder agriculture. Companion papers describe its architecture~\cite{pandit_p1_preprint_pending}, fusion layer~\cite{pandit_p2_preprint_pending}, calibrated expert escalation~\cite{pandit_p3_preprint_pending}, federated decision aggregation~\cite{pandit_p4_preprint_pending}, rule-based digital twin and causal explainability~\cite{pandit_p5_preprint_pending}, and retrieval-grounded multilingual advisory~\cite{pandit_p6_preprint_pending}. Each per-farm assessment is turned into a RiskAssessment by the fusion layer, then into an EscalationDecision by the uncertainty layer. P7 focuses on the economics layer that maps a RiskAssessment and an EscalationDecision to an UrgencyDecision.
+
+The contribution is design-level and consists of four items. First, the paper defines a parametric cost model that compares the expected loss of inaction against the cost of action, producing a net benefit and a break-even risk score (Section~\ref{sec:cost_model}). Second, it specifies a four-tier urgency ladder as a priority-ordered rule set with a deterministic tier and reason for every input, including an escalation override that defers to the uncertainty layer (Section~\ref{sec:urgency_ladder}). Third, it presents a sensitivity-analysis harness: a tornado analysis, a Monte Carlo uncertainty band, and a break-even curve, all reproducible with a fixed seed (Section~\ref{sec:sensitivity_analysis}). Fourth, it tracks the provenance of every economic parameter and releases the design as a reproducible artifact with deterministic simulation runners (Sections~\ref{sec:pipeline_integration} and~\ref{sec:simulation_evaluation}).
+
+The paper makes the distinction between a design-level decision-urgency layer and a validated economic assessment explicit. The cost model is parametric and its formulas are stated in plain algebra. The tier thresholds are configurable placeholders. The sensitivity analyses characterize the model's behavior on the illustrative parameter set; they do not validate the parameters or the decision outcomes. No field economic data is used and no farmer-facing evaluation has been conducted.
+
+The remainder of the paper is organized as follows. Section~\ref{sec:related_work} reviews related work and positions the layer against decision analysis, cost-benefit analysis, and sensitivity analysis. Section~\ref{sec:problem} formalizes the problem and states five requirements. Section~\ref{sec:cost_model} presents the cost model. Section~\ref{sec:urgency_ladder} presents the urgency ladder. Section~\ref{sec:sensitivity_analysis} presents the sensitivity analysis. Section~\ref{sec:pipeline_integration} describes pipeline integration. Section~\ref{sec:simulation_evaluation} reports the simulation evaluation. Sections~\ref{sec:threats_to_validity} and~\ref{sec:limitations} state threats to validity and limitations. Section~\ref{sec:conclusion} concludes.
+
+The paper also states what it does not do, so that reviewers are not left to infer the boundaries. It does not use field economic data, does not claim the tier ladder improves farmer outcomes, does not claim the tier thresholds are optimal, and does not claim the architecture is robust. Each of these is stated as a limitation rather than left implicit.
+
+This paper presents a design-level decision-urgency layer with illustrative economic parameters. No field economic data is used; no farmer-facing economic evaluation has been conducted; every quantitative result is from synthetic scenarios.
+
+The design is deliberately modest. It does not overclaim, and it leaves the hard problems to future work.
+
+Modesty is a feature here. A paper that claims less can be trusted more. The reader knows exactly what is demonstrated and what is not. The scope statement in the abstract repeats this for readers who skip the introduction.
+
+Readers who skip the introduction should still read the abstract.

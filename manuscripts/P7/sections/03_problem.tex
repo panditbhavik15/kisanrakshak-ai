@@ -1,0 +1,24 @@
+\section{Problem formulation}
+\label{sec:problem}
+
+Given a RiskAssessment (risk\_score, confidence), an EscalationDecision (escalate, reason), and crop metadata (crop\_stage, area\_hectares), produce an UrgencyDecision (urgency\_tier, tier\_reason, cost\_comparison, escalated\_from\_uncertainty). The RiskAssessment is the output of the fusion layer~\cite{pandit_p2_preprint_pending}; the EscalationDecision is the output of the uncertainty layer~\cite{pandit_p3_preprint_pending}. P7 treats both as abstract input types and claims no fusion or uncertainty contribution.
+
+The problem is subject to five requirements.
+
+\begin{itemize}
+\item[R1] The cost model is parametric and its formulas are stated explicitly.
+\item[R2] The urgency ladder is a priority-ordered rule set with a deterministic tier and reason for every input.
+\item[R3] Escalation from the uncertainty layer overrides the cost model (defer to expert rather than guess).
+\item[R4] Every parameter in the cost model has a provenance entry.
+\item[R5] The sensitivity analysis (tornado, Monte Carlo, break-even) is reproducible with a fixed seed.
+\end{itemize}
+
+The input stream is synthetic. Each timestep carries a risk score, a crop stage, and an area. The economics layer reduces these into a CostComparison and then an UrgencyDecision. No real farm data, no real device, and no real network is involved. The economics parameters are illustrative and tagged as such in the companion work; P7 inherits them as a configurable input and does not validate or claim them.
+
+The problem is not to improve the per-farm decision. The per-farm decision is produced by the local pipeline, which is described in the companion papers. The problem is to map that decision to an actionable urgency tier with an inspectable cost model. This is a decision-support problem, not a learning problem: the output is a tier and a reason, not a model.
+
+The requirements are not all equally weighted. R1 and R4 are the core transparency requirements; R2 and R3 support auditability; R5 supports reproducibility. A design that satisfies R1 and R4 but not R3 would still explain its cost but would override expert judgement with a guess.
+
+The problem also has a non-requirement: the paper does not require that the tier be correct in any real-world sense. Correctness would need field data, which is absent. The paper requires only that the tier be deterministic, explained, and reproducible. This is a weaker claim, but it is the claim the evidence supports.
+
+Weaker claims are easier to defend and easier to reuse. A downstream project can replace the parameters and keep the structure. The structure is the contribution, not the numbers.

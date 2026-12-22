@@ -1,0 +1,18 @@
+\begin{table}[htbp]
+\centering
+\caption{Cost model formulas (illustrative parameters).}
+\label{tab:cost_model}
+\begin{tabular}{lll}
+\toprule
+Quantity & Formula & Definition \\
+\midrule
+expected\_loss\_if\_no\_action & $r \cdot f \cdot V \cdot A$ & Risk score times expected loss fraction, crop value, area \\
+action\_cost & $T \cdot A$ & Treatment cost times area \\
+expected\_loss\_if\_action & $L_{\text{no}} \cdot (1 - \rho)$ & Residual loss after treatment \\
+net\_benefit & $L_{\text{no}} - L_{\text{action}} - C_{\text{action}}$ & Expected benefit of acting \\
+break\_even\_risk\_score & $C_{\text{action}} / (f \cdot V \cdot A)$, clamped to $[0,1]$ & Risk at which benefit is zero \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+Source: economics/cost\_model.py; illustrative, synthetic data.
+\end{table}

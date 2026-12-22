@@ -1,0 +1,28 @@
+\section{Limitations}
+\label{sec:limitations}
+
+The limitations below follow docs/limitations.md and are restated for the economics layer.
+
+\begin{itemize}
+\item All inputs are mock or synthetic; no field validation is claimed.
+\item No hardware validation: no sensor, camera, or field device is integrated or tested.
+\item No field trial: the system has not been deployed to or tested with real farms.
+\item No longitudinal deployment: no time series of real farm outcomes exists.
+\item No benchmark evaluation: no accuracy, precision, recall, or F1 claims can be made.
+\item No real ML inference: detection returns fixed mock results.
+\item Thresholds are configuration constants, not validated policies; escalation behaviour is illustrative.
+\item All economic parameters are illustrative; no field economic data is used.
+\item The tier thresholds are not expert-reviewed.
+\item The sensitivity analysis uses illustrative ranges and a fixed seed.
+\item No comparison against alternative decision rules is made.
+\end{itemize}
+
+What would change each limitation: real field data and a deployment study would address the data and deployment items; a formal economic analysis would address the parameter item; expert review would address the threshold item; a comparison study against alternative tier ladders would address the comparison item. Until then, the paper remains a design contribution with an executable simulation harness.
+
+\paragraph{Additional limitation.} The number of timesteps in the simulation is small (12 and 15). Behaviour at larger scales is not characterized. The sweep is illustrative of the design, not a scaling study.
+
+The limitations are not a formality. They define the paper's honest scope. A reader who needs field-validated economics should look elsewhere; a reader who needs an inspectable decision-urgency design can use this one.
+
+The list is long because the gap between a design and a deployment is large. Each item names a specific missing piece. A future study can address them one at a time.
+
+Addressing them one at a time is the intended path. The paper is a starting point, not a finished product.

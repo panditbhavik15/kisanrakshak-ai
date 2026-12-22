@@ -1,0 +1,52 @@
+\documentclass[preprint,12pt]{elsarticle}
+
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{amsmath}
+\usepackage{url}
+
+\journal{Journal of Agriculture and Food Research}
+
+% Figures 1 and 2 are rendered by manuscripts/P7/figures/render_figures.py
+% using matplotlib. Figures 3-8 are copies of Phase 5 capture figures.
+
+\begin{document}
+
+\begin{frontmatter}
+
+\title{Decision-Urgency and Cost-Aware Advisory: A Design-Level Economic Layer for Crop Health Decision Support}
+
+\author{Bhavik Pandit}
+\affiliation{organization={KisanRakshak AI Research Group}, city={Ahmedabad}, country={India}}
+
+\begin{abstract}
+This paper presents a design-level decision-urgency layer that maps a crop-health risk score to a four-tier action recommendation (Monitor, Scout, Treat-now, Escalate) through a parametric cost model. Every economic parameter is illustrative; no field economic data is used. The contribution is the architecture, the tier ladder, and the sensitivity-analysis harness, not a validated economic assessment. The paper specifies a parametric cost model comparing expected loss of inaction against cost of action, a priority-ordered urgency tier ladder with an escalation override, and a reproducible sensitivity analysis (tornado, Monte Carlo, break-even) on the illustrative parameter set. Evaluation is design-level simulation on synthetic scenarios; no accuracy, precision, recall, or F1 is claimed. The tier thresholds are configurable placeholders, not optimal values.
+\end{abstract}
+
+\begin{keyword}
+decision urgency \sep cost model \sep urgency tier \sep sensitivity analysis \sep tornado diagram \sep Monte Carlo \sep illustrative parameters \sep smallholder agriculture
+\end{keyword}
+
+\end{frontmatter}
+
+\input{sections/01_introduction}
+\input{sections/02_related_work}
+\input{sections/03_problem}
+\input{sections/04_cost_model}
+\input{sections/05_urgency_ladder}
+\input{sections/06_sensitivity_analysis}
+\input{sections/07_pipeline_integration}
+\input{sections/08_simulation_evaluation}
+\input{sections/09_threats_to_validity}
+\input{sections/10_limitations}
+\input{sections/11_conclusion}
+
+\bibliographystyle{elsarticle-num}
+\bibliography{references}
+
+% TODO: fill CRediT author contribution statement
+% TODO: fill Data Availability Statement
+% TODO: fill Declaration of Competing Interest
+
+\end{document}

@@ -1,0 +1,14 @@
+\section{Conclusion}
+\label{sec:conclusion}
+
+This paper specified a design-level decision-urgency layer that maps a crop-health risk score to a four-tier action recommendation through a parametric cost model. The layer computes a cost comparison, applies a priority-ordered tier ladder with an escalation override, and exposes a reproducible sensitivity-analysis harness. Every economic parameter is illustrative; no field economic data is used.
+
+The contribution is design-level: it defines the cost model, specifies the tier ladder, presents the sensitivity analysis, and tracks the provenance of every parameter. It does not claim the tier ladder improves farmer outcomes, does not claim the thresholds are optimal, and does not claim the architecture is robust.
+
+The repository enables others to reproduce the design, inspect the cost formulas, and extend the simulation with additional scenarios, parameters, or mitigations. All quantitative outputs are illustrative and synthetic, and no field validation, real device, or formal economic guarantee is claimed. The open questions are field economic data, expert review of thresholds, and comparison against alternative decision rules.
+
+The paper deliberately stops at the design and simulation level. The next steps are field data, expert review, and comparison, none of which is claimed here. The design is intentionally modest: it does not overclaim, and it leaves the hard problems to future work.
+
+Modesty is a feature here. A paper that claims less can be trusted more. The reader knows exactly what is demonstrated and what is not.
+
+The paper is also short on novelty claims. The components are standard; the contribution is their combination and their transparency. That is enough for a design paper.

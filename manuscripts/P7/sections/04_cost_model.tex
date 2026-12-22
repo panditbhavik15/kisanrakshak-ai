@@ -1,0 +1,62 @@
+\section{Cost model}
+\label{sec:cost_model}
+
+This section presents the parametric cost model. Figure~\ref{fig:cost_comparison} shows the cost comparison for a single assessment. Table~\ref{tab:cost_model} lists the formulas.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.85\textwidth]{figures/fig4_cost_comparison.png}
+\caption{Cost comparison: expected loss of inaction versus cost of action (illustrative, synthetic).}
+\label{fig:cost_comparison}
+\end{figure}
+
+\input{tables/table1_cost_model}
+
+\subsection{Parameters and their meanings}
+\label{subsec:cm_params}
+
+The cost model uses six economic parameters plus an area. Crop value per hectare (INR) is the value of the crop on one hectare. Treatment cost per hectare (INR) is the cost of one treatment application. Expected loss fraction if untreated is the fraction of crop value lost if no action is taken. Post-treatment residual fraction is the fraction of loss that remains after treatment; a value of 1.0 means treatment removes all loss in this placeholder. Scouting cost per visit (INR) is the cost of one scouting visit. Area in hectares scales the per-hectare values. All six are illustrative. The paper does not claim these parameters describe any real farm, region, or crop.
+
+The parameters are grouped into three kinds: value (crop value), cost (treatment, scouting), and effectiveness (loss fraction, residual fraction). This grouping helps a reviewer see which numbers are prices and which are effectiveness assumptions. The two kinds have different sources of uncertainty in reality, even though here both are placeholders.
+
+\subsection{Formulas}
+\label{subsec:cm_formulas}
+
+The model computes five quantities. Let $r$ be the risk score, $f$ the expected loss fraction, $V$ the crop value per hectare, $A$ the area in hectares, $T$ the treatment cost per hectare, and $\rho$ the post-treatment residual fraction.
+
+\begin{itemize}
+\item Expected loss if no action: $r \cdot f \cdot V \cdot A$.
+\item Action cost: $T \cdot A$.
+\item Expected loss if action taken: $(r \cdot f \cdot V \cdot A) \cdot (1 - \rho)$.
+\item Net benefit of action: expected loss if no action minus expected loss if action taken minus action cost.
+\item Break-even risk score: action cost divided by $(f \cdot V \cdot A)$, clamped to $[0,1]$.
+\end{itemize}
+
+The break-even risk score is the risk at which the net benefit is zero. Below it, action does not pay under the illustrative parameters; above it, action pays. The clamping handles the degenerate case where the denominator is zero or negative. The formulas are linear in risk score, which makes the break-even easy to interpret.
+
+\subsection{Clamping and edge cases}
+\label{subsec:cm_clamp}
+
+The break-even risk score is clamped to $[0,1]$ because a risk score outside that range is meaningless. If the denominator (loss fraction times crop value times area) is zero or negative, the break-even is set to 0.0. The area scaling is linear: doubling the area doubles the expected loss and the action cost, leaving the break-even unchanged. All values are rounded to two decimal places for reporting.
+
+The rounding is fixed at two decimal places for reporting. The underlying computation uses full precision; only the reported value is rounded. This avoids accumulating rounding error across the sensitivity analysis.
+
+\subsection{Determinism and rounding}
+\label{subsec:cm_det}
+
+The cost model is deterministic given the same inputs and configuration. The rounding is fixed at two decimal places. The source field is set to "mock" to signal that the values are illustrative. The provenance check runs at load time and raises if any parameter lacks an entry.
+
+Every parameter is illustrative. The paper does not claim these parameters describe any real farm, region, or crop.
+
+The model is also small. Five formulas, six parameters, one area. This smallness is intentional. A larger model would be harder to inspect and would need more data to support. P7 chooses inspectability over realism.
+
+Inspectability is the whole point. A model that cannot be read in a minute cannot be trusted in a field. The cost model fits on one page.
+
+\subsection{Interpreting the cost comparison}
+\label{subsec:cm_interp}
+
+The cost comparison is a snapshot for one assessment. It does not aggregate across a season or a farm. The expected loss is a single-period expectation, not a cumulative one. The action cost is a single application, not a programme. These simplifications keep the model inspectable, but they also limit its realism. A seasonal model would need a different structure.
+
+The net benefit is the headline number, but the components matter more. The expected loss if no action shows what is at stake. The action cost shows what must be spent. The residual shows how much risk remains. A reviewer who disagrees with the net benefit can inspect the components and find the disagreement.
+
+The break-even risk score is the most portable output. It does not depend on the risk score of a specific assessment, only on the parameters. A deployment can compare its observed risk distribution against the break-even to see how often action pays. This comparison is a design exercise, not a validation.

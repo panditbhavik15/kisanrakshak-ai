@@ -1,0 +1,18 @@
+\section{Threats to validity}
+\label{sec:threats_to_validity}
+
+\paragraph{Internal validity.} The cost parameters are illustrative; the tornado ranges are illustrative; the Monte Carlo seed produces a specific sample, not a true distributional claim. The aggregation logic is exercised on synthetic data, so defects in real-world integration would not be caught. The determinism of the cost model and the partitioner supports reproducibility, but reproducibility of a simulation is not evidence of correctness in deployment.
+
+The internal validity threat is the most severe for this paper. Every number is illustrative, so a defect in the arithmetic would not be caught by an external benchmark. The tests check the arithmetic against hand-computed values, which is the best available check.
+
+\paragraph{External validity.} No field data, no region-specific crop values, no farmer study. The results may not transfer to a real smallholder network. The number of timesteps, the risk scores, and the scenario lengths are illustrative. A real deployment would have different risk distributions and different cost structures.
+
+\paragraph{Construct validity.} ``Urgency tier'' here is a design output, not a validated recommendation. ``Break-even'' is a parametric crossing, not a claim about real farm economics. ``Net benefit'' is computed from illustrative parameters. The term ``recommendation'' is used in the technical sense of a tier assignment, not as advice to a farmer.
+
+\paragraph{Conclusion validity.} No statistical inference is performed. No comparison against alternative tier ladders or cost models is made. The sweeps are descriptive, not inferential. No accuracy, precision, recall, or F1 is claimed. The observations in Section~\ref{sec:simulation_evaluation} describe the captured runs; they are not generalized to other scenarios or scales.
+
+\paragraph{Additional threat.} The simulation does not model farmer behaviour, market prices, or seasonal variation. A real deployment would face all three. The economic values therefore describe the model's arithmetic, not a farm's economics.
+
+The arithmetic is still worth getting right. A wrong formula would make the whole design misleading, even with illustrative numbers. The tests guard against this.
+
+A further threat is that the paper's framing could be read as more confident than it is. The abstract and introduction repeat the illustrative qualifier, but a reader skimming the figures might miss it. The captions repeat the qualifier for this reason.

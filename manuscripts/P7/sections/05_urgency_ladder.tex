@@ -1,0 +1,66 @@
+\section{Urgency ladder}
+\label{sec:urgency_ladder}
+
+This section presents the four-tier urgency ladder. Figure~\ref{fig:tier_ladder} shows the tier ladder. Figure~\ref{fig:tier_tree} shows the decision tree. Table~\ref{tab:tier_rules} lists the priority rules.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.8\textwidth]{figures/fig3_tier_ladder.png}
+\caption{Urgency tier ladder (illustrative, synthetic).}
+\label{fig:tier_ladder}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.85\textwidth]{figures/fig2_tier_decision_tree.png}
+\caption{Urgency tier decision tree (design-level diagram; thresholds illustrative).}
+\label{fig:tier_tree}
+\end{figure}
+
+\input{tables/table3_tier_rules}
+
+\subsection{The four tiers}
+\label{subsec:ul_tiers}
+
+The four tiers are Monitor, Scout, Treat-now, and Escalate. Monitor means the risk is below the action threshold and no intervention is justified beyond observation. Scout means the net benefit of action is positive but the risk is below the treatment threshold, so a scouting visit is warranted. Treat-now means the risk is high enough to justify immediate treatment. Escalate means the uncertainty layer flagged the case for expert review, overriding the cost model.
+
+The tiers are ordered by increasing action. Monitor is the least action; Escalate is the most, because it hands the case to a human expert. The ordering is a design choice that matches how extension services allocate effort.
+
+\subsection{Priority rules}
+\label{subsec:ul_rules}
+
+The rules are applied in priority order. First, if the escalation decision says escalate, the tier is Escalate with reason "uncertainty\_escalation". This overrides everything else. Second, if the risk score is at or above the treat threshold, the tier is Treat-now. Third, if the net benefit of action is positive, the tier is Scout. Fourth, if the risk score is at or above the monitor threshold, the tier is Monitor with reason "risk\_between\_monitor\_and\_scout". Otherwise the tier is Monitor with reason "risk\_below\_monitor\_threshold".
+
+The escalation override is deliberate. When the uncertainty layer flags a case, the economics layer defers to expert judgement rather than producing a cost-based tier. This follows the companion paper on calibrated escalation~\cite{pandit_p3_preprint_pending}. The override is the only rule that ignores the cost model.
+
+\subsection{Tier thresholds are configurable}
+\label{subsec:ul_thresholds}
+
+The current illustrative values are monitor 0.30, scout 0.50, and treat 0.75. These are placeholders. They are not claimed to be optimal. They must be strictly increasing. A deployment would set them from domain knowledge or from a calibration study. The paper does not recommend any specific value.
+
+The thresholds are validated for monotonicity at load time. A non-monotonic set raises an error. This prevents a configuration that would make the rules contradictory.
+
+\subsection{Tier reason as an audit property}
+\label{subsec:ul_reason}
+
+Every decision carries a tier\_reason string from a fixed set of five values. The reason makes the decision auditable: a reviewer can see why a tier was assigned without re-running the model. The reason is deterministic given the inputs. The set of reasons is fixed and validated.
+
+The reason is also the hook for downstream layers. The advisory layer can template different text per reason. The federation layer can aggregate by reason to see which decisions escalate.
+
+The reason is stable across runs. A given input always produces the same reason. This stability is what makes the audit trail useful: a reviewer can replay a decision and check the reason.
+
+\subsection{The tier ladder as a design artifact}
+\label{subsec:ul_design}
+
+Four tiers were chosen to match the four actions a smallholder extension service can take: observe, scout, treat, escalate. Three tiers would collapse scout and treat; five would split scout into two. The choice is a design decision, not an empirical finding. The escalation override exists because the uncertainty layer has information the cost model does not.
+
+The urgency tier is a technical output of the decision-urgency module. The paper does not claim that following the tier improves farmer outcomes.
+
+\subsection{Reading the tier ladder}
+\label{subsec:ul_reading}
+
+The tier ladder is a decision tree with five leaves. The first branch is the escalation override, which takes priority. The remaining branches split on risk score and net benefit. The split points are the thresholds, which are illustrative. The leaves are the tiers, each with a reason.
+
+The ladder is deliberately simple. A more complex ladder could use multiple risk scores, seasonal adjustments, or farmer preferences. P7 keeps to one risk score and one cost model so that every step is inspectable. Complexity would obscure the logic without adding evidence.
+
+The reason string is the ladder's audit trail. A downstream system can log the reason and a reviewer can check whether the rule was applied correctly. This is more useful than a numeric score, because the reason names the condition that fired.

@@ -1,0 +1,26 @@
+\begin{table}[htbp]
+\centering
+\caption{Parameter provenance for the illustrative cost model.}
+\label{tab:param_provenance}
+\begin{tabular}{llll}
+\toprule
+Parameter & Value & Provenance & Notes \\
+\midrule
+crop\_value\_per\_hectare\_inr & 30000 & ILLUSTRATIVE — no literature source & Round placeholder crop value \\
+treatment\_cost\_per\_hectare\_inr & 2500 & ILLUSTRATIVE — no literature source & Round placeholder treatment cost \\
+expected\_loss\_fraction\_if\_untreated & 0.30 & ILLUSTRATIVE — no literature source & Round placeholder loss fraction \\
+post\_treatment\_residual\_fraction & 1.0 & ILLUSTRATIVE — no literature source & Treatment removes all loss (placeholder) \\
+scouting\_cost\_per\_visit\_inr & 200 & ILLUSTRATIVE — no literature source & Round placeholder scouting cost \\
+urgency\_tier\_thresholds.monitor & 0.30 & ILLUSTRATIVE — no literature source & Monitor tier threshold \\
+urgency\_tier\_thresholds.scout & 0.50 & ILLUSTRATIVE — no literature source & Scout tier threshold \\
+urgency\_tier\_thresholds.treat & 0.75 & ILLUSTRATIVE — no literature source & Treat-now tier threshold \\
+sensitivity.monte\_carlo\_trials & 1000 & ILLUSTRATIVE — no literature source & Trial count \\
+sensitivity.monte\_carlo\_seed & 42 & ILLUSTRATIVE — no literature source & Fixed seed \\
+sensitivity.ranges.crop\_value\_per\_hectare\_inr & [22000, 38000] & ILLUSTRATIVE — no literature source & Tornado/MC range \\
+sensitivity.ranges.treatment\_cost\_per\_hectare\_inr & [1500, 3500] & ILLUSTRATIVE — no literature source & Tornado/MC range \\
+sensitivity.ranges.expected\_loss\_fraction\_if\_untreated & [0.15, 0.50] & ILLUSTRATIVE — no literature source & Tornado/MC range \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+Source: economics/params\_provenance.yaml; illustrative, synthetic data.
+\end{table}

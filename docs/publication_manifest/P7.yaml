@@ -1,0 +1,37 @@
+paper_id: P7
+working_title: "Decision-Urgency and Cost-Aware Advisory: A Design-Level Economic Layer for Crop Health Decision Support"
+claim: >
+  This paper presents a design-level decision-urgency layer that maps a crop-health
+  risk score to a four-tier action recommendation (Monitor, Scout, Treat-now,
+  Escalate) through a parametric cost model. Every economic parameter is
+  illustrative; no field economic data is used. The contribution is the
+  architecture, the tier ladder, and the sensitivity-analysis harness, not a
+  validated economic assessment.
+code_directories:
+  - economics
+  - sim
+  - eval/outputs/phase5
+primary_figures:
+  - eval/outputs/phase5/_features/f1_tier_ladder.png
+  - eval/outputs/phase5/_features/f2_cost_comparison.png
+  - eval/outputs/phase5/_features/f3_break_even.png
+  - eval/outputs/phase5/_features/f4_tornado.png
+  - eval/outputs/phase5/_features/f5_monte_carlo.png
+  - eval/outputs/phase5/_features/f6_pipeline_trace.png
+primary_tables:
+  - eval/outputs/phase5/sweeps/tornado.csv
+  - eval/outputs/phase5/sweeps/monte_carlo.csv
+  - eval/outputs/phase5/sweeps/break_even.csv
+  - eval/outputs/phase5/sweeps/tier_threshold_sweep.csv
+reproduction_commands:
+  - "python -m utils.schema_validator"
+  - "python -m pytest -q"
+  - "python -m sim.p5_runner --scenario p5_full_pipeline_typical --out eval/outputs/phase5/p5_full_pipeline_typical"
+  - "python -m sim.p5_runner --scenario p5_full_pipeline_escalation_heavy --out eval/outputs/phase5/p5_full_pipeline_escalation_heavy"
+  - "python -m benchmark.run_benchmark --scenario p5_full_pipeline_typical --out eval/outputs/phase5/benchmark"
+  - "python eval/p5_sweeps.py"
+test_files:
+  - tests/test_economics.py
+  - tests/test_sim_p5.py
+limitations_file: docs/limitations.md
+status: draft

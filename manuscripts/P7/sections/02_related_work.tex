@@ -1,0 +1,46 @@
+\section{Related work}
+\label{sec:related_work}
+
+\subsection{Decision analysis and multi-objective decision support}
+\label{subsec:rw_decision}
+
+Decision analysis provides a framework for structuring choices under uncertainty, weighting objectives, and comparing alternatives~\cite{keeney1976decisions}. The framework separates the construction of a value model from the assessment of probabilities and the evaluation of alternatives. P7 borrows the principle that a decision rule should be explicit and inspectable, and applies it to the mapping from a risk score to an action tier. The cost model in Section~\ref{sec:cost_model} is a simple single-objective value model; multi-objective extensions are left to future work. The framework also emphasises that the value model should be transparent to the decision maker, which P7 supports by exposing every formula and every parameter. Verified citations for agricultural decision analysis and for the specific use of multi-objective methods in crop protection are not yet in the seed bibliography~\cite{TODO_agricultural_decision_analysis}.
+
+Decision analysis also stresses the separation of facts from values. In P7, the risk score and the cost parameters are treated as inputs, while the tier assignment is the value judgement encoded in the rule set. Making that encoding explicit is the contribution. A reviewer can inspect the rules and disagree with them without re-reading code.
+
+\subsection{Cost-benefit analysis in crop protection}
+\label{subsec:rw_cba}
+
+Cost-benefit analysis in crop protection weighs the expected loss of a disease outbreak against the cost of intervention. The standard approach requires estimates of yield loss, intervention cost, and the effectiveness of the intervention, all of which vary by crop, region, and season. P7 does not estimate any of these from field data; every value is an illustrative placeholder. The analysis is therefore a structural demonstration, not an empirical study. Verified citations for cost-benefit analysis in crop protection and for the economics of smallholder plant-health decisions are not yet in the seed bibliography~\cite{TODO_crop_protection_cost_benefit}.
+
+The distinction between a cost model and a cost estimate matters here. A cost model states the relationship between risk, loss, and action cost. A cost estimate supplies the numbers. P7 provides the model and placeholder numbers. Replacing the placeholders with field estimates would turn the model into an estimate, but the structure would remain.
+
+\subsection{Economic decision support in precision agriculture}
+\label{subsec:rw_precision}
+
+Precision-agriculture decision support systems increasingly incorporate economic thresholds to trigger interventions. Such systems require calibrated yield-loss models, localized price data, and validation against farmer outcomes. P7 provides the architectural slot for such a model but supplies illustrative parameters only. The slot is the contribution: a place where a validated model could be plugged in without changing the tier ladder or the sensitivity harness. Verified citations for economic decision support in precision agriculture are not yet in the seed bibliography~\cite{TODO_precision_agriculture_economic_dss}.
+
+The architectural slot also supports auditability. Because the cost model is a separate module with a documented interface, a reviewer can replace the parameters and re-run the sensitivity analysis without touching the rest of the pipeline. This separation is what makes the design reusable.
+
+\subsection{Sensitivity analysis and uncertainty in decision models}
+\label{subsec:rw_sensitivity}
+
+Sensitivity analysis examines how a decision model's output changes with its inputs. Tornado diagrams rank parameters by their influence on the output; Monte Carlo sampling propagates parameter uncertainty through the model. These methods are well established in decision analysis and risk assessment. P7 applies them to the illustrative cost model as a design-level transparency exercise. The application is the contribution: a reproducible harness that reports which parameter matters most and how the net benefit varies. Verified citations for tornado and Monte Carlo methods in agricultural decision models are not yet in the seed bibliography~\cite{TODO_sensitivity_analysis_agriculture}.
+
+The harness is parameterised by the config file, so a user can change the ranges and re-run. The seed makes the Monte Carlo reproducible. The tornado sorts by swing, so the ranking is visible. These properties are design choices, not empirical findings.
+
+\subsection{Gap statement}
+\label{subsec:rw_gap}
+
+Existing agricultural decision support rarely articulates the cost model, the tier thresholds, or the sensitivity of the tier assignment to parameter choices. A decision-urgency layer with explicit cost accounting, a priority-ordered tier ladder, provenance tracking for every parameter, and a reproducible sensitivity-analysis harness is missing. P7 fills that gap. The contribution is complementary to the companion papers: it consumes their outputs (RiskAssessment, EscalationDecision) and produces an UrgencyDecision that downstream layers (advisory, federation) consume.
+
+The seed bibliography for this paper contains one verified source on decision analysis plus the companion-paper placeholders. Additional citations for agricultural economics, cost-benefit analysis, precision-agriculture decision support, and sensitivity analysis are left as placeholders, because verified sources for those specific topics are not in the seed list.
+
+\subsection{Comparison dimensions}
+\label{subsec:rw_compare}
+
+A comparison between the illustrative cost model and a field-validated economic model is not attempted, because no field-validated model is available. The paper therefore positions the layer as a design contribution and leaves a comparison study to future work. No accuracy, precision, recall, or F1 is claimed. The comparison would require a common metric that neither provides; the paper therefore avoids claiming superiority.
+
+The paper also avoids comparing the tier ladder to a machine-learning classifier. A classifier would need training data and a loss function. P7 uses rules, not learning, and the rules are inspectable. This is a different trade-off, not a better one.
+
+Rules have their own costs. They cannot adapt to new data without editing. They can be wrong in ways a classifier would not be. The paper acknowledges this: the thresholds are placeholders and the rules are a starting point.

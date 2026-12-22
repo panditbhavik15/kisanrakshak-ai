@@ -1,0 +1,18 @@
+\begin{table}[htbp]
+\centering
+\caption{Urgency tier priority rules (illustrative thresholds).}
+\label{tab:tier_rules}
+\begin{tabular}{lll}
+\toprule
+Condition & Tier & Reason \\
+\midrule
+escalation\_decision.escalate is True & Escalate & uncertainty\_escalation \\
+risk\_score $\geq$ treat threshold (0.75) & Treat-now & risk\_above\_treat\_threshold \\
+net\_benefit\_of\_action $> 0$ & Scout & positive\_net\_benefit\_but\_below\_treat\_threshold \\
+risk\_score $\geq$ monitor threshold (0.30) & Monitor & risk\_between\_monitor\_and\_scout \\
+otherwise & Monitor & risk\_below\_monitor\_threshold \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+Source: economics/urgency.py; illustrative, synthetic data.
+\end{table}

@@ -1,0 +1,74 @@
+\section{Sensitivity analysis}
+\label{sec:sensitivity_analysis}
+
+This section presents the sensitivity analysis. Figure~\ref{fig:tornado} shows the tornado diagram. Figure~\ref{fig:monte_carlo} shows the Monte Carlo band. Table~\ref{tab:tornado} lists the tornado sweep. Table~\ref{tab:monte_carlo} lists the Monte Carlo summary.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.8\textwidth]{figures/fig6_tornado.png}
+\caption{Tornado diagram (illustrative parameter set).}
+\label{fig:tornado}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.8\textwidth]{figures/fig7_monte_carlo.png}
+\caption{Monte Carlo uncertainty band (synthetic trials; illustrative parameters).}
+\label{fig:monte_carlo}
+\end{figure}
+
+\input{tables/table4_tornado}
+\input{tables/table5_monte_carlo}
+
+\subsection{Why sensitivity analysis}
+\label{subsec:sa_why}
+
+A decision model with illustrative parameters is only defensible if it is transparent about parameter sensitivity. The tornado and Monte Carlo analyses show how the net benefit changes when parameters move within their illustrative ranges. They do not validate the parameters or the decision outcomes. Transparency is the goal, not accuracy.
+
+A transparent model can be challenged. A reviewer can change a parameter and see the effect. This is the point of exposing the ranges and the seed. The analysis is a tool for disagreement, not a proof.
+
+The sensitivity analysis is also the place where a reviewer can disagree. If a reviewer thinks a range is too narrow, they can widen it and re-run. The harness makes that easy.
+
+\subsection{Tornado analysis}
+\label{subsec:sa_tornado}
+
+The tornado analysis perturbs one parameter at a time between its low and high range, holding the others at their base values, and records the net benefit at each extreme. The swing (absolute difference) ranks the parameters by influence. On the illustrative parameter set at base\_risk 0.6, the expected loss fraction has the largest swing (6300.00 INR), followed by crop value (2880.00 INR) and treatment cost (2000.00 INR). This ordering is a property of the illustrative ranges, not a claim about real farms.
+
+The tornado is one-at-a-time, so it ignores interactions. The Monte Carlo covers interactions. Together they give a fuller picture than either alone.
+
+\subsection{Monte Carlo}
+\label{subsec:sa_mc}
+
+The Monte Carlo analysis samples all three parameters uniformly within their ranges for 1000 trials with seed 42, and reports the mean, p05, p50, p95, and fraction of trials with positive net benefit. Across 1000 synthetic trials with seed 42 at base\_risk 0.6, the mean net benefit is 3368.15 INR, p05 is 202.85 INR, p50 is 3220.49 INR, p95 is 7140.89 INR, and the fraction positive is 0.965. At base\_risk 0.4 the fraction positive is 0.807; at 0.8 it is 0.998. These are synthetic-trial summaries on the illustrative parameter set.
+
+The fraction positive is the share of trials in which action pays. It rises with risk score, as expected, because higher risk means larger expected loss. The spread (p95 minus p05) shows how much the net benefit varies, which is the uncertainty the analysis captures.
+
+\subsection{Break-even curve}
+\label{subsec:sa_be}
+
+Figure~\ref{fig:break_even} shows the net benefit as a function of risk score. The break-even point is the risk at which the net benefit crosses zero. Under the illustrative parameters the break-even risk score is 0.25: below it, action does not pay; above it, action pays. The curve is linear in risk score because the expected loss scales linearly with risk. The break-even value is a property of the illustrative parameter set.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.8\textwidth]{figures/fig5_break_even.png}
+\caption{Break-even curve: net benefit versus risk score (illustrative, synthetic).}
+\label{fig:break_even}
+\end{figure}
+
+The break-even curve is the most interpretable output: a single risk threshold. But it is also the most misleading if read as a recommendation, because the threshold depends on the illustrative parameters.
+
+\subsection{What these analyses do and do not show}
+\label{subsec:sa_limits}
+
+The tornado and Monte Carlo analyses characterize the model's behavior on the illustrative parameter set. They show which parameters matter most and how the net benefit varies. They do not show that the parameters are correct, that the tier ladder is robust, or that the recommendation is economically optimal. The ranges are illustrative and the seed produces a specific sample, not a true distributional claim.
+
+The tornado and Monte Carlo analyses characterize the model's behavior on the illustrative parameter set; they do not validate the parameters or the decision outcomes.
+
+\subsection{Reading the sensitivity results}
+\label{subsec:sa_reading}
+
+The tornado ranks parameters by swing. The top parameter is the one a deployment should measure first. In the illustrative set, the expected loss fraction dominates. If that fraction is wrong, the tier assignment changes. This is a design insight, not a finding about crops.
+
+The Monte Carlo shows the spread. A wide spread means the net benefit is uncertain. A narrow spread means it is stable. The spread here is wide, which is expected given the ranges. A deployment with tighter ranges would show less spread.
+
+The break-even curve is the most actionable output. It says: action pays above risk 0.25. But that number is illustrative. A deployment must recompute it with its own parameters. The curve's shape (linear) is the structural claim; the crossing point is the parameter claim.
