@@ -9,6 +9,7 @@ Figure~\ref{fig:escalation_workflow} shows the escalation workflow from \texttt{
 
 \begin{figure}[htbp]
 \centering
+\setcounter{figure}{2}
 \fbox{\parbox{0.9\textwidth}{\centering [FIGURE PLACEHOLDER: escalation and expert-validation workflow --- Mermaid diagram in \texttt{docs/architecture/uncertainty.md} --- needs rendering to PDF/PNG before submission]}}
 \caption{Escalation and expert-validation workflow. The design chain runs from \texttt{RiskAssessment} through temperature calibration, the escalation gate, the review budget, and the audit log to the expert review queue, as specified in \texttt{docs/architecture/uncertainty.md}. The diagram is a design-level figure and has not yet been rendered to an image file.}
 \label{fig:escalation_workflow}
@@ -16,6 +17,7 @@ Figure~\ref{fig:escalation_workflow} shows the escalation workflow from \texttt{
 
 \begin{figure}[htbp]
 \centering
+\setcounter{figure}{3}
 \includegraphics[width=0.82\textwidth]{figures/fig4_escalation_rate_vs_threshold.png}
 \caption{Escalation rate against threshold for two synthetic Phase 3 scenarios. The figure is illustrative, synthetic data from \texttt{eval/outputs/phase3/figures/escalation\_rate\_vs\_threshold.png} and is generated from \texttt{eval/outputs/phase3/sweeps/threshold\_sweep.csv}. It shows that the calibration and gate chain responds to the configured threshold in simulation; it is not a field result.}
 \label{fig:escalation_rate}
