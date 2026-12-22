@@ -1,0 +1,2 @@
+Parameter provenance check: 13 parameters in params_provenance.yaml, all in Table 2.
+provenance check PASS (python -m economics.provenance). PASS.

@@ -1,0 +1,2 @@
+Recommendation grep: all uses are technical "urgency tier" or qualified "design-level".
+No "our system recommends" found. PASS.

@@ -130,6 +130,7 @@ See docs/limitations.md. Summary: no hardware, no field validation, synthetic ca
 ## Manuscripts
 
 - Paper P4: `manuscripts/P4/main.tex` (compiled PDF at `manuscripts/P4/main.pdf`).
+- Paper P7: `manuscripts/P7/main.tex` (compiled PDF at `manuscripts/P7/main.pdf`).
 
 ## Paper → code traceability
 

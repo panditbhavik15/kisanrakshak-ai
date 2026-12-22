@@ -1,0 +1,2 @@
+Parameter provenance: 13 parameters in economics/params_provenance.yaml, all tagged ILLUSTRATIVE.
+All 13 appear in Table 2. Count of ILLUSTRATIVE tags: 13. PASS.

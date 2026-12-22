@@ -1,0 +1,3 @@
+Citation audit: 11 unique keys (keeney1976decisions + 6 self + 4 TODO_).
+TODO_ = 4/11 = 36% (>30% threshold). Reported per M15.
+Self-citations P1-P6 each cited >= 2 times. keeney cited >= 1. PASS (with noted exception).

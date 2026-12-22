@@ -1,0 +1,2 @@
+Placeholder register exists at manuscripts/P7/notes/placeholder_register.md.
+Lists self-citations, TODO citations, back-matter TODOs, ILLUSTRATIVE parameters. PASS.

@@ -1,0 +1,3 @@
+Figures: 8 (fig1-8), all exist on disk with caption and label.
+Tables: 5 (table1-5), all exist as .tex with caption and label.
+Figures 1-2 newly rendered; 3-8 real captures (checksum match). PASS.

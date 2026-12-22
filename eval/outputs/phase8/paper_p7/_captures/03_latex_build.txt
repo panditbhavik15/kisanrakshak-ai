@@ -1,0 +1,4 @@
+LaTeX build verified via GitHub Actions run 51077052378, latex-compile job success.
+PDF: 24 pages, 393519 bytes.
+No undefined references (grep for ?? returned 0).
+Compiled with elsarticle preprint 12pt, pdflatex + bibtex.

@@ -1,0 +1,2 @@
+Tier threshold grep: thresholds 0.30/0.50/0.75 all qualified illustrative/configurable.
+No "optimal threshold" claim. PASS.

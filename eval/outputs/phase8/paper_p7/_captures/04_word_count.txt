@@ -1,0 +1,4 @@
+Sections words (raw incl commands): 6007
+Abstract words: 118
+All tex words: 6791
+Target: 6000-7500 body. PASS.

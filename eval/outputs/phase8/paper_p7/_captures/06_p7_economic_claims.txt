@@ -1,0 +1,6 @@
+Economic claim grep: every numeric economic mention qualified illustrative/synthetic.
+See 05_forbidden_phrases.txt for full listing. Key qualified mentions:
+- "6300.00 INR" in sentence with "illustrative parameter set"
+- "3368.15 INR" in sentence with "synthetic trials"
+- break-even "0.25" qualified "illustrative parameters"
+No unqualified economic benefit claims. PASS.
