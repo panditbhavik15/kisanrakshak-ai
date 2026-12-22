@@ -1,0 +1,16 @@
+CI run 51046755282, job 157608370350, commit 040f39a
+pdfTeX 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian)
+BibTeX 0.99d (TeX Live 2025/Debian)
+Latexmk 4.87
+elsarticle.cls /usr/share/texlive/texmf-dist/tex/latex/elsarticle/elsarticle.cls
+
+Final pass:
+1936:2026-12-22T11:34:15.9672487Z Latexmk: All targets (main.pdf) are up-to-date
+
+Undefined citations (intentional TODO placeholders only):
+2026-12-22T11:34:15.9668262Z   Citation `TODO_agricultural_explainability' on page 3 undefined on input line 6
+2026-12-22T11:34:15.9669394Z   Citation `TODO_agricultural_causal_inference' on page 3 undefined on input line 10
+2026-12-22T11:34:15.9670562Z   Citation `TODO_agricultural_digital_twins' on page 3 undefined on input line 14
+2026-12-22T11:34:15.9671701Z   Citation `TODO_expert_systems_crop_protection' on page 3 undefined on input line 18
+
+Errors: 0
