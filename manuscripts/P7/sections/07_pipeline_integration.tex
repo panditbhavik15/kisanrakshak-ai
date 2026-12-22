@@ -34,7 +34,7 @@ The override is the only branch that ignores the cost model. Every other branch 
 \subsection{Outputs to downstream layers}
 \label{subsec:pi_outputs}
 
-The UrgencyDecision is consumed by two downstream layers. The advisory layer~\cite{pandit_p6_preprint_pending} turns it into a farmer-facing advisory response. The federation layer~\cite{pandit_p4_preprint_pending} aggregates urgency tiers across clients into regional surveillance statistics. The economics layer does not know about either consumer.
+The UrgencyDecision is consumed by two downstream layers. The advisory layer~\cite{pandit_p6_preprint_pending} turns it into a farmer-facing advisory response. The federation layer~\cite{pandit_p4_preprint_pending} aggregates urgency tiers across clients into regional surveillance statistics. The economics layer does not know about either consumer. The overall architecture is described in~\cite{pandit_p1_preprint_pending}.
 
 This ignorance is by design. The economics layer produces one decision per assessment. What happens to that decision downstream is not its concern. This keeps the layer small and testable.
 
