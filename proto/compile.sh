@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
 set -euo pipefail
-for d in "/c/Users/Bhavik/AppData/Local/Microsoft/WinGet/Packages/Google.Protobuf_Microsoft.Winget.Source_8wekyb3d8bbwe/bin" "/usr/local/bin" "/usr/bin"; do
-  if [ -x "$d/protoc" ] || [ -x "$d/protoc.exe" ]; then export PATH="$d:$PATH"; fi
-done
+if ! command -v protoc >/dev/null 2>&1; then
+  echo "protoc is required to compile proto/." >&2
+  exit 1
+fi
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 OUT="$ROOT/build/generated"
 mkdir -p "$OUT"

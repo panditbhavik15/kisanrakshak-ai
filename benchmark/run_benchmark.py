@@ -9,7 +9,6 @@ from federated.partitioning import partition_scenario
 from federated.client import FederatedClient
 from federated.server import FederatedServer
 from federated import messages
-import subprocess
 
 STAGES = ["fusion", "uncertainty", "twin", "economics", "client_aggregation", "server_aggregation", "proto_serialize", "proto_deserialize"]
 
@@ -20,8 +19,6 @@ def main():
     parser.add_argument("--out", default="eval/outputs/phase7/benchmark/")
     args = parser.parse_args()
     os.makedirs(args.out, exist_ok=True)
-    # run proto compile
-    subprocess.run(["bash", "proto/compile.sh"], check=True)
 
     # load a phase5 scenario (use typical)
     scn = "sim/scenarios/p5_full_pipeline_typical.yaml"
@@ -70,9 +67,7 @@ def main():
         json.dump({"NOTE": "illustrative, synthetic", "metadata": {"rounds": 5}, "rows": stage_rows}, f, indent=2)
 
     # proto payload bytes
-    import pickle
     cs_bytes = len(messages.to_proto(cstats[0]).SerializeToString())
-    cu = messages.to_proto(cstats[0])  # reuse
     # ClientUpdate not defined separately; use ClientStatistics size as proxy
     with open(os.path.join(args.out, "proto_payload_bytes.txt"), "w", encoding="utf-8") as f:
         f.write(f"ClientStatistics: {cs_bytes} bytes\n")

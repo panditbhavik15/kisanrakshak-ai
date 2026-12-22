@@ -156,9 +156,6 @@ def test_fedavg_deterministic():
 
 
 def test_proto_roundtrip_clientstats():
-    # compile proto
-    import subprocess, sys
-    subprocess.run(["bash", "proto/compile.sh"], check=True, env={**os.environ, "PATH": "/c/Users/Bhavik/AppData/Local/Microsoft/WinGet/Packages/Google.Protobuf_Microsoft.Winget.Source_8wekyb3d8bbwe/bin:" + os.environ.get("PATH","")})
     stats = {"schema_version": "1.0.0", "client_id": "c0", "round_id": "1", "urgency_counts": [{"tier": "Scout", "count": 5}], "escalation_count": 1, "total_decisions": 5, "dp_epsilon": 1.0, "dp_noise_applied": True}
     proto = messages.to_proto(stats)
     d = messages.from_proto(proto)
@@ -167,8 +164,6 @@ def test_proto_roundtrip_clientstats():
 
 
 def test_proto_roundtrip_aggresult():
-    import subprocess
-    subprocess.run(["bash", "proto/compile.sh"], check=True, env={**os.environ, "PATH": "/c/Users/Bhavik/AppData/Local/Microsoft/WinGet/Packages/Google.Protobuf_Microsoft.Winget.Source_8wekyb3d8bbwe/bin:" + os.environ.get("PATH","")})
     agg = {"round_id": "1", "schema_version": "1.0.0", "aggregated_urgency_counts": [{"tier": "Scout", "count": 5}], "aggregated_escalation_count": 1, "aggregated_total_decisions": 5, "clients_participated": 2, "clients_skipped": 1}
     res = messages.to_proto({"aggregated": agg, "timestamp_unix": 123})
     d = messages.from_proto(res)
@@ -212,6 +207,34 @@ def test_determinism_full():
     agg2 = server.run_round(1, [dict(s) for s in stats])
     b = json.dumps(agg2, sort_keys=True)
     assert a == b
+
+
+def test_proto_compile_when_protoc_available():
+    import shutil
+    import subprocess
+
+    if shutil.which("protoc") is None:
+        pytest.skip("protoc not installed")
+    subprocess.run(["bash", "proto/compile.sh"], check=True)
+    assert os.path.exists("build/generated/kisanrakshak/federated/v1/federation_pb2.py")
+
+
+def test_pure_python_fallback_roundtrip(monkeypatch):
+    monkeypatch.setattr(messages, "_PB", messages)
+    stats = {
+        "schema_version": "1.0.0",
+        "client_id": "c0",
+        "round_id": "1",
+        "urgency_counts": [{"tier": "Scout", "count": 5}],
+        "escalation_count": 1,
+        "total_decisions": 5,
+        "dp_epsilon": 1.0,
+        "dp_noise_applied": True,
+    }
+    proto = messages.to_proto(stats)
+    data = messages.from_proto(proto)
+    assert data["client_id"] == "c0"
+    assert data["total_decisions"] == 5
 
 
 def test_invalid_config():

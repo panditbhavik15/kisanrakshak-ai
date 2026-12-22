@@ -80,7 +80,6 @@ jobs:
         with:
           python-version: "3.11"
       - run: pip install -r requirements.txt
-      - run: apt-get update && apt-get install -y protobuf-compiler
       - run: |
           python -m sim.p7_runner --scenario p7_typical --out eval/outputs/phase7/p7_typical
           python -m sim.p7_runner --scenario p7_failure_heavy --out eval/outputs/phase7/p7_failure_heavy
