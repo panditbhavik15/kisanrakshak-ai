@@ -1,0 +1,71 @@
+working_title: "KisanRakshak AI: an open decision-support architecture for multi-factor crop disease and pest risk with calibrated expert escalation"
+claim: >
+  KisanRakshak AI specifies a multi-factor crop disease and pest decision-support
+  architecture that joins leaf and pest-trap observations with weather, crop
+  stage, location, and historical outbreak context; routes low-confidence cases
+  through a calibrated escalation gate with a bounded expert-review budget and an
+  audit log; explains risk through a rule-based digital twin; maps risk to an
+  urgency tier with an inspectable economic model; and delivers template-grounded,
+  role-aware, multilingual advisory scaffolding. The architecture is implemented
+  as an open research artifact with deterministic simulation runners, and all
+  quantitative outputs are illustrative and synthetic; no field validation is
+  claimed.
+code_directories:
+  - schemas
+  - utils
+  - fusion
+  - uncertainty
+  - twin
+  - economics
+  - advisory
+  - federated
+  - proto
+  - sim
+  - benchmark
+  - eval
+  - src
+  - scripts
+  - docs
+primary_figures:
+  - docs/architecture/overview.md
+  - docs/architecture/data_flow.md
+  - docs/architecture/uncertainty.md
+  - eval/outputs/phase3/figures/escalation_rate_vs_threshold.png
+  - eval/outputs/phase4/figures/twin_pressure_timeline.png
+  - eval/outputs/phase5/_features/f1_tier_ladder.png
+  - eval/outputs/phase6/_features/f6_docker_reproduce.png
+  - eval/outputs/phase7/figures/epsilon_sweep.png
+primary_tables:
+  - docs/data_sources.md
+  - docs/architecture/fusion.md
+  - docs/architecture/uncertainty.md
+  - docs/architecture/twin.md
+  - docs/architecture/economics.md
+  - docs/architecture/advisory.md
+  - eval/outputs/phase7/p7_typical/rounds.csv
+  - eval/outputs/phase6/advisory_eval/gold_eval_results.csv
+reproduction_commands:
+  - "python -m utils.schema_validator"
+  - "python -m pytest -q"
+  - "python -m sim.runner --scenario early_blight_onset --out eval/outputs/phase2/early_blight_onset"
+  - "python -m sim.p3_runner --scenario high_uncertainty_stream --out eval/outputs/phase3/high_uncertainty_stream"
+  - "python -m sim.p4_runner --scenario twin_onset_extended --out eval/outputs/phase4/twin_onset_extended"
+  - "python -m sim.p5_runner --scenario p5_full_pipeline_typical --out eval/outputs/phase5/p5_full_pipeline_typical"
+  - "python -m advisory.eval.run_eval --gold advisory/eval/gold_set.yaml --out eval/outputs/phase6/advisory_eval"
+  - "python -m sim.p7_runner --scenario p7_typical --out eval/outputs/phase7/p7_typical"
+  - "python -m benchmark.run_benchmark --scenario p7_typical --out eval/outputs/phase7/benchmark"
+  - "bash analysis/run_all.sh"
+test_files:
+  - tests/test_schemas.py
+  - tests/test_fusion.py
+  - tests/test_uncertainty.py
+  - tests/test_twin.py
+  - tests/test_economics.py
+  - tests/test_advisory.py
+  - tests/test_federated.py
+  - tests/test_sim_p3.py
+  - tests/test_sim_p4.py
+  - tests/test_sim_p5.py
+  - tests/test_sim_p7.py
+  - tests/test_benchmark.py
+limitations_file: docs/limitations.md

@@ -85,3 +85,56 @@ jobs:
           python -m sim.p7_runner --scenario p7_failure_heavy --out eval/outputs/phase7/p7_failure_heavy
           python -m benchmark.run_benchmark --scenario p7_typical --out eval/outputs/phase7/benchmark
           python eval/p7_sweeps.py
+
+  latex-compile:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install TeX Live
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            latexmk \
+            texlive-bibtex-extra \
+            texlive-fonts-recommended \
+            texlive-latex-base \
+            texlive-latex-extra \
+            texlive-latex-recommended \
+            texlive-publishers
+      - name: Verify LaTeX toolchain and elsarticle
+        run: |
+          pdflatex --version | head -n 1
+          bibtex --version | head -n 1
+          latexmk --version | head -n 1
+          kpsewhich elsarticle.cls
+      - name: Compile manuscript
+        run: |
+          set -euo pipefail
+          if [ -f manuscripts/P1/main.tex ]; then
+            cd manuscripts/P1
+            latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex
+            cp main.pdf "$RUNNER_TEMP/paper-p1.pdf"
+          else
+            workdir="$RUNNER_TEMP/latex-check"
+            mkdir -p "$workdir"
+            cat > "$workdir/toolchain_check.tex" <<'EOF'
+          \documentclass[preprint,12pt]{elsarticle}
+          \journal{Smart Agricultural Technology}
+          \begin{document}
+          \begin{frontmatter}
+          \title{LaTeX toolchain check}
+          \begin{abstract}
+          This document checks that pdflatex, bibtex, latexmk, and elsarticle work.
+          \end{abstract}
+          \end{frontmatter}
+          Hello.
+          \end{document}
+          EOF
+            cd "$workdir"
+            latexmk -pdf -interaction=nonstopmode -halt-on-error toolchain_check.tex
+            cp toolchain_check.pdf "$RUNNER_TEMP/paper-p1.pdf"
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: paper-p1-pdf
+          path: ${{ runner.temp }}/paper-p1.pdf
