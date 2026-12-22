@@ -4,6 +4,7 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
+  workflow_dispatch:
 jobs:
   lint:
     runs-on: ubuntu-latest
@@ -111,10 +112,10 @@ jobs:
       - name: Compile manuscript
         run: |
           set -euo pipefail
-          if [ -f manuscripts/P4/main.tex ]; then
-            cd manuscripts/P4
+          if [ -f manuscripts/P7/main.tex ]; then
+            cd manuscripts/P7
             latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex
-            cp main.pdf "$RUNNER_TEMP/paper-p4.pdf"
+            cp main.pdf "$RUNNER_TEMP/paper-p7.pdf"
           else
             workdir="$RUNNER_TEMP/latex-check"
             mkdir -p "$workdir"
@@ -133,9 +134,9 @@ jobs:
           EOF
             cd "$workdir"
             latexmk -pdf -interaction=nonstopmode -halt-on-error toolchain_check.tex
-            cp toolchain_check.pdf "$RUNNER_TEMP/paper-p4.pdf"
+            cp toolchain_check.pdf "$RUNNER_TEMP/paper-p7.pdf"
           fi
       - uses: actions/upload-artifact@v4
         with:
-          name: paper-p4-pdf
-          path: ${{ runner.temp }}/paper-p4.pdf
+          name: paper-p7-pdf
+          path: ${{ runner.temp }}/paper-p7.pdf
