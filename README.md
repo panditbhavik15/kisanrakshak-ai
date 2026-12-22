@@ -142,10 +142,3 @@ This project is licensed under AGPL-3.0 (see License). Contributions welcome: fo
 ---
 
 KisanRakshak AI — design and architecture research. Detect Early. Act Smart. Save Crops.
-
-## Phase 7: Federated edge decision aggregation
-
-Repository layout now includes federated/, benchmark/, proto/, scripts/generate_publication_manifest.py.
-FedAvg in pure Python; protobuf is a spec only.
-Quickstart: `python -m sim.p7_runner --scenario p7_typical --out eval/outputs/phase7/p7_typical`; `python -m benchmark.run_benchmark --scenario p7_typical --out eval/outputs/phase7/benchmark/`.
-All federated numbers are illustrative, synthetic.
