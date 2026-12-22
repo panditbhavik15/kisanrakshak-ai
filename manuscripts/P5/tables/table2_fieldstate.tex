@@ -1,0 +1,21 @@
+\begin{table}[htbp]
+\centering
+\caption{FieldState schema. Fields marked Derived are computed by the updater; fields marked Observed come from input records. No field is imputed when a record is missing.}
+\label{tab:fieldstate}
+\begin{tabular}{llll}
+\toprule
+Field & Type & Source & Status \\
+\midrule
+field\_id & str & observed record & Observed \\
+crop & str & observed or crop-stage record & Observed \\
+crop\_stage & str & observed or crop-stage record & Observed \\
+geo & dict & observed record & Observed \\
+weather\_window & list & weather records, last $N$ & Observed \\
+disease\_pressure & float & updater (decay plus rule weights) & Derived, illustrative \\
+soil\_proxy & any & observed record & Observed, optional \\
+last\_updated & str & updater timestamp & Derived \\
+source & literal & record provenance & Metadata \\
+\bottomrule
+\end{tabular}
+\par\smallskip\footnotesize Source: \texttt{twin/state.py}; illustrative, synthetic data.
+\end{table}

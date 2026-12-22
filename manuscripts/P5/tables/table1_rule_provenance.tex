@@ -1,0 +1,22 @@
+\begin{table}[htbp]
+\centering
+\caption{Rule provenance for the causal-rule graph. Each row is one rule in \texttt{twin/rules.yaml}. The weight and confidence are illustrative design parameters, not fitted values. Two rules carry a literature citation; the remaining eight are marked as illustrative placeholders pending citation.}
+\label{tab:rule_provenance}
+\begin{tabular}{llllr}
+\toprule
+Rule ID & Antecedents & Consequent & Weight & Citation \\
+\midrule
+R1 & high\_humidity, leaf\_wetness, susceptible\_stage & high\_blight\_pressure & 0.60 & Agrios 2005 \\
+R2 & high\_humidity, warm\_temp & high\_rust\_pressure & 0.40 & illustrative placeholder \\
+R3 & high\_humidity, susceptible\_stage & high\_blight\_pressure & 0.30 & illustrative placeholder \\
+R4 & warm\_temp, leaf\_wetness & high\_rust\_pressure & 0.35 & illustrative placeholder \\
+R5 & high\_humidity & high\_blight\_pressure & 0.20 & illustrative placeholder \\
+R6 & leaf\_wetness, susceptible\_stage & high\_blight\_pressure & 0.45 & Agrios 2005 \\
+R7 & warm\_temp, susceptible\_stage & high\_rust\_pressure & 0.25 & illustrative placeholder \\
+R8 & high\_humidity, warm\_temp, susceptible\_stage & high\_blight\_pressure & 0.50 & illustrative placeholder \\
+R9 & high\_humidity, leaf\_wetness & high\_blight\_pressure & 0.40 & illustrative placeholder \\
+R10 & warm\_temp & high\_rust\_pressure & 0.15 & illustrative placeholder \\
+\bottomrule
+\end{tabular}
+\par\smallskip\footnotesize Source: \texttt{twin/rules.yaml}; illustrative, synthetic data.
+\end{table}

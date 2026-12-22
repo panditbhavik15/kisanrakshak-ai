@@ -1,0 +1,17 @@
+\begin{table}[htbp]
+\centering
+\caption{ExplanationRecord schema and one example from the synthetic capture. The example is illustrative.}
+\label{tab:explanation_record}
+\begin{tabular}{lll}
+\toprule
+Field & Type & Example \\
+\midrule
+assessment\_id & str & 2774e725ab644be78cd9b77ac3ec9af5 \\
+top\_factors & list & [\{condition: warm\_temp, effect: high\_rust\_pressure, weight: 0.15, source: illustrative placeholder\}] \\
+narrative & str & Field field-1 shows high\_rust\_pressure driven by warm\_temp. Risk score is 0.47. Expert review may be needed. \\
+narrative\_template\_id & str & T1 \\
+source\_note & str & illustrative, synthetic \\
+\bottomrule
+\end{tabular}
+\par\smallskip\footnotesize Source: \texttt{twin/explainer.py} and \texttt{eval/outputs/phase4/twin\_onset\_extended/explanations.json}; illustrative, synthetic data.
+\end{table}

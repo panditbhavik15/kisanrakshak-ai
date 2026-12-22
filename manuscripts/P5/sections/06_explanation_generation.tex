@@ -1,0 +1,48 @@
+\section{Explanation generation}
+\label{sec:explanation_generation}
+
+\subsection{Input}
+
+The explainer takes a FieldState and a RiskAssessment. The assessment identifier and risk score are read from the assessment. The FieldState supplies the active conditions. No other input is used, so the explanation is fully determined by these two objects.
+
+\subsection{Rule evaluation}
+
+The explainer calls the same active-condition logic as the updater, then iterates over all rules in the graph. A rule is included when all of its conditions hold. Each included rule becomes a factor with its condition string, effect, weight, and source. The result is one factor per matched rule, with no deduplication.
+
+\subsection{Ranking}
+
+Factors are sorted by weight in descending order. Ties are broken by the order of rules in \texttt{twin/rules.yaml}, which is stable. The top five factors are kept. The ranking is deterministic.
+
+\subsection{Narrative generation}
+
+The narrative is a short template. When at least one rule matches, it states the field, the top effect, the driving conditions, the risk score, and that expert review may be needed. When no rule matches, it states that no causal rule matched the current state, gives the risk score, and says to continue monitoring. The narrative cites no external source beyond the rule identifiers in the factor list. No language model is used.
+
+The design rationale for rule-based narratives follows two lines in the literature. Rudin argues for interpretable-by-design models over post-hoc explanation of black boxes \cite{rudin2019stop}. Post-hoc attribution methods such as LIME produce feature weights \cite{ribeiro2016why}; those weights are not directly actionable for a farmer. Rule-based explanations, by contrast, name conditions and cite rules, so a domain expert can inspect them.
+
+\subsection{Template choice}
+
+The narrative uses a fixed template. This keeps the output reproducible and avoids dependence on an external language model. The template names the field, the top effect, the driving conditions, and the risk score. It also states that expert review may be needed. The wording is deliberately cautious: it does not say the model is correct, and it does not claim the explanation is complete.
+
+\subsection{Factor provenance in the output}
+
+Each factor carries its source string. In the current rule set, two factors cite Agrios 2005 and the rest cite an illustrative placeholder. The output therefore exposes the weakness of the rule set directly to the reader. A factor with a placeholder citation is not hidden behind a score.
+
+\subsection{Risk score in the narrative}
+
+The risk score is included in the narrative as context. It is not explained by the rules; the rules explain the drivers, not the score. The score comes from the fusion and calibration layers described in \cite{pandit_p2_preprint_pending} and \cite{pandit_p3_preprint_pending}. The explanation layer does not recompute or adjust it.
+
+\subsection{Top factors and truncation}
+
+The explainer keeps the top five factors by weight. With ten rules, truncation rarely removes a matched rule in the current scenarios, but it bounds the narrative length. The full factor list is available in the ExplanationRecord before truncation in future versions; the current implementation truncates before storing.
+
+\subsection{Empty-match handling}
+
+The empty-match case is handled explicitly, not silently. The narrative says that no causal rule matched, and the top-factors list contains a single entry with effect \texttt{no\_matching\_rules} and weight zero. This prevents the system from presenting an empty result as if it were an explanation.
+
+\subsection{ExplanationRecord schema}
+
+The output is an ExplanationRecord, summarised in Table~\ref{tab:explanation_record}. It carries the assessment identifier, the ranked factors, the narrative, a template identifier, and a source note. The source note is always ``illustrative, synthetic''.
+
+Explanation quality is not evaluated against farmer or expert ratings in this study. Whether the narrative corresponds to what a farmer considers an explanation is not tested. This is stated as future work in Section~\ref{sec:limitations}.
+
+\input{tables/table3_explanation}

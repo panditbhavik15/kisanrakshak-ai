@@ -1,0 +1,16 @@
+\section{Threats to validity}
+\label{sec:threats_to_validity}
+
+\paragraph{Internal validity.} The rules were hand-curated from extension literature. Their interaction with the field state, such as the decay of disease pressure and the thresholding of weather variables, is design-defined rather than empirically fit. The ablation results in Table~\ref{tab:rule_ablation} describe the design, not a measured effect.
+
+\paragraph{External validity.} There is no field trial, no expert validation of the rules, and no farmer evaluation of the explanations. The scenarios are synthetic. The results do not generalise to real fields, crops, or diseases beyond the illustrative scope.
+
+\paragraph{Construct validity.} ``Explanation'' here means a rule-based factor ranking with a template narrative. Whether that corresponds to what a farmer or extension worker considers an explanation is not tested. The causal-rule graph is a design artifact, not a causal model, so its outputs are not causal estimates.
+
+\paragraph{Conclusion validity.} No statistical inference is performed. There is no comparison against post-hoc attribution methods, and no claim that the rule-based approach is better or worse than alternatives. The observations in Section~\ref{sec:simulation_evaluation} are descriptive.
+
+\paragraph{Threat: rule coverage.} The graph covers four condition types. Real crop disease depends on many more factors, including cultivar, management history, and soil. The absence of these factors is a construct limitation, not a temporary gap.
+
+\paragraph{Threat: template narrative.} The narrative is fixed. It may not match how a farmer phrases a question or an explanation. This is a usability threat that a user study would address.
+
+\paragraph{Threat: placeholder citations.} Eight of ten rules carry placeholder citations. A reader cannot verify them. This is the most serious threat to the credibility of the explanation layer and is flagged as high priority.

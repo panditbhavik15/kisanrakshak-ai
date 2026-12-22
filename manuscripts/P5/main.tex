@@ -1,0 +1,59 @@
+\documentclass[preprint,12pt]{elsarticle}
+
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{amsmath}
+\usepackage{url}
+
+\journal{Computers and Electronics in Agriculture}
+
+% Figures 1, 6, and 7 are rendered by manuscripts/P5/figures/render_figures.py
+% using matplotlib. Figures 2-5 are copies of Phase 4 capture figures.
+
+\begin{document}
+
+\begin{frontmatter}
+
+\title{KisanRakshak AI: a rule-based digital twin and causal explainability layer for crop disease and pest decision support}
+
+\author{Author Name}
+% TODO: author metadata
+\affiliation{organization={Institution Name}, city={City}, country={Country}}
+% TODO: affiliation
+
+\begin{abstract}
+This paper presents the digital-twin and explainability component of KisanRakshak AI, an open decision-support architecture for crop disease and pest risk. The component turns a risk assessment into a ranked set of contributing factors with citations. It does so with a rule-based causal graph whose rules are derived from extension literature, and with a lightweight derived field state that is updated deterministically from the records the system already ingests. The twin is not a physics-based simulation, and no sensor fusion or continuous monitoring beyond the input data is performed. The paper does not perform causal inference in the sense of Pearl; the graph is a design artifact that makes risk drivers inspectable. The component is implemented as a deterministic simulation harness with versioned schemas, tests, captured synthetic runs, and a reproducible build. The contribution is architectural and design-level: the rules are illustrative, the twin is derived, and no field validation, expert review of explanations, or predictive-performance claim is made.
+\end{abstract}
+
+\begin{keyword}
+crop disease \sep pest risk \sep digital twin \sep causal explainability \sep rule-based explanation \sep interpretability \sep smallholder agriculture
+\end{keyword}
+
+\end{frontmatter}
+
+\input{sections/01_introduction}
+\input{sections/02_related_work}
+\input{sections/03_problem}
+\input{sections/04_twin_design}
+\input{sections/05_causal_rule_graph}
+\input{sections/06_explanation_generation}
+\input{sections/07_rule_provenance}
+\input{sections/08_simulation_evaluation}
+\input{sections/09_threats_to_validity}
+\input{sections/10_limitations}
+\input{sections/11_conclusion}
+
+\bibliographystyle{elsarticle-num}
+\bibliography{references}
+
+\section*{Declaration of Competing Interest}
+% TODO: declaration of competing interest
+
+\section*{Data Availability Statement}
+% TODO: data availability statement
+
+\section*{CRediT authorship contribution statement}
+% TODO: CRediT statement
+
+\end{document}

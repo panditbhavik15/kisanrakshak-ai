@@ -1,0 +1,23 @@
+\section{Limitations}
+\label{sec:limitations}
+
+The following limitations apply to this paper and to the component it describes. They are drawn from the repository limitations document and are restated here for the manuscript.
+
+\begin{itemize}
+\item All inputs are synthetic or mock values. No field data is used. Consequence: no empirical field performance can be claimed.
+\item No field trial has been run. The system has not been deployed to or tested with real farms. Consequence: usability and adoption claims are unsupported.
+\item No expert validation of the rules has been performed. The rule set is illustrative and non-exhaustive.
+\item No farmer or expert evaluation of the explanations has been performed. Whether the narrative is useful or actionable is not tested.
+\item The twin is a lightweight derived state, not a physics-based simulation. It does not model crop growth, disease dynamics, or sensor error.
+\item No causal inference is performed. The graph does not estimate causal effects or adjust for confounding.
+\item No comparison against alternative explanation methods is made.
+\item No longitudinal deployment or time series of real farm outcomes exists.
+\end{itemize}
+
+The repository is a research artifact. It is not a deployed system. The twin runs on synthetic inputs and produces synthetic outputs. Any use in a real setting would require the missing pieces listed above.
+
+The narrative template is fixed. It may not suit all users or all crops. A more flexible template would require a user study that is not in the repository.
+
+A further limitation is scope. The paper covers explanation only. Detection, fusion, calibration, escalation, urgency, advisory, and federated aggregation are handled by companion papers and are not evaluated here.
+
+What would change each limitation: field-labelled data and a field trial would support performance claims; a formal expert review would support rule validity; a user study would support explanation quality; a physics-based or sensor-driven model would support a stronger twin claim; causal-inference methods on observational data would support causal claims; a benchmark harness would support comparative claims. None of these are present in the repository.

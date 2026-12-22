@@ -1,0 +1,73 @@
+\section{Causal-rule graph}
+\label{sec:causal_rule_graph}
+
+\subsection{What the causal-rule graph is}
+
+The causal-rule graph is a directed acyclic graph of rules. Each rule states that when a set of conditions holds, a named effect follows, with a weight and a citation. The graph evaluates a FieldState by checking which rules' conditions are satisfied, and returns one trace per matched rule. The graph is defined in \texttt{twin/causal\_graph.py} and the rules are stored in \texttt{twin/rules.yaml}.
+
+The graph is deterministic and inspectable: a reader can list the rules, their conditions, their consequents, and their sources. This is the property that supports auditability.
+
+\subsection{What it is not}
+
+The graph is not a learned causal model. It is not a Pearl-style causal inference engine \cite{pearl2009causality}. It does not estimate the effect of an intervention from observational data. It does not adjust for confounding. It does not apply do-calculus. A rule that fires on a field state records that the rule's conditions held; it is not evidence that those conditions cause the disease.
+
+The graph is also not a black-box predictor. It produces no risk score of its own; it consumes a FieldState and a risk assessment, and produces factors.
+
+\subsection{Rule structure}
+
+Each rule has five fields, as shown in Table~\ref{tab:rule_provenance}:
+
+\begin{itemize}
+\item \texttt{id}: a unique identifier, such as R1.
+\item \texttt{conditions}: a list of antecedent condition names.
+\item \texttt{effect}: the consequent, such as \texttt{high\_blight\_pressure}.
+\item \texttt{weight}: an illustrative contribution weight.
+\item \texttt{source}: a citation string. A rule without a non-empty source is rejected at load time.
+\end{itemize}
+
+The conditions are derived from the FieldState by the same threshold rules used in the updater: high humidity, warm temperature, leaf wetness, and susceptible crop stage.
+
+\subsection{Contribution function}
+
+When all of a rule's conditions hold, the rule contributes its weight to its effect. Weights are summed per effect and sorted in descending order. No probability is invented: weights are design parameters, and the sum is a ranking score, not a likelihood. The contribution function is monotone in antecedent satisfaction: adding a condition can only reduce the set of matched rules.
+
+\subsection{Rule evaluation in detail}
+
+Evaluation checks every rule in order. A rule matches when all of its conditions are in the active set. The active set is computed once per FieldState. Each match appends a factor with the rule's condition string, effect, weight, and source. The factor list is then sorted by weight. Because the sort is stable, rules with equal weight keep their file order. The top five are retained, but all matches are available in the factor list before truncation.
+
+\subsection{Aggregation by effect}
+
+The graph also aggregates weights by effect. This is used by the updater to compute disease pressure. Each effect receives the sum of weights of its matched rules. The aggregation is a ranking aid, not a probability. It has no normalisation and no threshold.
+
+\subsection{Inspectability}
+
+Because the rules are plain YAML, a domain expert can read them without running code. The provenance table in Section~\ref{sec:rule_provenance} reproduces the rules in the paper. A change to a rule is visible in version control. This is the main reason for choosing a rule graph over a learned model.
+
+\subsection{Rule order and top-five truncation}
+
+Rules are evaluated in file order, but the output is sorted by weight, so file order does not affect the ranking. It does affect tie-breaking and the order of factors with equal weight. The top five factors are retained for the narrative, but the full match list is available before truncation. Truncation is a presentation choice, not a filtering of evidence.
+
+\subsection{No cycles}
+
+The graph has no rule-to-rule dependencies. A rule's conditions are field-state predicates, not other rules' consequents. Therefore the graph is acyclic by construction. There is no need for a cycle check, and no rule can trigger another rule.
+
+\subsection{Reading the weights}
+
+A weight of 0.60 means that the rule contributes 0.60 to its effect when all conditions hold. It does not mean a 60 percent probability. Weights are not normalised and do not sum to one. They are used for ranking, not for calibration. A reader should treat them as design choices, not measurements.
+
+\subsection{Load-time validation}
+
+The graph validates rules when it loads. A rule missing a source raises an error. A rules file without a \texttt{rules} list raises an error. The graph does not check for cycles because the rules are simple antecedent-consequent pairs without rule-to-rule dependencies. The complete rule set is listed in Table~\ref{tab:rule_provenance}, which makes the graph auditable.
+
+\subsection{The ``no rule matched'' branch}
+
+When no rule's conditions hold, the graph returns an empty effect list. The explainer then produces a narrative stating that no causal rule matched the current state. This case is not silently ignored; it is reported as \texttt{no\_matching\_rules}. Figure~\ref{fig:explanation_flow} shows the flow from a FieldState to an ExplanationRecord, including the empty-match branch.
+
+\input{tables/table1_rule_provenance}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/fig6_explanation_generation_flow.png}
+\caption{Explanation generation flow. Design-level diagram. All values illustrative and synthetic.}
+\label{fig:explanation_flow}
+\end{figure}

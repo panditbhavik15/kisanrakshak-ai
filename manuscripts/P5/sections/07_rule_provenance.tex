@@ -1,0 +1,14 @@
+\section{Rule provenance}
+\label{sec:rule_provenance}
+
+This section makes the rules auditable. Table~\ref{tab:rule_provenance} is the complete list.
+
+Humidity-driven rules (R1, R3, R5, R8, R9) link high humidity to blight pressure, with and without leaf wetness and susceptible stage. Leaf-wetness rules (R1, R4, R6, R9) link wet foliage to blight or rust pressure. Crop-stage rules (R1, R3, R6, R7, R8) make the explanation depend on the plant's stage. Temperature rules (R2, R4, R7, R8, R10) link warm conditions to rust pressure.
+
+Two rules cite a standard plant-pathology text \cite{agrios2005plantpathology}: R1 and R6. The other eight rules are marked as illustrative placeholders pending citation. Rules without a verifiable citation are still loaded in this prototype, but they are flagged in the provenance table. A stricter policy would exclude them at load time; that policy is stated in Section~\ref{sec:causal_rule_graph} and is future work.
+
+The rules are grouped by the conditions they combine. Humidity appears in six rules, temperature in five, leaf wetness in four, and susceptible stage in five. Blight pressure is the consequent of six rules; rust pressure of four. The weights range from 0.15 to 0.60. These numbers are design choices, not estimates.
+
+The two cited rules (R1 and R6) link humidity and leaf wetness, or leaf wetness and susceptible stage, to blight pressure. The remaining rules use the same conditions in other combinations. The placeholder status of eight rules is the main weakness of the current graph, and it is reported as a high-priority item in the placeholder register.
+
+The rule set is illustrative. It is not exhaustive across crops or diseases, and it has not been validated by domain experts in a formal study. The weights are design parameters, not fitted values. The graph covers humidity, temperature, leaf wetness, and crop stage only; other drivers such as cultivar resistance or fungicide history are not represented.

@@ -1,0 +1,14 @@
+\begin{table}[htbp]
+\centering
+\caption{Simulation scenarios used to exercise the twin and explainer. Both scenarios are synthetic.}
+\label{tab:scenarios}
+\begin{tabular}{lllp{6cm}}
+\toprule
+Scenario & Timesteps & Purpose & Expected rule behavior \\
+\midrule
+twin\_onset\_extended & 20 & Rising humidity with the crop entering a susceptible stage mid-stream & At least one rule fires on every timestep; top effect is high\_blight\_pressure on 13 of 20 timesteps and high\_rust\_pressure on 7 of 20 \\
+twin\_stable & 20 & Low pressure throughout & No rule matches on all 20 timesteps; the narrative states that no causal rule matched \\
+\bottomrule
+\end{tabular}
+\par\smallskip\footnotesize Source: \texttt{eval/outputs/phase4/*/summary.txt}; illustrative, synthetic data.
+\end{table}

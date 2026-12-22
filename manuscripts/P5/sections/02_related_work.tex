@@ -1,0 +1,34 @@
+\section{Related work}
+\label{sec:related_work}
+
+\subsection{Explainability in machine learning}
+
+Post-hoc explainability methods attribute a prediction to input features after the model has produced it. Image-based plant disease detection has been studied extensively \cite{mohanty2016using,hughes2015open,too2019comparative,ferentinos2018deep,kamilaris2018deep,liakos2018machine,liu2021plant}. A widely cited example is LIME, which fits a local surrogate model around a single prediction \cite{ribeiro2016why}. Such methods are useful for inspecting black-box models, but their outputs are feature weights that are not directly actionable for a farmer. Rudin argues that, for high-stakes decisions, an interpretable model should be used instead of explaining a black box \cite{rudin2019stop}. KisanRakshak AI follows the latter position: the explanation is produced by the same rules that define the risk drivers, rather than by a post-hoc attribution step. Agricultural explainability work \cite{TODO_agricultural_explainability} is not cited here because verifiable references were not available.
+
+\subsection{Causal inference versus causal-rule explanation}
+
+Causal inference, in the sense of Pearl, estimates the effect of interventions from observational or experimental data \cite{pearl2009causality}. This paper does not perform causal inference. The contribution is a causal-rule explanation layer: a set of rules, each with antecedents and a consequent, that makes the drivers of a risk score inspectable. The rules are design artifacts derived from extension literature. They are not learned from data, and they are not validated against field outcomes. Causal-inference applications in agriculture \cite{TODO_agricultural_causal_inference} are not attempted here. The distinction matters because a rule that fires on a field state is not evidence that the rule's antecedents cause the disease.
+
+\subsection{Digital twins in agriculture}
+
+Agricultural digital twins are usually sensor-driven or physics-based: they mirror a physical field or crop through continuous sensor streams and process models. The twin in this paper is different. It is a lightweight derived state built from the records the system already ingests, such as weather observations and crop-stage records. It does not run a physics-based simulation, and it does not perform sensor fusion beyond the fusion layer described in \cite{pandit_p2_preprint_pending}. Existing agricultural digital-twin work \cite{TODO_agricultural_digital_twins} is not cited here because verifiable references were not available; this is recorded as a placeholder in the citation audit.
+
+\subsection{Rule-based decision support and expert systems}
+
+Rule-based expert systems have a long history in crop protection, where domain knowledge is encoded as if-then rules. KisanRakshak AI adopts the same spirit: rules carry a citation, and a rule without a source is rejected at load time. The rule set here is small and illustrative, not a complete expert system. Verifiable references for agricultural expert systems and for rule-based decision support in crop protection \cite{TODO_expert_systems_crop_protection} were not available during drafting and are recorded as placeholders.
+
+\subsection{Transparency and auditability}
+
+A rule-based explanation can be inspected line by line. A reader can ask which conditions held, which rules fired, and which citation supports each rule. This is harder with a neural network explanation that produces a saliency map or a feature weight. The trade-off is that rules must be written and maintained by hand, and they cover only the situations their authors anticipated. KisanRakshak AI accepts that trade-off and records it as a limitation.
+
+\subsection{Handling missing information}
+
+Agricultural records are often incomplete: a weather station may be offline, a crop-stage observation may be late, or a soil proxy may be unavailable. The twin in this paper does not impute missing values. It skips the record and leaves the state unchanged. This keeps the explanation honest, because an explanation never rests on a value that was not observed. The cost is that a missing record produces no update, which may delay the detection of a rising risk. This trade-off is part of the design and is stated in Section~\ref{sec:twin_design}.
+
+\subsection{Why not post-hoc attribution here}
+
+Post-hoc attribution methods explain a prediction after it is made. They are model-agnostic and can be applied to any classifier. Their weakness is that the explanation is not part of the model: it is a separate approximation that may not reflect the model's actual reasoning. KisanRakshak AI avoids this by making the rules part of the explanation layer itself. The cost is that the layer covers only the situations the rules describe.
+
+\subsection{Gap statement}
+
+Existing agricultural AI explains predictions either through post-hoc feature attribution, which is not causal, or through full causal-inference pipelines, which are data-hungry. A lightweight, rule-based explanation layer grounded in extension literature, built on a derived field state, and inspectable by domain experts, is missing. That is the contribution of this paper. The gap is stated as a design claim; no comparison against attribution methods is performed in this study.

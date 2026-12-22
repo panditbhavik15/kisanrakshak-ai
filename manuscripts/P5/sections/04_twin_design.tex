@@ -1,0 +1,74 @@
+\section{Twin design}
+\label{sec:twin_design}
+
+\subsection{What ``twin'' means here}
+
+The twin in this paper is a lightweight derived state. It is not a physics-based simulation, and it is not a sensor-driven digital twin. It is a view of the records the system already ingests, such as weather observations and crop-stage records. No sensor fusion, no physics-based simulation, and no continuous monitoring beyond the input data are performed. The twin exists to support explanation: it holds the field state on which the causal rules evaluate. The overall architecture is described in \cite{pandit_p1_preprint_pending}.
+
+This distinction is stated here, in Section~\ref{sec:introduction}, and in Section~\ref{sec:limitations}, because the word ``digital twin'' is often taken to imply sensor fidelity.
+
+\subsection{FieldState schema}
+
+The FieldState is defined in \texttt{twin/state.py} and is summarised in Table~\ref{tab:fieldstate}. Fields are either observed, coming from input records, or derived, computed by the updater. No field is imputed when a record is missing. The disease pressure is a derived, illustrative value in the range $[0,1]$.
+
+\subsection{FieldStateUpdater rules}
+
+The updater is defined in \texttt{twin/updater.py}. It is deterministic. For each incoming record it first decays the prior disease pressure by \texttt{pressure\_decay\_per\_step} (0.95, illustrative). Then:
+
+\begin{enumerate}
+\item If the record is a weather record, it is appended to the weather window, which keeps the last $N$ records by arrival order. Active conditions are recomputed from the latest weather record. Matched rule weights are added to the pressure, capped at 1.0. The last-updated timestamp is taken from \texttt{observed\_at}.
+\item If the record is a crop-stage record, the crop and crop stage are updated. Active conditions are recomputed, matched rule weights are added, and the pressure is capped at 1.0.
+\item If the record is empty or of an unknown type, the updater returns the unchanged state. The decay is not applied in that case.
+\end{enumerate}
+
+Active conditions are derived by thresholding the latest weather record: humidity at least 70 percent gives \texttt{high\_humidity}; temperature at least 25 degrees Celsius gives \texttt{warm\_temp}; leaf wetness greater than zero, or humidity at least 80 percent, gives \texttt{leaf\_wetness}. A crop stage of flowering or fruiting gives \texttt{susceptible\_stage}.
+
+\subsection{Missing-modality behavior}
+
+Missing or unknown records are skipped. No value is imputed. Skipped fields are not recorded in the state, which preserves the honesty of the data: an explanation never rests on a value that was not observed.
+
+\subsection{Weather window}
+
+The weather window keeps the last $N$ records. The default $N$ is 10, from \texttt{twin/config.yaml}. The window is ordered by arrival, not by timestamp. The updater appends each weather record and trims the oldest when the window is full. Only the latest record is used for condition thresholding, but the window is retained for inspection and for future rules that may use a trend.
+
+\subsection{Pressure as an illustrative proxy}
+
+The disease pressure is a number in $[0,1]$. It is not a probability of disease. It is a proxy that rises when matched rules fire and decays between observations. The decay factor is 0.95 and the ceiling is 1.0, both illustrative. The pressure is used to rank and to drive the narrative; it is not calibrated to field outcomes.
+
+\subsection{Crop stage and susceptibility}
+
+Crop stage enters the state through a crop-stage record. The updater sets \texttt{crop\_stage} and \texttt{crop}. The active-condition logic treats flowering and fruiting as susceptible stages. This is a design choice based on extension knowledge, not a fitted model. Other stages could be added without changing the updater structure.
+
+\subsection{Source and provenance}
+
+Every FieldState carries a \texttt{source} field that records whether the state is real or mock. In the current repository all states are mock. The field is part of the schema so that a future real deployment can distinguish real observations from synthetic ones without changing the data contract.
+
+\subsection{Thresholds}
+
+The condition thresholds are constants in the code: 70 percent humidity, 25 degrees Celsius, and leaf wetness greater than zero. They are illustrative. They are not validated against disease biology. Changing them changes which rules fire, and therefore changes the explanation. This sensitivity is a design parameter, not a calibrated policy.
+
+\subsection{Immutability of the prior state}
+
+The updater does not mutate its input state. It builds a new FieldState on each call. This avoids accidental shared-state bugs and makes the update function safe to call repeatedly. The weather window is copied, not referenced, so later updates cannot alter earlier snapshots.
+
+\subsection{Determinism and reproducibility}
+
+Given the same sequence of records and the same configuration, the updater produces the same FieldState. The causal graph and explainer are also deterministic. This supports reproducible runs and captured outputs.
+
+Figure~\ref{fig:twin_architecture} shows the component flow. Figure~\ref{fig:update_cycle} shows the update cycle. Table~\ref{tab:fieldstate} gives the schema.
+
+\input{tables/table2_fieldstate}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/fig1_twin_explainer_architecture.png}
+\caption{Causal-rule graph architecture. Design-level diagram. All values illustrative and synthetic.}
+\label{fig:twin_architecture}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/fig7_field_state_update_cycle.png}
+\caption{Field-state update cycle. Design-level diagram. All values illustrative and synthetic.}
+\label{fig:update_cycle}
+\end{figure}

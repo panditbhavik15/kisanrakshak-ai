@@ -1,0 +1,41 @@
+working_title: "KisanRakshak AI: a rule-based digital twin and causal explainability layer for crop disease and pest decision support"
+claim: >
+  KisanRakshak AI specifies a lightweight derived-state digital twin and a
+  rule-based explanation layer that sit downstream of the fusion and
+  escalation components: a FieldState is updated deterministically from input
+  records, a causal-rule graph derived from extension literature maps active
+  conditions to ranked contributing factors with citations, and a deterministic
+  explainer turns the matched rules into a short narrative and an
+  ExplanationRecord. The layer is implemented as an open research artifact with
+  deterministic simulation runners, and all quantitative outputs are
+  illustrative and synthetic; no causal inference, no field validation, and no
+  expert or farmer evaluation of explanations is claimed.
+code_directories:
+  - twin
+  - sim
+  - eval
+  - docs
+  - schemas
+  - utils
+primary_figures:
+  - docs/architecture/twin.md
+  - eval/outputs/phase4/figures/twin_pressure_timeline.png
+  - eval/outputs/phase4/figures/active_rule_heatmap.png
+  - eval/outputs/phase4/figures/explanation_factor_distribution.png
+  - eval/outputs/phase4/figures/rule_ablation_impact.png
+primary_tables:
+  - docs/architecture/twin.md
+  - twin/config.yaml
+  - twin/rules.yaml
+  - eval/outputs/phase4/sweeps/rule_ablation.csv
+  - eval/outputs/phase4/sweeps/pressure_timeline.csv
+reproduction_commands:
+  - "python -m utils.schema_validator"
+  - "python -m pytest -q"
+  - "python -m sim.p4_runner --scenario twin_onset_extended --out eval/outputs/phase4/twin_onset_extended"
+  - "python -m sim.p4_runner --scenario twin_stable --out eval/outputs/phase4/twin_stable"
+test_files:
+  - tests/test_twin.py
+  - tests/test_sim_p4.py
+  - tests/test_schemas.py
+limitations_file: docs/limitations.md

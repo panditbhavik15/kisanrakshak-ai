@@ -1,0 +1,12 @@
+01_introduction.tex 532
+02_related_work.tex 801
+03_problem.tex 429
+04_twin_design.tex 904
+05_causal_rule_graph.tex 900
+06_explanation_generation.tex 650
+07_rule_provenance.tex 321
+08_simulation_evaluation.tex 663
+09_threats_to_validity.tex 293
+10_limitations.tex 348
+11_conclusion.tex 203
+TOTAL 6044

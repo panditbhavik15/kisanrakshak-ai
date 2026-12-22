@@ -7,7 +7,7 @@
   },
   "rows": [
     {
-      "assessment_id": "e9b43eab6b7b4a34aa915ebd4d7044a8",
+      "assessment_id": "3087b788538740dc8a59412a5e821686",
       "risk_score": 0.5071,
       "confidence": 0.6929,
       "escalate": false,
@@ -21,7 +21,7 @@
       "top_effect": "no_matching_rules"
     },
     {
-      "assessment_id": "41ce1f552df746b48240b2528d767178",
+      "assessment_id": "9432142fa4fc40128d18d339db10ba3c",
       "risk_score": 0.5321,
       "confidence": 0.6929,
       "escalate": false,
@@ -35,7 +35,7 @@
       "top_effect": "high_rust_pressure"
     },
     {
-      "assessment_id": "0ce5c521ffb14544919ad5db3725c28f",
+      "assessment_id": "653d17ec125b4021acc8d8628dc6ee13",
       "risk_score": 0.6036,
       "confidence": 0.6929,
       "escalate": false,
@@ -49,7 +49,7 @@
       "top_effect": "high_blight_pressure"
     },
     {
-      "assessment_id": "eb0a7ecf11f94d1591b78265da8f1831",
+      "assessment_id": "96e47f71c2284616ad162d902733249c",
       "risk_score": 0.6393,
       "confidence": 0.6929,
       "escalate": false,
@@ -63,7 +63,7 @@
       "top_effect": "high_blight_pressure"
     },
     {
-      "assessment_id": "db9237c1d4114664862ec14293bfb88e",
+      "assessment_id": "6b419810ebd44e17962846c9e929a330",
       "risk_score": 0.6167,
       "confidence": 0.6333,
       "escalate": false,
@@ -77,7 +77,7 @@
       "top_effect": "high_blight_pressure"
     },
     {
-      "assessment_id": "1d8bb894d07b4d1eb88eda0b090d5d79",
+      "assessment_id": "ae9dfb36c4214fbc8711223e767c4915",
       "risk_score": 0.7179,
       "confidence": 0.6929,
       "escalate": false,
@@ -91,7 +91,7 @@
       "top_effect": "high_blight_pressure"
     },
     {
-      "assessment_id": "834e66abf7394cf1b4a2238fe20bc2ca",
+      "assessment_id": "fa796039a46a48358f51ffdc0c81bf05",
       "risk_score": 0.5464,
       "confidence": 0.6929,
       "escalate": false,
@@ -105,7 +105,7 @@
       "top_effect": "high_rust_pressure"
     },
     {
-      "assessment_id": "cda4364204114fdd8f550d72fac0faac",
+      "assessment_id": "5a7965ad7ef440d88b0c902d57bceb36",
       "risk_score": 0.6536,
       "confidence": 0.6929,
       "escalate": false,
@@ -119,7 +119,7 @@
       "top_effect": "high_blight_pressure"
     },
     {
-      "assessment_id": "9ff2c1ed3d304fc6a5874bc437e98489",
+      "assessment_id": "0b98e858b7ca407cb693876d85979b38",
       "risk_score": 0.0,
       "confidence": 0.7,
       "escalate": false,
@@ -133,7 +133,7 @@
       "top_effect": "high_blight_pressure"
     },
     {
-      "assessment_id": "2fd4f281d3e7402aa75278f4c92081ed",
+      "assessment_id": "92a37d0c58ed4df09d9ce57354aafbe5",
       "risk_score": 0.55,
       "confidence": 0.6333,
       "escalate": false,
@@ -147,7 +147,7 @@
       "top_effect": "high_blight_pressure"
     },
     {
-      "assessment_id": "0c13d26f0bfc45658d93f78dd7db23cb",
+      "assessment_id": "9c3b3c8c4dda451abba542b81112ace0",
       "risk_score": 0.7,
       "confidence": 0.6929,
       "escalate": false,
@@ -161,7 +161,7 @@
       "top_effect": "high_blight_pressure"
     },
     {
-      "assessment_id": "dadaf65520644d7ba11b3734b0a79a5b",
+      "assessment_id": "756c5648975444658b83be5119b20a8d",
       "risk_score": 0.7357,
       "confidence": 0.6929,
       "escalate": false,

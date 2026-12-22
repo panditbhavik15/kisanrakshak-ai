@@ -1,0 +1,30 @@
+\section{Problem formulation}
+\label{sec:problem}
+
+Let a \emph{RiskAssessment} be the output of the fusion layer, carrying at least an assessment identifier and a risk score. Let a \emph{FieldState} be the derived state of one field, as defined in Section~\ref{sec:twin_design}. The problem addressed by this paper is:
+
+\begin{quote}
+Given a RiskAssessment and a FieldState, produce an ExplanationRecord whose ranked factors are derived from causal rules with literature citations, and whose narrative states when no rule matched.
+\end{quote}
+
+The explanation layer must satisfy five requirements.
+
+\begin{itemize}
+\item[R1] Every matched rule must carry a citation. A rule with no source is rejected at load time.
+\item[R2] Unmatched rules are excluded from the explanation; they are not silently dropped or assigned zero weight.
+\item[R3] No rule may invent a numeric probability. Weights are design parameters, not fitted probabilities.
+\item[R4] Explanations must be deterministic given the same FieldState and RiskAssessment.
+\item[R5] The ``no causal rule matched'' case must be handled explicitly in the narrative, not silently.
+\end{itemize}
+
+R1 and R2 make the explanation auditable: a reader can see which rules fired and which did not. R3 keeps the layer honest about what it knows. R4 supports reproducibility. R5 prevents the system from presenting an empty result as if it were an explanation.
+
+Each requirement addresses a failure mode seen in black-box systems. R1 prevents an explanation from resting on an unsupported rule. R2 prevents a rule from being hidden by a zero weight. R3 prevents a weight from being mistaken for a probability. R4 prevents different runs from disagreeing. R5 prevents silence from being read as reassurance.
+
+The requirements are stated as design constraints, not as measured properties. Whether the implementation satisfies them is checked by the test suite and by the deterministic simulation runs, not by a field study.
+
+The layer does not estimate a causal effect. It does not learn rules from data. It does not validate explanations against farmer or expert ratings. These are stated as future work in Section~\ref{sec:limitations}.
+
+The problem is deliberately narrow. It covers explanation only, not detection, fusion, calibration, or escalation. Those are handled by companion papers \cite{pandit_p1_preprint_pending,pandit_p2_preprint_pending,pandit_p3_preprint_pending}. By narrowing the scope, P5 can make its claims precise and its limitations explicit.
+
+A second reason for the narrow scope is reproducibility. A small, deterministic layer can be rerun and inspected. A large, learned model would require training data, training code, and hyperparameter choices that are not in the repository. The design chooses transparency over coverage.

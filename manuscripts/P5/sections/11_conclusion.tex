@@ -1,0 +1,10 @@
+\section{Conclusion}
+\label{sec:conclusion}
+
+This paper presented a rule-based digital-twin and explainability layer for crop disease and pest decision support. The layer turns a risk assessment into a ranked set of contributing factors with citations, using a lightweight derived field state and a causal-rule graph whose rules come from extension literature. The twin is not physics-based, and the paper does not perform causal inference. The rules are illustrative, the twin is derived, and no field validation or explanation-quality evaluation is claimed.
+
+The repository makes the design reproducible: versioned schemas, deterministic simulation runners, captured synthetic runs, tests, and a reproducible build. Others can inspect the rules, change them, and rerun the scenarios. The paper records where the evidence ends and what would be needed to go further.
+
+The design is small enough to inspect and large enough to be useful as a template. A reader can replace the rules, change the thresholds, and rerun the scenarios without touching the code structure.
+
+The next steps are clear: verify the eight placeholder citations against extension literature, expand the rule base, and run a user study on the narratives. None of these are in the repository, and all are future work.
