@@ -1,0 +1,24 @@
+\section{Expert Validation as an Architectural Component}
+\label{sec:expert_validation}
+
+Expert review is treated in this architecture as a first-class component with an explicit trigger, budget, audit record, and interface, rather than as an ad hoc fallback after a model fails. The component is specified in \texttt{docs/architecture/uncertainty.md} and implemented in \texttt{uncertainty/}. Its input is a \texttt{RiskAssessment} produced by the fusion layer. Its output is an \texttt{EscalationDecision} that records the raw confidence, the calibrated confidence, the threshold, the budget state before and after the decision, the escalation flag, and a reason string. The chain has four stages: calibration, gate, budget, and audit.
+
+Calibration applies temperature scaling to the confidence value. The gate compares the calibrated confidence with a configured threshold and decides whether the case should escalate. The budget accounts for expert capacity using a sliding window: each escalation consumes one review from the current window, and the gate records the remaining capacity. A separate abstention path exists for cases where a missing-modality policy returns an abstain result; that path sets the escalation flag directly so that safety overrides the budget. The audit log appends each decision as a JSONL record. The repository does not implement a notification service or an expert queue; escalation is an interface and audit record at this stage, while the frontend contains an expert-validation page and role definition. This boundary is stated so that the design is not confused with a completed human-workflow deployment.
+
+Figure~\ref{fig:escalation_workflow} shows the escalation workflow from \texttt{docs/architecture/uncertainty.md}. Like the overview and data-flow diagrams, this Mermaid diagram does not yet have a rendered image capture in \texttt{eval/outputs/}, so a placeholder is used and recorded in the placeholder register. Figure~\ref{fig:escalation_rate} shows the captured Phase 3 threshold-sweep figure. The figure is labelled illustrative and synthetic data; it is included as evidence that the calibration and gate chain is exercised by the simulation harness, not as a performance result.
+
+\begin{figure}[htbp]
+\centering
+\fbox{\parbox{0.9\textwidth}{\centering [FIGURE PLACEHOLDER: escalation and expert-validation workflow --- Mermaid diagram in \texttt{docs/architecture/uncertainty.md} --- needs rendering to PDF/PNG before submission]}}
+\caption{Escalation and expert-validation workflow. The design chain runs from \texttt{RiskAssessment} through temperature calibration, the escalation gate, the review budget, and the audit log to the expert review queue, as specified in \texttt{docs/architecture/uncertainty.md}. The diagram is a design-level figure and has not yet been rendered to an image file.}
+\label{fig:escalation_workflow}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.82\textwidth]{figures/fig4_escalation_rate_vs_threshold.png}
+\caption{Escalation rate against threshold for two synthetic Phase 3 scenarios. The figure is illustrative, synthetic data from \texttt{eval/outputs/phase3/figures/escalation\_rate\_vs\_threshold.png} and is generated from \texttt{eval/outputs/phase3/sweeps/threshold\_sweep.csv}. It shows that the calibration and gate chain responds to the configured threshold in simulation; it is not a field result.}
+\label{fig:escalation_rate}
+\end{figure}
+
+The design-level simulation evidence for this component is captured under \texttt{eval/outputs/phase3/}, including the scenario summaries for \texttt{high\_uncertainty\_stream} and \texttt{budget\_constrained}, the decision tables, the audit logs, and the sweep outputs. Those captures show that the chain runs end to end on synthetic inputs and that the audit record is produced for each decision. They do not measure expert agreement, review time, or farmer outcomes. A field evaluation of expert validation would need a labelled stream of cases, a defined reference standard for review decisions, and measurements of reviewer workload and agreement; none of those are available in this study. The architecture therefore specifies the workflow and its records while leaving the empirical validation of expert behaviour to future work.

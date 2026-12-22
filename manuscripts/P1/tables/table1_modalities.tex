@@ -1,0 +1,19 @@
+\begin{table}[htbp]
+\centering
+\caption{Input modalities, repository sources, and data status. Every modality is currently MOCK or synthetic; no live sensor, API, or field capture is connected. Source: \texttt{docs/data\_sources.md}.}
+\label{tab:modalities}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}p{2.3cm}p{3.9cm}p{1.0cm}p{4.7cm}@{}}
+\toprule
+Modality & Primary repository source(s) & Status & Notes \\
+\midrule
+Leaf image & \texttt{src/pages/DiseaseDetection.tsx}, \texttt{src/data/mock.ts} (\texttt{simulatedDetection}) & MOCK & No classification model; returns a fixed mock result after a timed delay. \\
+Pest-trap image / pest counts & \texttt{src/pages/PestDetection.tsx}, \texttt{src/data/mock.ts} (\texttt{simulatedPestResult}, \texttt{pestDetections}) & MOCK & Counts are mock values; no automated counting model. \\
+Weather & \texttt{src/data/mock.ts} (\texttt{weather}), \texttt{.env.example} (\texttt{VITE\_WEATHER\_API\_KEY}) & MOCK & Constant mock weather; API key is unset. \\
+Crop stage & \texttt{src/data/mock.ts} (\texttt{CROP\_STAGES}, \texttt{currentFarm.cropStage}), \texttt{src/pages/CropRegistration.tsx} & MOCK & Stage is selected from a fixed list; no live crop model. \\
+Location / geospatial & \texttt{src/pages/CropRegistration.tsx}, \texttt{src/data/mock.ts} (\texttt{Farm.position}, \texttt{hotspots}) & MOCK & Browser geolocation is used in the form only; farm positions and hotspots are mock coordinates. \\
+Historical outbreak data & \texttt{src/data/mock.ts} (\texttt{regionalOutbreakTrend}, \texttt{hotspots}, \texttt{farmHistory}) & MOCK & Synthetic trend and hotspot records. \\
+\bottomrule
+\end{tabular}
+\end{table}

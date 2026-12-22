@@ -1,0 +1,71 @@
+\section{Architecture}
+\label{sec:architecture}
+
+This section presents the architecture as a set of connected components with explicit inputs, outputs, repository locations, and schemas. The architecture is presented as a design contribution; empirical validation on field data is future work.
+
+\subsection{Overall architecture}
+\label{subsec:arch_overview}
+
+The system takes six agricultural input paths into a shared contract layer, combines five of them through a fusion component, and then passes the resulting \texttt{RiskAssessment} through uncertainty and escalation, explanation, economics, advisory, and hotspot or federated aggregation components. Figure~\ref{fig:architecture_overview} reproduces the component view from \texttt{docs/architecture/overview.md}, and Figure~\ref{fig:data_flow} reproduces the end-to-end data-flow view from \texttt{docs/architecture/data\_flow.md}. Both diagrams currently exist in the repository as Mermaid text inside their documentation files. No rendered image capture of either diagram exists in \texttt{eval/outputs/}, so the manuscript uses a clearly marked placeholder for each and records both in the placeholder register.
+
+\begin{figure}[htbp]
+\centering
+\fbox{\parbox{0.9\textwidth}{\centering [FIGURE PLACEHOLDER: architecture overview --- Mermaid diagram in \texttt{docs/architecture/overview.md} --- needs rendering to PDF/PNG before submission]}}
+\caption{System architecture overview. Component and data-flow view as specified in \texttt{docs/architecture/overview.md}. The diagram is a design-level figure; its Mermaid source is in the repository and has not yet been rendered to an image file.}
+\label{fig:architecture_overview}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\fbox{\parbox{0.9\textwidth}{\centering [FIGURE PLACEHOLDER: end-to-end data flow --- Mermaid diagram in \texttt{docs/architecture/data\_flow.md} --- needs rendering to PDF/PNG before submission]}}
+\caption{End-to-end data flow from input ingestion to advisory output, as specified in \texttt{docs/architecture/data\_flow.md}. The seven hops cover image upload, simulated inference, decision and risk, context join, escalation check, hotspot aggregation, and advisory output. The diagram is a design-level figure and has not yet been rendered to an image file.}
+\label{fig:data_flow}
+\end{figure}
+
+Table~\ref{tab:modalities} lists the six input modalities, their current repository sources, and their data status. The current implementation is a frontend-only React/TypeScript/Vite application with mock or synthetic data. No backend service, camera driver, weather feed, or field deployment exists. The Python modules described below provide the typed contracts, design-level components, and deterministic simulation runners that make the architecture inspectable and testable.
+
+\input{tables/table1_modalities}
+
+\subsection{Input modalities and data contracts}
+\label{subsec:arch_contracts}
+
+The contract layer lives in \texttt{schemas/} with schema version 1.0.0. It defines \texttt{GeoPoint}, \texttt{LeafImageRecord}, \texttt{PestTrapRecord}, \texttt{WeatherRecord}, \texttt{CropStageRecord}, \texttt{HistoricalOutbreakRecord}, and \texttt{RiskAssessment}. Each input record requires a unique identifier, a timestamp or observation time, a geographic point where applicable, and a source label of \texttt{real} or \texttt{mock}. Weather records require temperature and humidity and allow optional rainfall, wind, and leaf-wetness fields; crop-stage records require crop, stage, and sowing date; historical outbreak records require region, disease or pest, date range, and severity in the set low, medium, or high. Leaf-image records carry an image reference rather than raw image bytes, which keeps the contract explicit about the boundary between capture and inference.
+
+\texttt{RiskAssessment} is the central output contract. It contains an assessment identifier, creation time, \texttt{inputs\_used}, \texttt{inputs\_missing}, a risk score in the interval $[0,1]$, a confidence value in $[0,1]$, an escalation flag, an optional explanation reference, and a source label. The field names are deliberately verbose and auditable: a consumer can see which modalities were present without reconstructing a feature vector. The schema validator in \texttt{utils/schema\_validator.py} provides a single validation entry point used by the fusion component and by downstream phases. All schema records in the current repository originate from mock or synthetic data; the source field is preserved so that later real-data adapters can be distinguished without changing the contract.
+
+\subsection{Fusion layer}
+\label{subsec:arch_fusion}
+
+The fusion layer is implemented in \texttt{fusion/} and combines per-modality records into a single \texttt{RiskAssessment} through three components: an availability policy in \texttt{fusion/availability.py}, a weighted late-fusion strategy in \texttt{fusion/late\_fusion.py}, and a risk scorer in \texttt{fusion/risk\_scorer.py}. The availability policy inspects the record mapping and partitions the five expected modalities into present and missing lists. The fusion strategy computes an illustrative per-modality score and confidence for each present record, looks up its weight in \texttt{fusion/config.yaml}, renormalizes the weights over the modalities that are actually present, and returns a weighted risk score and confidence together with the per-modality scores and sorted input lists. If no modality contributes a score, or if the present weights sum to zero, the fusion strategy raises an error rather than returning a fabricated value. Missing modalities are never imputed.
+
+The policy option in \texttt{fusion/config.yaml} is \texttt{degrade} by default. Under \texttt{degrade}, the scorer proceeds with the present modalities and records the absent ones in \texttt{inputs\_missing}. Under \texttt{abstain}, if any modality is missing, the scorer returns a \texttt{RiskAssessment} with \texttt{escalation\_flag} set to true, zero score and confidence, and the missing list populated. Under \texttt{reject}, missing required modalities raise a \texttt{ValueError}. The current fusion configuration also includes a confidence floor of 0.6 as a configuration value, but escalation logic is not implemented in Phase 2; the calibrated gate is a Phase 3 component described next.
+
+\subsection{Uncertainty and escalation}
+\label{subsec:arch_uncertainty}
+
+The uncertainty component lives in \texttt{uncertainty/} and turns a \texttt{RiskAssessment} into an \texttt{EscalationDecision} through a calibration step, an escalation gate, a review budget, and an audit log, as documented in \texttt{docs/architecture/uncertainty.md}. Calibration uses temperature scaling with a single parameter, which is simple, monotonic, and suited to the current synthetic setting. The gate compares the calibrated confidence with a configured threshold and records the raw and calibrated confidence, the threshold, the budget state before and after the decision, the escalation flag, and the reason. The review budget is a sliding window with a maximum number of reviews per window; the default configuration uses a window of 100 and a maximum of 20 reviews, both marked illustrative. The abstain policy overrides the budget: an abstention always escalates, because safety takes precedence over budget accounting. Every decision is appended to a JSONL audit log, which avoids adding a database dependency.
+
+\subsection{Digital twin and explanation}
+\label{subsec:arch_twin}
+
+The twin component in \texttt{twin/} maintains a field-state representation and produces a rule-based explanation for a risk assessment, following \texttt{docs/architecture/twin.md}. A \texttt{FieldStateUpdater} updates a rolling field state from incoming records, including a rolling weather window of configurable length, pressure decay, and a pressure ceiling. A causal graph loads rules from \texttt{twin/rules.yaml}; each rule carries conditions, an effect, a weight, a confidence, and a source field. Rules whose source is not backed by a confident real citation are labelled as illustrative placeholders rather than presented as validated causal knowledge. The explainer produces an \texttt{ExplanationRecord} with top contributing factors and a deterministic template narrative. No learned causal model and no generative language model are used on this path, which keeps explanation output reproducible and auditable.
+
+\subsection{Economics and urgency}
+\label{subsec:arch_economics}
+
+The economics component in \texttt{economics/} converts a risk assessment and an escalation decision into an \texttt{UrgencyDecision} with an inspectable cost comparison and a tier assignment, as documented in \texttt{docs/architecture/economics.md}. The cost model uses plain algebra: expected loss if no action is taken equals risk score times expected loss fraction times crop value times area; action cost equals treatment cost times area; expected loss if action is taken equals expected loss if no action is taken times one minus the post-treatment residual fraction; net benefit equals expected loss if no action minus expected loss if action minus action cost; and a break-even risk score is computed from action cost divided by the product of expected loss fraction, crop value, and area, clamped to the interval $[0,1]$. The decision table assigns Escalate when uncertainty escalation is active, Treat-now when risk is at or above the treat threshold, Scout when net benefit is positive but risk is below the treat threshold, and Monitor otherwise. Every economic parameter in \texttt{economics/config.yaml} has a provenance entry tagged illustrative in \texttt{economics/params\_provenance.yaml}; no farm-budget or market-price field data are included.
+
+\subsection{Advisory and multilingual surface}
+\label{subsec:arch_advisory}
+
+The advisory layer in \texttt{advisory/} consumes a \texttt{UrgencyDecision}, an \texttt{ExplanationRecord}, and a \texttt{RiskAssessment}, builds a query, retrieves candidate knowledge-base entries with a BM25 retriever, applies a refusal policy, and produces a template-grounded response with multilingual scaffolding, as documented in \texttt{docs/architecture/advisory.md}. Knowledge-base entries require non-empty citations, and the refusal policy returns an explicit reason when a tier or topic is not covered. The template-based generator is the path exercised in continuous integration; a large language model generator exists only as an interface and is not executed. Supported languages in the current configuration are English, Hindi, and Marathi, while the knowledge-base content is English-only; multilingual support therefore covers template scaffolding rather than translated source knowledge. The role model, shared with the frontend, defines farmer, extension worker, expert, and administrator views.
+
+\subsection{Federated decision aggregation}
+\label{subsec:arch_federated}
+
+The federated component in \texttt{federated/} extends the pipeline to an edge-aggregation design, as documented in \texttt{docs/architecture/federated\_edge.md}. Clients run the local pipeline and transmit aggregate decision counts rather than raw farm records; a server performs federated averaging over those aggregate statistics. The implementation includes a client, a server, a FedAvg routine, deterministic scenario partitioning, a protobuf message wrapper, and a Laplace differential-privacy mechanism marked illustrative. The design is decision aggregation, not federated model training, and the privacy mechanism is specified but not formally verified. All federation parameters, topologies, latencies, and privacy values in \texttt{federated/config.yaml} are placeholders for design-level simulation.
+
+\subsection{Implementation traceability}
+\label{subsec:arch_trace}
+
+The architecture maps to repositories as follows: \texttt{schemas/} and \texttt{utils/} define and validate contracts; \texttt{fusion/} implements availability policy and weighted late fusion; \texttt{uncertainty/} implements calibration, gate, budget, and audit; \texttt{twin/} implements field state, causal graph, updater, and explainer; \texttt{economics/} implements cost comparison and urgency tiers; \texttt{advisory/} implements retrieval, refusal, template generation, multilingual scaffolding, and audit; \texttt{federated/} implements edge aggregation; and \texttt{sim/}, \texttt{benchmark/}, and \texttt{eval/} provide deterministic simulation runners and captured outputs. The frontend under \texttt{src/} supplies the role model, multilingual surface, and mock data paths. This separation keeps the design contracts stable while allowing individual components to be replaced as real data adapters and models become available.

@@ -1,0 +1,34 @@
+\begin{table}[htbp]
+\centering
+\caption{Advisory gold-set evaluation records for synthetic questions across English (en), Hindi (hi), and Marathi (mr). All values are illustrative, synthetic data from the Phase 6 evaluation harness. Source: \texttt{eval/outputs/phase6/advisory\_eval/gold\_eval\_results.csv}. Column headers match the CSV file.}
+\label{tab:gold_eval}
+\scriptsize
+\setlength{\tabcolsep}{2pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lllllplll@{}}
+\toprule
+\texttt{question\_id} & \texttt{language} & \texttt{top\_entry\_id} & \texttt{top\_score} & \texttt{refusal} & \texttt{refusal\_reason} & \texttt{citations} & \texttt{faithfulness\_ok} & \texttt{matched\_expected\_entry} \\
+\midrule
+q01 & en & kb\_early\_blight & 8.125003 & False & -- & kb\_early\_blight & True & True \\
+q02 & en & kb\_late\_blight & 14.172187 & False & -- & kb\_late\_blight;kb\_early\_blight & True & True \\
+q03 & hi & kb\_bacterial\_leaf\_blight & 9.812317 & False & -- & kb\_bacterial\_leaf\_blight;kb\_whitefly;kb\_early\_blight & True & True \\
+q04 & mr & kb\_powdery\_mildew & 10.503494 & False & -- & kb\_powdery\_mildew & True & True \\
+q05 & en & kb\_aphid & 8.938052 & False & -- & kb\_aphid;kb\_powdery\_mildew;kb\_whitefly & True & True \\
+q06 & hi & kb\_whitefly & 5.279028 & False & -- & kb\_whitefly;kb\_early\_blight;kb\_powdery\_mildew & True & True \\
+q07 & mr & kb\_stem\_borer & 15.819618 & True & tier\_not\_covered & -- & True & False \\
+q08 & en & kb\_yellow\_rust & 11.891172 & False & -- & kb\_yellow\_rust;kb\_powdery\_mildew & True & True \\
+q09 & hi & kb\_nitrogen\_deficiency & 9.477766 & True & tier\_not\_covered & -- & True & False \\
+q10 & mr & kb\_potassium\_deficiency & 11.109251 & True & tier\_not\_covered & -- & True & False \\
+q11 & en & kb\_fungal\_leaf\_spot & 12.389095 & False & -- & kb\_fungal\_leaf\_spot;kb\_whitefly & True & True \\
+q12 & hi & kb\_root\_rot & 15.409656 & True & tier\_not\_covered & -- & True & False \\
+q13 & mr & kb\_early\_blight & 12.908637 & False & -- & kb\_early\_blight & True & True \\
+q14 & en & kb\_late\_blight & 12.347727 & True & tier\_not\_covered & -- & True & False \\
+q15 & hi & kb\_powdery\_mildew & 14.500310 & False & -- & kb\_powdery\_mildew & True & True \\
+q16 & en & kb\_powdery\_mildew & 1.757817 & False & -- & kb\_powdery\_mildew & True & False \\
+q17 & hi & kb\_late\_blight & 2.866357 & True & tier\_not\_covered & -- & True & True \\
+q18 & mr & kb\_late\_blight & 2.866357 & True & tier\_not\_covered & -- & True & True \\
+q19 & en & kb\_fungal\_leaf\_spot & 3.084977 & False & -- & kb\_fungal\_leaf\_spot & True & False \\
+q20 & hi & -- & 0.0 & True & no\_kb\_match & -- & True & True \\
+\bottomrule
+\end{tabular}}
+\end{table}

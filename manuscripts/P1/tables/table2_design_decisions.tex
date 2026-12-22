@@ -1,0 +1,29 @@
+\begin{table}[htbp]
+\centering
+\caption{Summary of design decisions across the architecture. Each row records the decision, the main alternative considered, and the design rationale stated in the corresponding architecture document. Sources: \texttt{docs/architecture/fusion.md}, \texttt{uncertainty.md}, \texttt{twin.md}, \texttt{economics.md}, \texttt{advisory.md}, and \texttt{federated\_edge.md}.}
+\label{tab:design_decisions}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}p{1.8cm}p{2.9cm}p{2.8cm}p{5.2cm}@{}}
+\toprule
+Component & Decision & Alternative considered & Why chosen (design rationale) \\
+\midrule
+Fusion & Weighted late fusion over per-modality records & Early fusion of raw features & Keeps existing inference paths untouched; simpler availability handling. \\
+Fusion availability & Degrade as default missing-modality policy & Abstain or reject & Maximizes usefulness when a modality is missing. \\
+Fusion missing data & No imputation & Fill missing values with defaults & Avoids inventing numbers. \\
+Fusion weights & ILLUSTRATIVE weights in YAML & Learned weights & No training data or validation data are available. \\
+Uncertainty & Temperature scaling with a single $T$ & Platt scaling & Simple, monotonic, and uses one parameter. \\
+Escalation & Bounded sliding-window review budget & Unlimited escalation & Prevents expert overload. \\
+Escalation & Abstain policy overrides budget & Budget-first policy & Safety: abstain always escalates. \\
+Audit & Audit log stored as JSONL & Database & Requires no new infrastructure. \\
+Twin & Rule-based causal graph & Learned causal model & Transparent, auditable, and requires no training data. \\
+Twin narrative & Deterministic template narrative & Large language model generation & Reproducible and has no external dependency. \\
+Twin memory & Rolling weather window & Full history & Bounded memory with focus on recent conditions. \\
+Economics & Inspectable algebraic cost model in Python & Opaque scoring model & Canonical pipeline language for reproducibility and traceability. \\
+Advisory & Template-based generator as CI path & Large language model path & Reproducible CI path; LLM path is an interface only. \\
+Advisory provenance & Knowledge-base entries require non-empty citations & Unconstrained text & Source traceability. \\
+Federated & Decision aggregation over aggregate counts & Federated model training & Aggregates decision statistics only; no model training is claimed. \\
+Federated privacy & Laplace differential privacy (illustrative) & No privacy mechanism specified & Mechanism is specified, not formally verified. \\
+\bottomrule
+\end{tabular}
+\end{table}

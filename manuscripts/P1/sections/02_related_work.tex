@@ -1,0 +1,36 @@
+\section{Related Work}
+\label{sec:related_work}
+
+The architecture draws on several research strands: image-based plant disease detection, broader agricultural machine learning and multimodal monitoring, human-in-the-loop expert review, decision-support and advisory systems, and geospatial surveillance. The review is restricted to the curated seed bibliography for this paper. Where that bibliography does not provide a verified source, the text uses a visible placeholder rather than guessing at a citation. This rule keeps the review honest about the boundary between documented related work and the citation needs still to be filled by the authors. Table~\ref{tab:literature_positioning} summarizes the positioning of the proposed architecture against the seed works at the level of their stated scope.
+
+\subsection{Image-based disease detection}
+\label{subsec:rw_image_detection}
+
+Image-based plant disease detection is the most developed component of the plant-health literature represented in the seed bibliography. Mohanty et al.~\cite{mohanty2016using} examined deep learning for image-based plant disease detection, and Ferentinos~\cite{ferentinos2018deep} studied deep learning models for plant disease detection and diagnosis. Too et al.~\cite{too2019comparative} presented a comparative study of fine-tuning deep learning models for plant disease identification, and Liu and Wang~\cite{liu2021plant} reviewed deep learning approaches for plant disease and pest detection. Open image collections have also been important for reproducible mobile diagnostics research~\cite{hughes2015open}. These works establish the value of image-based detection and diagnosis and provide the component-level motivation for the leaf-image and pest-trap inputs in the present architecture. They focus primarily on model development, comparison, or review for image tasks, rather than on the surrounding decision-support problem of joining heterogeneous evidence, handling absent inputs, escalating uncertain cases, and producing sourced advice.
+
+\subsection{Multimodal crop-health monitoring}
+\label{subsec:rw_multimodal}
+
+Broader surveys show that machine learning and deep learning in agriculture span sensing, prediction, and management tasks beyond image classification~\cite{kamilaris2018deep,liakos2018machine}. That breadth motivates a multi-factor formulation in which images are combined with weather, crop stage, location, and historical outbreak information. However, the seed bibliography does not include a verified peer-reviewed source that directly specifies multimodal fusion for crop disease and pest risk with explicit missing-modality handling. This paper therefore leaves a visible placeholder citation, \cite{TODO_multimodal_crop_health_fusion}, for a peer-reviewed study on multimodal or multi-source fusion for crop disease and pest risk assessment, to be supplied by the authors before submission. The placeholder is recorded in the citation audit and is not filled with an invented reference.
+
+\subsection{Human-in-the-loop and expert-validation systems}
+\label{subsec:rw_human_loop}
+
+Expert review is a recognised element of plant-health diagnosis, yet the seed bibliography does not provide a verified source that describes an explicit escalation gate with a bounded review budget and an audit trail in an agricultural decision-support system. The present architecture treats human review as a designed component rather than an ad hoc fallback. It defines the escalation condition, the budget accounting rule, the safety override for abstention, and the audit record as first-class interfaces. A visible placeholder, \cite{TODO_expert_escalation_agriculture}, marks the need for a peer-reviewed reference on human-in-the-loop or expert-escalation workflows in agricultural decision support. The design claims in this paper rest on the repository's contracts and simulation harness, not on an empirical claim about expert behaviour.
+
+\subsection{Decision-support and advisory architectures}
+\label{subsec:rw_advisory}
+
+Agricultural machine-learning reviews describe decision-support opportunities across farm management~\cite{liakos2018machine,kamilaris2018deep}, but an advisory output also raises questions of provenance, role, and language. A farmer, an extension worker, an expert, and an administrator need different levels of detail and different actions from the same underlying assessment. The seed bibliography does not supply a verified source on role-aware, multilingual advisory scaffolding for smallholder crop-health systems. The architecture addresses this gap at the design level by separating the assessment, the explanation, the urgency tier, and the advisory output into connected contracts, and by requiring citations for knowledge-base entries. The template-based generator is used as the reproducible path; a large language model interface is present only as an interface and is not executed in the pipeline.
+
+\subsection{Geospatial surveillance and federated aggregation}
+\label{subsec:rw_geospatial}
+
+Geospatial context matters because disease and pest risk is spatially correlated through weather, crop calendars, and local outbreak history. The present architecture includes a hotspot aggregation concept over farm positions and risk assessments, and a federated decision-aggregation design in which edge clients run the local pipeline and transmit aggregate counts to a server for averaging. The seed bibliography does not include a verified source on geospatial surveillance or privacy-preserving aggregation for crop-health decision support, so a visible placeholder, \cite{TODO_geospatial_surveillance_agriculture}, marks the need for a peer-reviewed reference in that area. The federated design is a decision-aggregation mechanism, not a claim of federated model training, and its differential-privacy mechanism is specified but not formally verified.
+
+\subsection{Gap statement}
+\label{subsec:rw_gap}
+
+Across these strands, the seed literature provides strong evidence for image-based detection, broad reviews of agricultural machine learning, and policy motivation for food-system challenges~\cite{mohanty2016using,hughes2015open,too2019comparative,ferentinos2018deep,liu2021plant,kamilaris2018deep,liakos2018machine,fao2017future}. It does not, within the verified seed set, specify an integrated architecture that joins multi-factor inputs with an explicit human-in-the-loop escalation path and a documented missing-modality policy for smallholder contexts. The contribution of this paper is therefore the design of that integration and the open artifact that makes its contracts, decisions, and limits inspectable. The gap is architectural rather than a claim that no multi-factor agricultural study exists outside the seed set; the visible placeholders identify the areas where a wider literature search is required before submission. Filling those placeholders with verified sources is a precondition for submission and is tracked in the citation audit. The comparison in Table~\ref{tab:literature_positioning} is deliberately limited to the scope stated by each cited source; it does not assign unverified feature or performance attributes to external systems.
+
+\input{tables/table3_comparison}

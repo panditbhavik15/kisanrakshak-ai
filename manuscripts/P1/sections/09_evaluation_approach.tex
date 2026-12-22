@@ -1,0 +1,31 @@
+\section{Evaluation Approach}
+\label{sec:evaluation_approach}
+
+This paper presents a design contribution, and the evaluation reported here is design-level and simulation-based. The repository includes a simulation harness with runners for Phases 2--7 that exercises the architecture end to end on synthetic scenarios: Phase 2 runs early blight onset and missing-weather fusion scenarios; Phase 3 runs high-uncertainty and budget-constrained escalation scenarios and threshold and budget sweeps; Phase 4 runs twin onset and stable scenarios with rule-ablation and pressure-timeline sweeps; Phase 5 runs full-pipeline typical and escalation-heavy scenarios with cost, break-even, tornado, and Monte Carlo outputs; Phase 6 runs the advisory gold-set evaluation and statistical cross-checks in R; Phase 7 runs federated typical and failure-heavy scenarios with epsilon, failure-rate, and client-count sweeps. The captured outputs under \texttt{eval/outputs/phase2/} through \texttt{eval/outputs/phase7/} are evidence that the components are implementable as specified and that the simulation runs complete and produce inspectable records. They are not evidence of field performance. No field validation, no hardware measurement, and no farmer study have been performed.
+
+The captured outputs are deliberately presented as design-level evidence rather than as predictive results. For example, Figure~\ref{fig:twin_pressure_timeline} shows the synthetic twin pressure timeline from Phase 4, Figure~\ref{fig:tier_ladder} shows the Phase 5 urgency-tier ladder over the illustrative risk-score range, and Figure~\ref{fig:docker_reproduce} shows the Phase 6 Docker reproduction capture. Each figure is marked illustrative, synthetic data in its caption and in its source file. The numerical values in the scenario CSVs, sweeps, and summary files illustrate the behaviour of the contracts and simulation logic under the configured placeholder parameters; they are not measurements on real farms, real crops, or real farmers. The manuscript therefore makes no claim about predictive quality, economic accuracy, or advisory effectiveness. The evaluation supports the narrower claim that the architecture is specified precisely enough to be implemented, tested, and simulated deterministically.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.82\textwidth]{figures/fig5_twin_pressure_timeline.png}
+\caption{Field pressure over 20 synthetic timesteps in the Phase 4 \texttt{twin\_onset\_extended} and \texttt{twin\_stable} scenarios. The figure is illustrative, synthetic data from \texttt{eval/outputs/phase4/figures/twin\_pressure\_timeline.png} and is generated from \texttt{eval/outputs/phase4/sweeps/pressure\_timeline.csv}. It illustrates that the rule-based twin state updates on synthetic inputs; it is not a field validation.}
+\label{fig:twin_pressure_timeline}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.82\textwidth]{figures/fig6_tier_ladder.png}
+\caption{Illustrative urgency-tier ladder over the risk-score range, with the Monitor, Scout, Treat-now, and Escalate bands from the Phase 5 economic model. The figure is illustrative, synthetic data from \texttt{eval/outputs/phase5/\_features/f1\_tier\_ladder.png} and uses the placeholder thresholds in \texttt{economics/config.yaml}; it is not a validated decision policy.}
+\label{fig:tier_ladder}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.82\textwidth]{figures/fig7_docker_reproduce.png}
+\caption{Docker reproduction capture from Phase 6, labelled illustrative, synthetic data. The capture records the documented command \texttt{docker compose run --rm research} and the script completion marker from \texttt{scripts/reproduce\_all.sh}. Source: \texttt{eval/outputs/phase6/\_features/f6\_docker\_reproduce.png}.}
+\label{fig:docker_reproduce}
+\end{figure}
+
+Reproducibility is part of the evaluation argument. The repository includes a Dockerfile for the research environment, a Docker Compose service, a reproduction script, and a continuous-integration workflow that runs the schema validator, the Python test suite, the simulation scenarios, the R analysis, the Docker build, and the manifest generation. The captured reproduction script runs the Phase 2--7 scenarios and sweeps in sequence. This makes the design-level evidence inspectable and repeatable: a reader can rerun the harness and compare the generated records with the committed captures. The reproducibility path does not replace a field evaluation. It establishes that the reported design-level observations come from a runnable artifact rather than from hand-written examples.
+
+The next step for evaluation is to introduce field data. A field study would need labelled crop-disease images from target regions, weather and crop-stage records aligned in time, local outbreak histories, and a protocol for expert review and follow-up. Such data are not available in this study. Until they are, the evaluation remains a test of implementability and internal consistency of the architecture, and the limitations section records the resulting boundaries on interpretation.

@@ -1,0 +1,21 @@
+\section{Geospatial Layer and Federated Decision Aggregation}
+\label{sec:geospatial_layer}
+
+The geospatial layer places each assessment in a farm and regional context and supports aggregation of risk signals across nearby farms or edge nodes without centralising raw farm records. The frontend uses browser geolocation in the farm registration form and stores mock farm positions and hotspots in \texttt{src/data/mock.ts}. The data contracts include a \texttt{GeoPoint} with latitude and longitude on input records and farm metadata, so each \texttt{RiskAssessment} can be associated with a location, crop stage, and time.
+
+Hotspot aggregation is a design concept in which assessments and farm positions are grouped spatially and temporally to identify areas with repeated high-risk outcomes. The frontend includes a hotspot map page and admin dashboard views backed by mock hotspot and regional-trend data. In the Python pipeline, the relevant design-level evidence is the federated decision-aggregation layer in \texttt{federated/}. The Phase 7 design extends the Phase 5 decision statistics: each client runs the full local pipeline on its own scenario partition and transmits aggregate counts rather than raw farm records. A server performs federated averaging over the aggregate counts. The implementation includes a client, a server, a FedAvg routine, deterministic partitioning, a protobuf message wrapper, and a Laplace differential-privacy mechanism.
+
+The distinction between federated decision aggregation and federated learning is important for the claims made here. In this design, model parameters are not trained or exchanged. The server averages decision statistics such as counts of urgency tiers and escalation outcomes, and the privacy mechanism adds Laplace noise to the aggregate statistics as an illustrative safeguard. The mechanism is specified and implemented as a design component, but it is not formally verified and no privacy guarantee is claimed. The Phase 7 configuration file marks topologies, latencies, and privacy values as placeholders for design-level simulation.
+
+Figure~\ref{fig:epsilon_sweep} shows the captured epsilon sweep figure from \texttt{eval/outputs/phase7/figures/epsilon\_sweep.png}, and Table~\ref{tab:p7_rounds} reproduces the typical scenario round log from \texttt{eval/outputs/phase7/p7\_typical/rounds.csv}. Both are labelled illustrative, synthetic data; they show that the aggregation loop and audit outputs are exercised by the simulation harness, not measurements of a deployed edge network. The seed bibliography does not include a verified source on geospatial surveillance or privacy-preserving aggregation in crop-health decision support, so the manuscript carries the placeholder citation \cite{TODO_geospatial_surveillance_agriculture} for that literature and leaves the design claims grounded in the repository artifacts.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.82\textwidth]{figures/fig8_epsilon_sweep.png}
+\caption{Aggregated total decisions against the illustrative privacy parameter epsilon in the Phase 7 federated decision-aggregation simulation. The figure is illustrative, synthetic data from \texttt{eval/outputs/phase7/figures/epsilon\_sweep.png}; it is a design-level check of the simulation harness and not a privacy or utility result.}
+\label{fig:epsilon_sweep}
+\end{figure}
+
+\input{tables/table4_p7_rounds}
+
+The geospatial and federated layers are therefore presented as design contributions with an executable simulation harness. They define where location enters the contracts, how hotspot aggregation is expected to consume assessments, and how aggregate decision statistics can be combined across edge nodes while keeping raw records local. They do not establish spatial prediction performance, deployment feasibility, or privacy protection, and those questions remain open.

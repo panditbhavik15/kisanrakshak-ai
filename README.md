@@ -142,3 +142,7 @@ This project is licensed under AGPL-3.0 (see License). Contributions welcome: fo
 ---
 
 KisanRakshak AI — design and architecture research. Detect Early. Act Smart. Save Crops.
+
+## Manuscripts
+
+- Paper P1: see `manuscripts/P1/README.md` and the compiled PDF at `manuscripts/P1/main.pdf`.

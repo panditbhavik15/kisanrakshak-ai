@@ -1,0 +1,48 @@
+\documentclass[preprint,12pt]{elsarticle}
+
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{amsmath}
+\usepackage{url}
+
+\journal{Smart Agricultural Technology}
+
+\begin{document}
+
+\begin{frontmatter}
+
+\title{KisanRakshak AI: an open decision-support architecture for multi-factor crop disease and pest risk with calibrated expert escalation}
+
+\author{Author Name}
+% TODO: author metadata
+\affiliation{organization={Institution Name}, city={City}, country={Country}}
+% TODO: affiliation
+
+\begin{abstract}
+This paper presents KisanRakshak AI, an open decision-support architecture for crop disease and pest risk in smallholder agriculture. The architecture joins leaf and pest-trap observations with weather, crop stage, farm location, and historical outbreak context through a typed schema layer and a weighted late-fusion component that records missing modalities. Low-confidence assessments pass through a calibrated escalation gate with a bounded expert-review budget and an audit log. A rule-based digital twin explains risk through deterministic causal rules, and an inspectable economic model maps the assessment to an urgency tier. A template-grounded, role-aware, multilingual advisory layer returns sourced guidance, while a federated decision-aggregation design specifies how aggregate decision statistics can be combined across edge nodes. The repository implements this design as a deterministic simulation harness with versioned schemas, tests, captured synthetic runs, and a reproducible build. The contribution is architectural and design-level: all quantitative outputs are illustrative and synthetic, and no field validation, hardware deployment, farmer study, or predictive-performance claim is made. The paper makes the design decisions, data contracts, failure boundaries, and open limitations explicit so that later field studies can test them.
+\end{abstract}
+
+\begin{keyword}
+crop disease \sep pest risk \sep decision support \sep multimodal fusion \sep calibrated expert escalation \sep digital twin \sep smallholder agriculture
+\end{keyword}
+
+\end{frontmatter}
+
+\input{sections/01_introduction}
+\input{sections/02_related_work}
+\input{sections/03_problem_framing}
+\input{sections/04_architecture}
+\input{sections/05_design_decisions}
+\input{sections/06_expert_validation}
+\input{sections/07_geospatial_layer}
+\input{sections/08_multilingual_role}
+\input{sections/09_evaluation_approach}
+\input{sections/10_limitations}
+\input{sections/11_future_work}
+\input{sections/12_conclusion}
+
+\bibliographystyle{elsarticle-num}
+\bibliography{references}
+
+\end{document}
