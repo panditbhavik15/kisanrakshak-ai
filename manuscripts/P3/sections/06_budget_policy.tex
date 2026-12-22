@@ -1,0 +1,44 @@
+\section{Budget policy}
+\label{sec:budget_policy}
+
+\subsection{Window definition and rollover}
+\label{subsec:window}
+
+The budget is a sliding window defined by \texttt{window\_size} and \texttt{max\_reviews\_per\_window}. When a timestep index falls outside the current window, the window resets: the start moves to the block containing the timestep, and the used count returns to zero. This keeps the cap meaningful over a long stream without requiring a separate scheduler. The parameters are illustrative placeholders; no real expert workload data exists in this study, so the window size and cap are design choices rather than validated workload figures.
+
+Figure~\ref{fig:budget_window} shows the budget window timeline for the budget\_constrained scenario, derived from \texttt{eval/outputs/phase3/budget\_constrained/decisions.csv}. The used count rises until it reaches the cap of 20 (illustrative), then stays at the cap while further low-confidence cases receive reason \texttt{budget\_exhausted}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.85\textwidth]{figures/fig6_budget_window_timeline.png}
+\caption{Budget window timeline. Illustrative, synthetic data. Source: \texttt{eval/outputs/phase3/budget\_constrained/decisions.csv}; rendered by \texttt{manuscripts/P3/figures/render\_figures.py}.}
+\label{fig:budget_window}
+\end{figure}
+
+\subsection{Hard cap semantics}
+\label{subsec:hard_cap}
+
+The cap is a hard cap. The budget grants a review only when the used count is strictly below the maximum. Under an all-low-confidence stream, the first $m$ cases in a window are granted and every subsequent case receives reason \texttt{budget\_exhausted} with \texttt{escalate=False}. This behavior is visible in the budget\_constrained scenario, where 20 of 30 cases are granted and 10 receive \texttt{budget\_exhausted} (illustrative).
+
+\subsection{Failure behavior when the budget is exhausted}
+\label{subsec:exhausted}
+
+When the budget is exhausted, the decision is still logged. The reason becomes \texttt{budget\_exhausted}, \texttt{escalate} is false, and the budget state before and after are recorded. The case is not silently dropped; it remains in the stream and can be inspected later. This is a design choice: a dropped decision would make the audit log incomplete and would hide the fact that the cap was reached.
+
+\subsection{Why the budget is a design artifact}
+\label{subsec:budget_artifact}
+
+The values in \texttt{uncertainty/config.yaml} are illustrative. \texttt{window\_size} of 100 and \texttt{max\_reviews\_per\_window} of 20 are not derived from a study of expert capacity, response time, or queue behavior. They exist so that the architecture can express a bound and so that the simulation harness can exercise the bound. Grounding these parameters in real expert workload data is future work, and it is listed as a limitation in Section~\ref{sec:limitations}.
+
+Table~\ref{tab:budget_sweep} shows how the granted count and the exhausted count move with the cap. The table is descriptive: it shows the design's response to a parameter change, not a recommended setting.
+
+\input{tables/table4_budget_sweep}
+\subsection{Edge cases}
+\label{subsec:edge_cases}
+
+A budget with \texttt{max\_reviews\_per\_window} of zero grants no reviews. Every low-confidence case receives \texttt{budget\_exhausted}. This is a valid configuration for a system that wants to record low-confidence cases without escalating them, and it is covered by the budget tests. A window size of one resets the budget every timestep, which effectively makes the cap a per-timestep cap. These edge cases are not used in the scenarios but are part of the contract.
+
+\subsection{What the sweep does not show}
+\label{subsec:sweep_limits}
+
+The budget sweep varies the cap while holding the threshold and window size fixed. It shows how the granted count and the exhausted count respond to the cap. It does not show which cap is appropriate for a real queue, because no expert workload data exists. It also does not model queueing delays, reviewer disagreement, or the effect of a review on later decisions. Those are outside the scope of this paper.

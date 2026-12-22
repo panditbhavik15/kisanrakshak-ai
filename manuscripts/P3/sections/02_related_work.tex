@@ -1,0 +1,31 @@
+\section{Related work}
+\label{sec:related_work}
+
+\subsection{Confidence calibration}
+\label{subsec:calibration}
+
+Temperature scaling is a standard post-hoc calibration method for neural network classifiers. It rescales the logits by a single scalar before the softmax and is fitted by minimizing negative log-likelihood on a held-out set \cite{guo2017calibration}. Agricultural image-classification studies report confidence scores but rarely report calibration diagnostics \cite{mohanty2016using,liu2021plant}. Its appeal for an audit-oriented system is that it has one parameter, is monotone in the raw confidence, and is easy to inspect. P3 adopts temperature scaling for exactly these reasons. The seed bibliography does not contain a verified peer-reviewed source that applies temperature scaling to crop disease or pest risk models, or that reports calibration diagnostics for such models on field data. A visible placeholder, \cite{TODO_calibration_agricultural_models}, marks that need.
+
+\subsection{Conformal prediction and abstention}
+\label{subsec:conformal}
+
+Conformal prediction provides distribution-free uncertainty quantification and can be used to decide when a model should abstain rather than predict \cite{angelopoulos2021gentle}. Selective classification formalizes the same idea: a classifier may abstain on inputs where it is not confident, and the abstention rate trades off against coverage \cite{elyaniv2010foundations}. P3 includes a conformal gate as an optional wrapper, but it is not the primary calibration path used in the evaluation, because the repository's Phase 3 runner fits a temperature scalar and uses a fixed threshold. The seed bibliography does not contain a verified source on conformal or selective methods in agricultural decision support, so a visible placeholder, \cite{TODO_conformal_agricultural_abstention}, marks that need.
+
+\subsection{Human-in-the-loop and expert validation}
+\label{subsec:hitl}
+
+Expert review is a recognized element of plant-health diagnosis, but the seed bibliography does not provide a verified source that describes an explicit escalation gate with a bounded review budget and an audit trail in an agricultural decision-support system. P3 treats human review as a designed component rather than an ad-hoc fallback: it defines the escalation condition, the budget accounting rule, the safety override for abstention, and the audit record as first-class interfaces. A visible placeholder, \cite{TODO_expert_escalation_agriculture}, marks the need for a peer-reviewed reference on human-in-the-loop workflows in agricultural decision support. The design claims in this paper rest on the repository's contracts and simulation harness, not on an empirical claim about expert behavior.
+
+\subsection{Budgeted review and selective prediction}
+\label{subsec:budgeted}
+
+Budgeted expert review is related to selective prediction, where a model abstains under a constraint on the number of accepted predictions. The seed bibliography does not contain a verified source on budgeted review policies for agricultural risk streams. P3's sliding-window budget is a design artifact: it caps the number of reviews granted in a window, and the cap is a hard cap even under an all-low-confidence stream. A visible placeholder, \cite{TODO_budgeted_review_streams}, marks the need for a reference in this area.
+
+\subsection{Gap statement}
+\label{subsec:gap}
+
+Existing work treats calibration, abstention, and expert review as separate concerns~\cite{kamilaris2018deep,liakos2018machine}. The field lacks an architecture that composes a calibrated gate with a bounded review budget and a per-decision audit trail, and that makes the budget a workload constraint rather than a correctness claim. P3's contribution is that composition, together with the explicit priority rule that an upstream abstention overrides the budget.
+\subsection{Why the placeholders are visible}
+\label{subsec:placeholders}
+
+P3 follows the same citation discipline as P1 and P2. Every citation need that the seed bibliography cannot satisfy becomes a visible \texttt{TODO\_} placeholder rather than an invented reference. The placeholders are tracked in \texttt{notes/citation\_audit.md} and \texttt{notes/placeholder\_register.md}. This keeps the manuscript honest about which claims rest on verified sources and which rest on the repository's own design. The four placeholders in this paper correspond to four distinct literature gaps: calibration on agricultural models, conformal or selective methods in agriculture, human-in-the-loop workflows in agricultural decision support, and budgeted review over risk streams.

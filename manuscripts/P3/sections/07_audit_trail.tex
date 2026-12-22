@@ -1,0 +1,11 @@
+\section{Audit trail}
+\label{sec:audit_trail}
+
+Every escalation decision is appended to an \texttt{AuditLog} with the fields listed in requirement R5: assessment identifier, timestamp, raw confidence, calibrated confidence, threshold, budget state before, budget state after, escalation flag, reason, and a note stating that the data are illustrative and synthetic. The log is written as JSONL, one record per line, so that it can be inspected with standard text tools and diffed between runs.
+
+The audit log is the mechanism by which the gate's behavior can be reconstructed. Given the log, a reviewer can see which cases were escalated, why, and what the budget state was at the time. The log does not contain the full RiskAssessment or the model inputs; it contains the decision-relevant subset, which keeps the record compact and avoids storing data that the gate did not use.
+
+The reproducibility property is that, given the same inputs and seed, the audit log is deterministic field by field, with timestamps excluded. The Phase 3 test suite includes a test that runs the same scenario twice and compares the two logs excluding timestamps. This is a design-level check: it confirms that the gate and budget are pure functions of their inputs, not that the outputs are correct in any field sense.
+The log format is chosen for transparency rather than for performance. JSONL can be read line by line, filtered with standard tools, and compared between runs with a text diff. A database would be faster and would support queries, but it would add infrastructure and would make the artifact harder to reproduce. The trade-off is appropriate for a design-level paper whose goal is inspectability.
+
+The audit log also serves as the evidence for the reproducibility claim. A reviewer who wants to check that two runs agree can compare their logs directly, excluding timestamps. This is simpler than re-running the gate in a harness, and it keeps the verification step independent of the implementation language.

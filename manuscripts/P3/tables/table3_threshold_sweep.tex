@@ -1,0 +1,22 @@
+\begin{table}[htbp]
+\centering
+\caption{Threshold sweep summary. Values are illustrative and computed on synthetic labels. Source: \texttt{eval/outputs/phase3/sweeps/threshold\_sweep.csv}.}
+\label{tab:threshold_sweep}
+\small
+\begin{tabular}{@{}llllll@{}}
+\toprule
+Scenario & Threshold & Escalation rate & Reason breakdown & ECE before & ECE after \\
+\midrule
+high\_uncertainty\_stream & 0.50 & 0.00 & \{ok: 20\} & 0.0159 & 0.0106 \\
+high\_uncertainty\_stream & 0.65 & 0.15 & \{ok: 17, low: 3\} & 0.0159 & 0.0106 \\
+high\_uncertainty\_stream & 0.70 & 0.75 & \{low: 15, ok: 5\} & 0.0159 & 0.0106 \\
+high\_uncertainty\_stream & 0.75 & 0.75 & \{low: 15, ok: 5\} & 0.0159 & 0.0106 \\
+high\_uncertainty\_stream & 0.80 & 1.00 & \{low: 20\} & 0.0159 & 0.0106 \\
+budget\_constrained & 0.50 & 0.00 & \{ok: 30\} & 0.0380 & 0.0196 \\
+budget\_constrained & 0.65 & 0.67 & \{low: 20, ok: 7, budget: 3\} & 0.0380 & 0.0196 \\
+budget\_constrained & 0.70 & 0.67 & \{low: 20, ok: 7, budget: 3\} & 0.0380 & 0.0196 \\
+budget\_constrained & 0.75 & 0.67 & \{low: 20, budget: 10\} & 0.0380 & 0.0196 \\
+budget\_constrained & 0.80 & 0.67 & \{low: 20, budget: 10\} & 0.0380 & 0.0196 \\
+\bottomrule
+\end{tabular}
+\end{table}

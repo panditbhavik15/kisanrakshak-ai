@@ -1,0 +1,24 @@
+\begin{table}[htbp]
+\centering
+\caption{Budget sweep summary. Values are illustrative and computed on synthetic labels. Source: \texttt{eval/outputs/phase3/sweeps/budget\_sweep.csv}.}
+\label{tab:budget_sweep}
+\small
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+Scenario & Max reviews/window & Escalations & Rate & Budget exhausted & Low-conf. not escalated \\
+\midrule
+high\_uncertainty\_stream & 5 & 5 & 0.25 & 10 & 10 \\
+budget\_constrained & 5 & 5 & 0.17 & 25 & 25 \\
+high\_uncertainty\_stream & 10 & 10 & 0.50 & 5 & 5 \\
+budget\_constrained & 10 & 10 & 0.33 & 20 & 20 \\
+high\_uncertainty\_stream & 15 & 15 & 0.75 & 0 & 0 \\
+budget\_constrained & 15 & 15 & 0.50 & 15 & 15 \\
+high\_uncertainty\_stream & 20 & 15 & 0.75 & 0 & 0 \\
+budget\_constrained & 20 & 20 & 0.67 & 10 & 10 \\
+high\_uncertainty\_stream & 25 & 15 & 0.75 & 0 & 0 \\
+budget\_constrained & 25 & 25 & 0.83 & 5 & 5 \\
+high\_uncertainty\_stream & 30 & 15 & 0.75 & 0 & 0 \\
+budget\_constrained & 30 & 30 & 1.00 & 0 & 0 \\
+\bottomrule
+\end{tabular}
+\end{table}

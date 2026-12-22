@@ -1,0 +1,42 @@
+\section{Escalation gate}
+\label{sec:escalation_gate}
+
+Figure~\ref{fig:uncertainty_architecture} shows the calibration and escalation gate architecture. The flow is: RiskAssessment, calibration, escalation gate, review budget, audit log, expert review queue. The gate is implemented in \texttt{uncertainty/gate.py}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.9\textwidth]{figures/fig1_uncertainty_architecture.png}
+\caption{Calibration and escalation gate architecture. Design-level diagram. Source: \texttt{docs/architecture/uncertainty.md}; rendered by \texttt{manuscripts/P3/figures/render\_figures.py}.}
+\label{fig:uncertainty_architecture}
+\end{figure}
+
+\subsection{Gate inputs and outputs}
+\label{subsec:gate_io}
+
+The gate takes an assessment identifier, a raw confidence, a calibrated confidence, an incoming escalation flag, and a timestep index. It returns an \texttt{EscalationDecision} record containing the assessment identifier, raw confidence, calibrated confidence, threshold, budget state before and after the decision, the escalation boolean, and the reason code. The output is a plain dataclass, so it can be serialized, compared, and logged without side effects beyond the budget update.
+
+\subsection{Reason taxonomy}
+\label{subsec:reason_taxonomy}
+
+Table~\ref{tab:reasons} lists the four reason codes. Each decision returns exactly one code, which makes the gate's behavior inspectable after the fact. A reviewer or auditor can group decisions by reason without re-running the gate.
+
+\input{tables/table2_reasons}
+
+\subsection{Priority rule: abstain\_policy beats budget}
+\label{subsec:priority_rule}
+
+The priority rule exists because a downstream system cannot ignore an upstream abstention signal. The fusion layer may set an escalation flag when a modality is missing or when its own confidence is below an internal threshold. That signal means the assessment should not be acted on without review. The review budget is a workload constraint, not a correctness constraint: it limits how many reviews can be granted, but it does not override a safety signal. Therefore, when the incoming flag is true, the gate grants a review with reason \texttt{abstain\_policy} even if the budget is exhausted, and it records the budget transition in the audit log.
+
+\subsection{Determinism and auditability}
+\label{subsec:determinism}
+
+Given the same inputs, configuration, and random seed, the gate produces the same sequence of decisions and the same reason codes. The budget state is a function of the timestep index and the grant history, so two runs over the same stream agree. Timestamps are the only field that varies between runs, because they are generated at append time. The audit log records both budget states so that a reviewer can reconstruct the grant decision from the log alone.
+\subsection{EscalationDecision fields}
+\label{subsec:decision_fields}
+
+The \texttt{EscalationDecision} record carries nine fields: assessment identifier, raw confidence, calibrated confidence, threshold, budget state before, budget state after, escalation boolean, reason, and (in the audit log) a synthetic-data note. Each field has a single meaning and no derived convenience field. This keeps the record small and avoids a situation where two fields disagree. The budget states are dictionaries with window start, used count, remaining count, and maximum, so a reader can reconstruct the grant decision from the record alone.
+
+\subsection{Why four reason codes}
+\label{subsec:four_reasons}
+
+Four codes are enough to distinguish the cases the gate can encounter: an upstream abstention, a low-confidence case that received a review, a low-confidence case that did not receive a review because the budget was full, and a case that did not need review. Adding more codes would make the log harder to aggregate without adding information. The codes are strings rather than an enumeration so that the JSONL log remains readable without a schema lookup, although the set is fixed by the implementation.

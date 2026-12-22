@@ -1,0 +1,56 @@
+\documentclass[preprint,12pt]{elsarticle}
+
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{amsmath}
+\usepackage{url}
+
+\journal{Smart Agricultural Technology}
+
+\begin{document}
+
+\begin{frontmatter}
+
+\title{KisanRakshak AI: calibrated expert escalation and a bounded review budget for crop disease and pest decision support}
+
+\author{Author Name}
+% TODO: author metadata
+\affiliation{organization={Institution Name}, city={City}, country={Country}}
+% TODO: affiliation
+
+\begin{abstract}
+This paper specifies the calibration, escalation-gate, and bounded-review-budget component of KisanRakshak AI, an open decision-support architecture for crop disease and pest risk. The component sits downstream of the fusion layer's RiskAssessment output and applies temperature scaling to raw confidences, routes low-confidence cases through a deterministic escalation gate with an explicit reason code, enforces a hard review-budget cap over a sliding window, and writes every decision to a JSONL audit log. The design makes expert review an architectural component rather than an ad-hoc fallback: an upstream abstention signal overrides the budget for safety, and every decision carries enough state for post-hoc inspection. The component is implemented as a deterministic simulation harness with versioned schemas, tests, captured synthetic runs, and a reproducible build. The contribution is architectural and design-level: calibration is fitted on synthetic labels, the budget parameters are illustrative placeholders, and no field validation, expert workload study, or predictive-performance claim is made. The paper states the design requirements, maps each requirement to a component and a contract, and records where the evidence ends.
+\end{abstract}
+
+\begin{keyword}
+crop disease \sep pest risk \sep calibrated escalation \sep temperature scaling \sep conformal prediction \sep bounded review budget \sep audit trail \sep smallholder agriculture
+\end{keyword}
+
+\end{frontmatter}
+
+\input{sections/01_introduction}
+\input{sections/02_related_work}
+\input{sections/03_problem}
+\input{sections/04_calibration_design}
+\input{sections/05_escalation_gate}
+\input{sections/06_budget_policy}
+\input{sections/07_audit_trail}
+\input{sections/08_simulation_evaluation}
+\input{sections/09_threats_to_validity}
+\input{sections/10_limitations}
+\input{sections/11_conclusion}
+
+\bibliographystyle{elsarticle-num}
+\bibliography{references}
+
+\section*{Declaration of Competing Interest}
+% TODO: declaration of competing interest
+
+\section*{Data Availability Statement}
+% TODO: data availability statement
+
+\section*{CRediT authorship contribution statement}
+% TODO: CRediT statement
+
+\end{document}

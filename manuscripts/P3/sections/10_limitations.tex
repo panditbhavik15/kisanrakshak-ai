@@ -1,0 +1,29 @@
+\section{Limitations}
+\label{sec:limitations}
+
+The limitations in \texttt{docs/limitations.md} apply to this paper. For P3 the relevant items are:
+
+\begin{itemize}
+\item All inputs are mock or synthetic, so no empirical field performance can be claimed.
+\item No field trial has been run, so usability and adoption claims are unsupported.
+\item No benchmark evaluation exists, so no accuracy, precision, recall, or F1 claims can be made.
+\item No real ML inference is performed; disease and pest detection return fixed mock results.
+\item Thresholds are constants in the repository, not validated policies.
+\end{itemize}
+
+P3 adds the following limitations specific to the calibration and budget component:
+
+\begin{itemize}
+\item Calibration is fitted on synthetic labels only. The fitted temperature is not a field calibration and should not be treated as one.
+\item The budget parameters are illustrative placeholders. No real expert workload data exists, so the window size and cap are not validated.
+\item No real expert review queue behavior is modeled. The audit log records decisions but does not model response time, disagreement, or reviewer capacity.
+\item No longitudinal audit analysis is performed. The scenarios are short streams, not long-term deployments.
+\item No comparison against alternative gating policies is reported.
+\end{itemize}
+
+What would change each limitation: field-labelled data for calibration; an expert workload study for the budget parameters; deployment telemetry for queue behavior; longitudinal runs for audit analysis; and a controlled comparison of gating policies on the same streams.
+\paragraph{P3-specific scope limits.}
+The paper does not compare temperature scaling with other calibrators, does not evaluate the conformal gate empirically, and does not study the effect of the budget on expert accuracy or response time. These are deliberate scope limits: the paper's contribution is the composition of the components, not a benchmark of each one. A later paper could add those comparisons without changing the architecture.
+
+\paragraph{What the repository enables.}
+The repository provides the schemas, the component implementations, the simulation runner, the tests, and the captured outputs. A researcher who wants to test a different calibrator, threshold, or budget policy can change \texttt{uncertainty/config.yaml} and rerun the Phase 3 runner, then compare the resulting audit logs. The design is intended to support that kind of experiment.

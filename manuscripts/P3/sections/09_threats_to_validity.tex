@@ -1,0 +1,19 @@
+\section{Threats to validity}
+\label{sec:threats_to_validity}
+
+\paragraph{Internal validity.}
+The calibration is fitted on 20 to 30 timesteps of synthetic labels. At that sample size the fitted temperature is not a stable estimator. The grid search is coarse and may miss a better value. These are properties of the simulation harness, not of a field study.
+
+\paragraph{External validity.}
+There is no field deployment, no real expert review workload, and no real expert queue behavior. The budget parameters are illustrative placeholders. The scenarios are synthetic streams with fixed confidence patterns, not observations from farms.
+
+\paragraph{Construct validity.}
+ECE on synthetic labels does not equal calibration on real distributions. The reason codes describe the gate's behavior but do not establish that the gate's decisions are correct in any clinical or agronomic sense. The audit log records decisions but does not establish that the recorded decisions led to better outcomes.
+
+\paragraph{Conclusion validity.}
+No statistical inference is performed. No comparison against alternative gating policies is reported. The threshold sweep is descriptive: it shows how the escalation rate moves with the threshold, not which threshold is optimal. No effect sizes, confidence intervals, or significance tests are claimed.
+\paragraph{Measurement threat.}
+The ECE diagnostic depends on the number of bins and on the sample size. With 10 bins and 20 timesteps, some bins are empty and the estimate is unstable. A different binning scheme would give a different number. The paper reports the value as an illustration of the method, not as a measurement.
+
+\paragraph{Implementation threat.}
+The gate and budget are implemented in Python with a small surface area, and the tests cover the documented behavior. A reimplementation in another language could differ in floating-point rounding or in the window reset logic. The audit log's determinism claim holds within the reference implementation.

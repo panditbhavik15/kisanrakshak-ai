@@ -1,0 +1,40 @@
+working_title: "KisanRakshak AI: calibrated expert escalation and a bounded review budget for crop disease and pest decision support"
+claim: >
+  KisanRakshak AI specifies a calibration, escalation-gate, and bounded-review-budget
+  component that sits downstream of the fusion layer's RiskAssessment: it applies
+  temperature scaling to raw confidences, routes low-confidence cases through a
+  deterministic escalation gate with an explicit reason code, enforces a hard
+  review-budget cap over a sliding window, and writes every decision to a JSONL
+  audit log. The component is implemented as an open research artifact with
+  deterministic simulation runners, and all quantitative outputs are illustrative
+  and synthetic; no field calibration, no real expert workload, and no deployment
+  telemetry are claimed.
+code_directories:
+  - uncertainty
+  - sim
+  - eval
+  - docs
+  - schemas
+  - utils
+primary_figures:
+  - docs/architecture/uncertainty.md
+  - eval/outputs/phase3/figures/reliability_before_after.png
+  - eval/outputs/phase3/figures/escalation_rate_vs_threshold.png
+  - eval/outputs/phase3/figures/budget_adherence.png
+  - eval/outputs/phase3/figures/reason_breakdown.png
+primary_tables:
+  - uncertainty/config.yaml
+  - docs/architecture/uncertainty.md
+  - eval/outputs/phase3/sweeps/threshold_sweep.csv
+  - eval/outputs/phase3/sweeps/budget_sweep.csv
+reproduction_commands:
+  - "python -m utils.schema_validator"
+  - "python -m pytest -q"
+  - "python -m sim.p3_runner --scenario high_uncertainty_stream --out eval/outputs/phase3/high_uncertainty_stream --threshold 0.75 --window 100 --max-reviews 20 --temperature FIT"
+  - "python -m sim.p3_runner --scenario budget_constrained --out eval/outputs/phase3/budget_constrained --threshold 0.75 --window 100 --max-reviews 20 --temperature FIT"
+  - "python -m benchmark.run_benchmark --scenario p7_typical --out eval/outputs/phase7/benchmark"
+test_files:
+  - tests/test_uncertainty.py
+  - tests/test_sim_p3.py
+  - tests/test_schemas.py
+limitations_file: docs/limitations.md

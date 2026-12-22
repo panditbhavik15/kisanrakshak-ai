@@ -1,0 +1,64 @@
+\section{Simulation evaluation}
+\label{sec:simulation_evaluation}
+
+The evaluation is design-level. Two named scenarios exercise the gate, budget, and audit machinery end to end through the Phase 3 simulation runner:
+
+\begin{itemize}
+\item \texttt{high\_uncertainty\_stream}: 20 timesteps with a wide confidence spread.
+\item \texttt{budget\_constrained}: 30 timesteps with a budget that is exhausted in the first window.
+\end{itemize}
+
+Figure~\ref{fig:reliability} shows reliability before and after calibration on the synthetic labels. Figure~\ref{fig:escalation_sweep} shows how the escalation rate moves with the threshold. Figure~\ref{fig:budget_adherence} shows budget adherence in the budget\_constrained scenario. Figure~\ref{fig:reason_breakdown} shows the reason breakdown across both scenarios. Table~\ref{tab:threshold_sweep} gives the threshold sweep summary.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.75\textwidth]{figures/fig2_reliability_before_after.png}
+\caption{Reliability before and after calibration. Illustrative, synthetic data. Source: \texttt{eval/outputs/phase3/figures/reliability\_before\_after.png}.}
+\label{fig:reliability}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.75\textwidth]{figures/fig3_escalation_rate_vs_threshold.png}
+\caption{Escalation rate versus threshold. Illustrative, synthetic data. Source: \texttt{eval/outputs/phase3/figures/escalation\_rate\_vs\_threshold.png}.}
+\label{fig:escalation_sweep}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.75\textwidth]{figures/fig4_budget_adherence.png}
+\caption{Budget adherence in the budget\_constrained scenario. Illustrative, synthetic data. Source: \texttt{eval/outputs/phase3/figures/budget\_adherence.png}.}
+\label{fig:budget_adherence}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.75\textwidth]{figures/fig5_reason_breakdown.png}
+\caption{Reason breakdown across the two scenarios. Illustrative, synthetic data. Source: \texttt{eval/outputs/phase3/figures/reason\_breakdown.png}.}
+\label{fig:reason_breakdown}
+\end{figure}
+
+\input{tables/table3_threshold_sweep}
+\input{tables/table1_config}
+
+Design-level observations, each framed as illustrative:
+
+\begin{itemize}
+\item In \texttt{budget\_constrained}, at least one decision with reason \texttt{budget\_exhausted} appears, and the granted escalations never exceed \texttt{max\_reviews\_per\_window} in any window.
+\item In \texttt{high\_uncertainty\_stream}, the reason breakdown includes \texttt{low\_confidence} and \texttt{ok}; on the synthetic labels, temperature scaling reduced ECE from 0.0159 to 0.0106 (illustrative, synthetic).
+\item The threshold sweep shows how the escalation rate moves with the threshold. This is a design-level observation about the gate's sensitivity, not a validation of any particular threshold.
+\item Table~\ref{tab:config} lists the configuration parameters. None is field-validated.
+\end{itemize}
+
+These are not performance results. No accuracy, precision, recall, or F1 is reported. ECE and Brier-related diagnostics appear only as illustrative values on synthetic labels. Every mention of a calibrated probability is in the context of the method or the design decision, not a claim about real-world use.
+
+Reproducibility paragraph. The Docker image and CI workflow allow one-command regeneration of all figures and tables, consistent with the reproducible artifact described in \cite{pandit_p1_preprint_pending} and the fusion layer output contract described in \cite{pandit_p2_preprint_pending}. The reproduction commands are listed in the Phase 3 README files and in \texttt{docs/publication\_manifest/P3.yaml}. The test suite verifies the gate, budget, and audit behavior on synthetic inputs.
+
+\paragraph{Future work.}
+[FUTURE WORK: calibration on field-labelled data; expert workload study to ground the budget parameters; longitudinal audit analysis; comparison against alternative gating policies.]
+The two scenarios were chosen to exercise different parts of the design. \texttt{high\_uncertainty\_stream} has a wide confidence spread, so it produces both \texttt{low\_confidence} and \texttt{ok} decisions and shows the gate's sensitivity to the threshold. \texttt{budget\_constrained} has enough low-confidence cases to exhaust the budget, so it shows the \texttt{budget\_exhausted} path and the hard cap. Together they cover the four reason codes across two distinct input patterns.
+
+The figures are captured outputs of the simulation runner, not redrawn illustrations. Figure~\ref{fig:reliability} is produced from \texttt{high\_uncertainty\_stream/decisions.csv}; Figure~\ref{fig:budget_adherence} is produced from \texttt{budget\_constrained/decisions.csv}; Figure~\ref{fig:reason\_breakdown} aggregates both. This keeps the paper's numbers tied to files that a reader can regenerate.
+
+\paragraph{What would change the evaluation.}
+A field evaluation would replace the synthetic streams with traces from a deployed system, fit the temperature on field-labelled data, and compare the gate's decisions with expert judgments. None of that is present in the repository, so it is listed as future work rather than as a result.

@@ -1,0 +1,15 @@
+\begin{table}[htbp]
+\centering
+\caption{Escalation reason taxonomy. Priority rule: an incoming abstention signal (\texttt{escalation\_flag=True}) overrides the budget, so \texttt{abstain\_policy} is returned even when the budget is exhausted. Source: \texttt{uncertainty/gate.py}.}
+\label{tab:reasons}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Reason & Meaning & When returned \\
+\midrule
+abstain\_policy & Upstream abstention signal present & \texttt{incoming\_escalation\_flag} is true \\
+low\_confidence & Calibrated confidence below threshold and budget available & \texttt{calibrated\_confidence < threshold} and review granted \\
+budget\_exhausted & Calibrated confidence below threshold but budget full & \texttt{calibrated\_confidence < threshold} and no review granted \\
+ok & Calibrated confidence at or above threshold & \texttt{calibrated\_confidence >= threshold} \\
+\bottomrule
+\end{tabular}
+\end{table}
