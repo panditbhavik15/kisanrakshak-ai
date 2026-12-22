@@ -91,6 +91,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: phase-8g-paper-p7-draft
       - name: Install TeX Live
         run: |
           sudo apt-get update
