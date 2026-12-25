@@ -4,6 +4,7 @@ import {
   Bell,
   Bug,
   ClipboardCheck,
+  FlaskConical,
   History,
   Leaf,
   Map,
@@ -31,6 +32,7 @@ const farmerLinks = [
 
 const adminLinks = [
   { to: "/admin", key: "nav.admin", icon: Users },
+  { to: "/robustness", key: "nav.robustness", icon: FlaskConical },
   { to: "/map", key: "nav.map", icon: Map },
   { to: "/expert", key: "nav.expert", icon: ClipboardCheck },
   { to: "/alerts", key: "nav.alerts", icon: Bell },

@@ -14,6 +14,7 @@ const ExpertValidation = lazy(() => import("@/pages/ExpertValidation"));
 const Alerts = lazy(() => import("@/pages/Alerts"));
 const FarmHistory = lazy(() => import("@/pages/FarmHistory"));
 const AdminDashboard = lazy(() => import("@/pages/AdminDashboard"));
+const RobustnessDashboard = lazy(() => import("@/pages/RobustnessDashboard"));
 
 function PageFallback() {
   return (
@@ -39,6 +40,7 @@ export default function App() {
           <Route path="/alerts" element={<Alerts />} />
           <Route path="/history" element={<FarmHistory />} />
           <Route path="/admin" element={<AdminDashboard />} />
+          <Route path="/robustness" element={<RobustnessDashboard />} />
         </Route>
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>

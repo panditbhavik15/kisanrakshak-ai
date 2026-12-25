@@ -1,0 +1,17 @@
+corruption,family,accuracy,macro_f1,accuracy_drop,relative_retention
+brightness_low,brightness,0.25,0.1,0.75,0.25
+brightness_high,brightness,0.7083,0.6278,0.2917,0.7083
+contrast_low,contrast,0.25,0.1,0.75,0.25
+contrast_high,contrast,0.5312,0.4797,0.4688,0.5312
+blur_mild,gaussian_blur,0.7188,0.658,0.2812,0.7188
+blur_strong,gaussian_blur,0.5521,0.5075,0.4479,0.5521
+noise_mild,gaussian_noise,1.0,1.0,0.0,1.0
+noise_strong,gaussian_noise,0.7083,0.6332,0.2917,0.7083
+jpeg_q40,jpeg_compression,0.9896,0.9896,0.0104,0.9896
+jpeg_q15,jpeg_compression,0.9688,0.9687,0.0312,0.9688
+rotate_pos15,rotation,1.0,1.0,0.0,1.0
+rotate_neg15,rotation,1.0,1.0,0.0,1.0
+crop_80,center_crop,1.0,1.0,0.0,1.0
+crop_65,center_crop,0.9792,0.9794,0.0208,0.9792
+bg_shift_mild,background_variation,1.0,1.0,0.0,1.0
+bg_shift_strong,background_variation,0.9792,0.9791,0.0208,0.9792

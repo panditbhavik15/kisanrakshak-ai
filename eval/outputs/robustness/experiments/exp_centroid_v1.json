@@ -1,0 +1,30 @@
+{
+  "experiment_id": "exp_centroid_v1",
+  "model_name": "RGBCentroidBaseline",
+  "model_version": "1.0.0",
+  "dataset_name": "SYNTHETIC_IMAGE_FIXTURE",
+  "dataset_version": "phase2-v1",
+  "config": {
+    "seed": 42,
+    "abstention_threshold": 0.65,
+    "n_bins": 10
+  },
+  "metrics": {
+    "clean_accuracy": 0.625,
+    "clean_macro_f1": 0.6099,
+    "mean_corrupted_accuracy": 0.5345,
+    "domain_accuracy": 0.5556,
+    "ece": 0.2024,
+    "brier_score": 0.2676,
+    "scorecard_composite": 0.6607
+  },
+  "reproducibility": {
+    "timestamp_utc": "2026-12-25T07:25:02.739014+00:00",
+    "seed": 42,
+    "git_commit": "7f279aa",
+    "python_version": "3.14.3",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "numpy_version": "2.4.6",
+    "pillow_version": "11.3.0"
+  }
+}

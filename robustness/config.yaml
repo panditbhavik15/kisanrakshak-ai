@@ -1,0 +1,48 @@
+# KisanRakshak AI — Phase 2 Robustness & Validation Configuration
+# All weights and thresholds are explicit research defaults, NOT empirically
+# validated field standards. Adjust and record in experiment metadata.
+
+seed: 42
+
+corruptions:
+  brightness:
+    factors: [0.5, 1.5]
+  contrast:
+    factors: [0.5, 1.5]
+  gaussian_blur:
+    radii: [1.5, 3.0]
+  gaussian_noise:
+    sigmas: [12.0, 28.0]
+  jpeg_compression:
+    qualities: [40, 15]
+  rotation:
+    angles: [15.0, -15.0]
+  center_crop:
+    ratios: [0.8, 0.65]
+  background_variation:
+    strengths: [0.4, 0.75]
+
+calibration:
+  n_bins: 10
+  confidence_thresholds: [0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9]
+  abstention_threshold: 0.65
+
+failure_analysis:
+  high_confidence_threshold: 0.75
+  max_gallery_items: 24
+
+statistics:
+  bootstrap_resamples: 500
+  confidence_level: 0.95
+  min_class_count_warning: 10
+  mcnemar_exact_threshold: 25
+
+# Explicit scorecard weighting (must sum to 1.0).
+# No arbitrary letter grades or rankings are produced.
+scorecard:
+  weights:
+    clean_performance: 0.25
+    corruption_robustness: 0.25
+    domain_generalization: 0.20
+    calibration_quality: 0.15
+    abstention_performance: 0.15

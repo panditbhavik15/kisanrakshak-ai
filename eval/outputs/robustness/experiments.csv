@@ -1,0 +1,3 @@
+experiment_id,model_name,model_version,dataset_name,dataset_version,seed,timestamp_utc,git_commit,clean_accuracy,clean_macro_f1,mean_corrupted_accuracy,domain_accuracy,ece,brier_score,scorecard_composite
+exp_logreg_v1,ColorTextureLogReg,1.0.0,SYNTHETIC_IMAGE_FIXTURE,phase2-v1,42,2026-12-25T07:25:02.240605+00:00,7f279aa,1.0,1.0,0.7897,0.9271,0.0207,0.0603,0.9072
+exp_centroid_v1,RGBCentroidBaseline,1.0.0,SYNTHETIC_IMAGE_FIXTURE,phase2-v1,42,2026-12-25T07:25:02.739014+00:00,7f279aa,0.625,0.6099,0.5345,0.5556,0.2024,0.2676,0.6607

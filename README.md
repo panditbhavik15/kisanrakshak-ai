@@ -38,6 +38,7 @@ Detailed diagrams live in docs/architecture/.
 | benchmark | Benchmark harness | benchmark/ |
 | sim | Scenario runners | sim/README.md |
 | eval | Sweeps and outputs | eval/outputs/ |
+| robustness | Phase 2 image robustness, domain shift, calibration, failure analysis, scorecard, stats & experiment manager | docs/research/robustness_methodology.md |
 
 ## Quickstart
 
@@ -82,6 +83,14 @@ Run one Phase 5 sim scenario:
 ```
 python -m sim.p5_runner --scenario p5_full_pipeline_typical --out eval/outputs/phase5/p5_full_pipeline_typical
 ```
+
+Run the Phase 2 Robustness & Validation Engine (offline, ₹0, exports dashboard JSON):
+
+```
+python -m robustness.runner --out eval/outputs/robustness --export-ui src/data/robustnessReport.json --seed 42
+```
+
+Dashboard route: `/robustness` (Robustness Lab, available in the Admin sidebar).
 
 ### Frontend (dashboard)
 
