@@ -1,0 +1,464 @@
+[
+  {
+    "image_id": "field_lighting_077",
+    "domain": "field_lighting",
+    "corruption": "clean",
+    "true_label": "yellow_rust",
+    "pred_label": "early_blight",
+    "confidence": 0.9999,
+    "high_confidence_error": true,
+    "abstained": false,
+    "image_path": "eval\\outputs\\robustness\\fixtures\\field_lighting\\yellow_rust\\yellow_rust_005.png",
+    "observed": {
+      "fact": "Predicted 'early_blight' (conf=1.000) for true label 'yellow_rust' in domain 'field_lighting' (clean).",
+      "is_high_confidence_error": true
+    },
+    "hypothesized_cause": {
+      "status": "HYPOTHESIZED_UNVERIFIED",
+      "possible_causes": [
+        "Possible domain-shift effect on 'field_lighting' relative to training distribution.",
+        "High-confidence misclassification: possible overlapping visual cues or miscalibration."
+      ]
+    }
+  },
+  {
+    "image_id": "field_lighting_010",
+    "domain": "field_lighting",
+    "corruption": "clean",
+    "true_label": "healthy",
+    "pred_label": "early_blight",
+    "confidence": 0.9976,
+    "high_confidence_error": true,
+    "abstained": false,
+    "image_path": "eval\\outputs\\robustness\\fixtures\\field_lighting\\healthy\\healthy_010.png",
+    "observed": {
+      "fact": "Predicted 'early_blight' (conf=0.998) for true label 'healthy' in domain 'field_lighting' (clean).",
+      "is_high_confidence_error": true
+    },
+    "hypothesized_cause": {
+      "status": "HYPOTHESIZED_UNVERIFIED",
+      "possible_causes": [
+        "Possible domain-shift effect on 'field_lighting' relative to training distribution.",
+        "High-confidence misclassification: possible overlapping visual cues or miscalibration."
+      ]
+    }
+  },
+  {
+    "image_id": "field_lighting_090",
+    "domain": "field_lighting",
+    "corruption": "clean",
+    "true_label": "yellow_rust",
+    "pred_label": "early_blight",
+    "confidence": 0.9963,
+    "high_confidence_error": true,
+    "abstained": false,
+    "image_path": "eval\\outputs\\robustness\\fixtures\\field_lighting\\yellow_rust\\yellow_rust_018.png",
+    "observed": {
+      "fact": "Predicted 'early_blight' (conf=0.996) for true label 'yellow_rust' in domain 'field_lighting' (clean).",
+      "is_high_confidence_error": true
+    },
+    "hypothesized_cause": {
+      "status": "HYPOTHESIZED_UNVERIFIED",
+      "possible_causes": [
+        "Possible domain-shift effect on 'field_lighting' relative to training distribution.",
+        "High-confidence misclassification: possible overlapping visual cues or miscalibration."
+      ]
+    }
+  },
+  {
+    "image_id": "field_lighting_072",
+    "domain": "field_lighting",
+    "corruption": "clean",
+    "true_label": "yellow_rust",
+    "pred_label": "early_blight",
+    "confidence": 0.991,
+    "high_confidence_error": true,
+    "abstained": false,
+    "image_path": "eval\\outputs\\robustness\\fixtures\\field_lighting\\yellow_rust\\yellow_rust_000.png",
+    "observed": {
+      "fact": "Predicted 'early_blight' (conf=0.991) for true label 'yellow_rust' in domain 'field_lighting' (clean).",
+      "is_high_confidence_error": true
+    },
+    "hypothesized_cause": {
+      "status": "HYPOTHESIZED_UNVERIFIED",
+      "possible_causes": [
+        "Possible domain-shift effect on 'field_lighting' relative to training distribution.",
+        "High-confidence misclassification: possible overlapping visual cues or miscalibration."
+      ]
+    }
+  },
+  {
+    "image_id": "field_lighting_073",
+    "domain": "field_lighting",
+    "corruption": "clean",
+    "true_label": "yellow_rust",
+    "pred_label": "early_blight",
+    "confidence": 0.9896,
+    "high_confidence_error": true,
+    "abstained": false,
+    "image_path": "eval\\outputs\\robustness\\fixtures\\field_lighting\\yellow_rust\\yellow_rust_001.png",
+    "observed": {
+      "fact": "Predicted 'early_blight' (conf=0.990) for true label 'yellow_rust' in domain 'field_lighting' (clean).",
+      "is_high_confidence_error": true
+    },
+    "hypothesized_cause": {
+      "status": "HYPOTHESIZED_UNVERIFIED",
+      "possible_causes": [
+        "Possible domain-shift effect on 'field_lighting' relative to training distribution.",
+        "High-confidence misclassification: possible overlapping visual cues or miscalibration."
+      ]
+    }
+  },
+  {
+    "image_id": "field_lighting_087",
+    "domain": "field_lighting",
+    "corruption": "clean",
+    "true_label": "yellow_rust",
+    "pred_label": "early_blight",
+    "confidence": 0.9854,
+    "high_confidence_error": true,
+    "abstained": false,
+    "image_path": "eval\\outputs\\robustness\\fixtures\\field_lighting\\yellow_rust\\yellow_rust_015.png",
+    "observed": {
+      "fact": "Predicted 'early_blight' (conf=0.985) for true label 'yellow_rust' in domain 'field_lighting' (clean).",
+      "is_high_confidence_error": true
+    },
+    "hypothesized_cause": {
+      "status": "HYPOTHESIZED_UNVERIFIED",
+      "possible_causes": [
+        "Possible domain-shift effect on 'field_lighting' relative to training distribution.",
+        "High-confidence misclassification: possible overlapping visual cues or miscalibration."
+      ]
+    }
+  },
+  {
+    "image_id": "field_lighting_008",
+    "domain": "field_lighting",
+    "corruption": "clean",
+    "true_label": "healthy",
+    "pred_label": "early_blight",
+    "confidence": 0.933,
+    "high_confidence_error": true,
+    "abstained": false,
+    "image_path": "eval\\outputs\\robustness\\fixtures\\field_lighting\\healthy\\healthy_008.png",
+    "observed": {
+      "fact": "Predicted 'early_blight' (conf=0.933) for true label 'healthy' in domain 'field_lighting' (clean).",
+      "is_high_confidence_error": true
+    },
+    "hypothesized_cause": {
+      "status": "HYPOTHESIZED_UNVERIFIED",
+      "possible_causes": [
+        "Possible domain-shift effect on 'field_lighting' relative to training distribution.",
+        "High-confidence misclassification: possible overlapping visual cues or miscalibration."
+      ]
+    }
+  },
+  {
+    "image_id": "field_lighting_065",
+    "domain": "field_lighting",
+    "corruption": "clean",
+    "true_label": "late_blight",
+    "pred_label": "early_blight",
+    "confidence": 0.8877,
+    "high_confidence_error": true,
+    "abstained": false,
+    "image_path": "eval\\outputs\\robustness\\fixtures\\field_lighting\\late_blight\\late_blight_017.png",
+    "observed": {
+      "fact": "Predicted 'early_blight' (conf=0.888) for true label 'late_blight' in domain 'field_lighting' (clean).",
+      "is_high_confidence_error": true
+    },
+    "hypothesized_cause": {
+      "status": "HYPOTHESIZED_UNVERIFIED",
+      "possible_causes": [
+        "Possible domain-shift effect on 'field_lighting' relative to training distribution.",
+        "High-confidence misclassification: possible overlapping visual cues or miscalibration."
+      ]
+    }
+  },
+  {
+    "image_id": "field_lighting_037",
+    "domain": "field_lighting",
+    "corruption": "clean",
+    "true_label": "early_blight",
+    "pred_label": "late_blight",
+    "confidence": 0.8827,
+    "high_confidence_error": true,
+    "abstained": false,
+    "image_path": "eval\\outputs\\robustness\\fixtures\\field_lighting\\early_blight\\early_blight_013.png",
+    "observed": {
+      "fact": "Predicted 'late_blight' (conf=0.883) for true label 'early_blight' in domain 'field_lighting' (clean).",
+      "is_high_confidence_error": true
+    },
+    "hypothesized_cause": {
+      "status": "HYPOTHESIZED_UNVERIFIED",
+      "possible_causes": [
+        "Possible domain-shift effect on 'field_lighting' relative to training distribution.",
+        "High-confidence misclassification: possible overlapping visual cues or miscalibration."
+      ]
+    }
+  },
+  {
+    "image_id": "field_lighting_005",
+    "domain": "field_lighting",
+    "corruption": "clean",
+    "true_label": "healthy",
+    "pred_label": "early_blight",
+    "confidence": 0.8293,
+    "high_confidence_error": true,
+    "abstained": false,
+    "image_path": "eval\\outputs\\robustness\\fixtures\\field_lighting\\healthy\\healthy_005.png",
+    "observed": {
+      "fact": "Predicted 'early_blight' (conf=0.829) for true label 'healthy' in domain 'field_lighting' (clean).",
+      "is_high_confidence_error": true
+    },
+    "hypothesized_cause": {
+      "status": "HYPOTHESIZED_UNVERIFIED",
+      "possible_causes": [
+        "Possible domain-shift effect on 'field_lighting' relative to training distribution.",
+        "High-confidence misclassification: possible overlapping visual cues or miscalibration."
+      ]
+    }
+  },
+  {
+    "image_id": "smartphone_compressed_077",
+    "domain": "smartphone_compressed",
+    "corruption": "clean",
+    "true_label": "yellow_rust",
+    "pred_label": "early_blight",
+    "confidence": 0.8241,
+    "high_confidence_error": true,
+    "abstained": false,
+    "image_path": "eval\\outputs\\robustness\\fixtures\\smartphone_compressed\\yellow_rust\\yellow_rust_005.png",
+    "observed": {
+      "fact": "Predicted 'early_blight' (conf=0.824) for true label 'yellow_rust' in domain 'smartphone_compressed' (clean).",
+      "is_high_confidence_error": true
+    },
+    "hypothesized_cause": {
+      "status": "HYPOTHESIZED_UNVERIFIED",
+      "possible_causes": [
+        "Possible domain-shift effect on 'smartphone_compressed' relative to training distribution.",
+        "High-confidence misclassification: possible overlapping visual cues or miscalibration."
+      ]
+    }
+  },
+  {
+    "image_id": "field_lighting_079",
+    "domain": "field_lighting",
+    "corruption": "clean",
+    "true_label": "yellow_rust",
+    "pred_label": "healthy",
+    "confidence": 0.7573,
+    "high_confidence_error": true,
+    "abstained": false,
+    "image_path": "eval\\outputs\\robustness\\fixtures\\field_lighting\\yellow_rust\\yellow_rust_007.png",
+    "observed": {
+      "fact": "Predicted 'healthy' (conf=0.757) for true label 'yellow_rust' in domain 'field_lighting' (clean).",
+      "is_high_confidence_error": true
+    },
+    "hypothesized_cause": {
+      "status": "HYPOTHESIZED_UNVERIFIED",
+      "possible_causes": [
+        "Possible domain-shift effect on 'field_lighting' relative to training distribution.",
+        "High-confidence misclassification: possible overlapping visual cues or miscalibration."
+      ]
+    }
+  },
+  {
+    "image_id": "field_lighting_022",
+    "domain": "field_lighting",
+    "corruption": "clean",
+    "true_label": "healthy",
+    "pred_label": "early_blight",
+    "confidence": 0.7401,
+    "high_confidence_error": false,
+    "abstained": false,
+    "image_path": "eval\\outputs\\robustness\\fixtures\\field_lighting\\healthy\\healthy_022.png",
+    "observed": {
+      "fact": "Predicted 'early_blight' (conf=0.740) for true label 'healthy' in domain 'field_lighting' (clean).",
+      "is_high_confidence_error": false
+    },
+    "hypothesized_cause": {
+      "status": "HYPOTHESIZED_UNVERIFIED",
+      "possible_causes": [
+        "Possible domain-shift effect on 'field_lighting' relative to training distribution.",
+        "Low-confidence error: ambiguous visual features or borderline class boundary."
+      ]
+    }
+  },
+  {
+    "image_id": "field_lighting_080",
+    "domain": "field_lighting",
+    "corruption": "clean",
+    "true_label": "yellow_rust",
+    "pred_label": "early_blight",
+    "confidence": 0.6886,
+    "high_confidence_error": false,
+    "abstained": false,
+    "image_path": "eval\\outputs\\robustness\\fixtures\\field_lighting\\yellow_rust\\yellow_rust_008.png",
+    "observed": {
+      "fact": "Predicted 'early_blight' (conf=0.689) for true label 'yellow_rust' in domain 'field_lighting' (clean).",
+      "is_high_confidence_error": false
+    },
+    "hypothesized_cause": {
+      "status": "HYPOTHESIZED_UNVERIFIED",
+      "possible_causes": [
+        "Possible domain-shift effect on 'field_lighting' relative to training distribution.",
+        "Low-confidence error: ambiguous visual features or borderline class boundary."
+      ]
+    }
+  },
+  {
+    "image_id": "field_lighting_085",
+    "domain": "field_lighting",
+    "corruption": "clean",
+    "true_label": "yellow_rust",
+    "pred_label": "healthy",
+    "confidence": 0.6857,
+    "high_confidence_error": false,
+    "abstained": false,
+    "image_path": "eval\\outputs\\robustness\\fixtures\\field_lighting\\yellow_rust\\yellow_rust_013.png",
+    "observed": {
+      "fact": "Predicted 'healthy' (conf=0.686) for true label 'yellow_rust' in domain 'field_lighting' (clean).",
+      "is_high_confidence_error": false
+    },
+    "hypothesized_cause": {
+      "status": "HYPOTHESIZED_UNVERIFIED",
+      "possible_causes": [
+        "Possible domain-shift effect on 'field_lighting' relative to training distribution.",
+        "Low-confidence error: ambiguous visual features or borderline class boundary."
+      ]
+    }
+  },
+  {
+    "image_id": "field_lighting_048",
+    "domain": "field_lighting",
+    "corruption": "clean",
+    "true_label": "late_blight",
+    "pred_label": "early_blight",
+    "confidence": 0.6367,
+    "high_confidence_error": false,
+    "abstained": true,
+    "image_path": "eval\\outputs\\robustness\\fixtures\\field_lighting\\late_blight\\late_blight_000.png",
+    "observed": {
+      "fact": "Predicted 'early_blight' (conf=0.637) for true label 'late_blight' in domain 'field_lighting' (clean).",
+      "is_high_confidence_error": false
+    },
+    "hypothesized_cause": {
+      "status": "HYPOTHESIZED_UNVERIFIED",
+      "possible_causes": [
+        "Possible domain-shift effect on 'field_lighting' relative to training distribution.",
+        "Low-confidence error: ambiguous visual features or borderline class boundary."
+      ]
+    }
+  },
+  {
+    "image_id": "smartphone_compressed_058",
+    "domain": "smartphone_compressed",
+    "corruption": "clean",
+    "true_label": "late_blight",
+    "pred_label": "healthy",
+    "confidence": 0.6216,
+    "high_confidence_error": false,
+    "abstained": true,
+    "image_path": "eval\\outputs\\robustness\\fixtures\\smartphone_compressed\\late_blight\\late_blight_010.png",
+    "observed": {
+      "fact": "Predicted 'healthy' (conf=0.622) for true label 'late_blight' in domain 'smartphone_compressed' (clean).",
+      "is_high_confidence_error": false
+    },
+    "hypothesized_cause": {
+      "status": "HYPOTHESIZED_UNVERIFIED",
+      "possible_causes": [
+        "Possible domain-shift effect on 'smartphone_compressed' relative to training distribution.",
+        "Low-confidence error: ambiguous visual features or borderline class boundary."
+      ]
+    }
+  },
+  {
+    "image_id": "field_lighting_017",
+    "domain": "field_lighting",
+    "corruption": "clean",
+    "true_label": "healthy",
+    "pred_label": "early_blight",
+    "confidence": 0.5756,
+    "high_confidence_error": false,
+    "abstained": true,
+    "image_path": "eval\\outputs\\robustness\\fixtures\\field_lighting\\healthy\\healthy_017.png",
+    "observed": {
+      "fact": "Predicted 'early_blight' (conf=0.576) for true label 'healthy' in domain 'field_lighting' (clean).",
+      "is_high_confidence_error": false
+    },
+    "hypothesized_cause": {
+      "status": "HYPOTHESIZED_UNVERIFIED",
+      "possible_causes": [
+        "Possible domain-shift effect on 'field_lighting' relative to training distribution.",
+        "Low-confidence error: ambiguous visual features or borderline class boundary."
+      ]
+    }
+  },
+  {
+    "image_id": "smartphone_compressed_068",
+    "domain": "smartphone_compressed",
+    "corruption": "clean",
+    "true_label": "late_blight",
+    "pred_label": "healthy",
+    "confidence": 0.5452,
+    "high_confidence_error": false,
+    "abstained": true,
+    "image_path": "eval\\outputs\\robustness\\fixtures\\smartphone_compressed\\late_blight\\late_blight_020.png",
+    "observed": {
+      "fact": "Predicted 'healthy' (conf=0.545) for true label 'late_blight' in domain 'smartphone_compressed' (clean).",
+      "is_high_confidence_error": false
+    },
+    "hypothesized_cause": {
+      "status": "HYPOTHESIZED_UNVERIFIED",
+      "possible_causes": [
+        "Possible domain-shift effect on 'smartphone_compressed' relative to training distribution.",
+        "Low-confidence error: ambiguous visual features or borderline class boundary."
+      ]
+    }
+  },
+  {
+    "image_id": "smartphone_compressed_012",
+    "domain": "smartphone_compressed",
+    "corruption": "clean",
+    "true_label": "healthy",
+    "pred_label": "yellow_rust",
+    "confidence": 0.5262,
+    "high_confidence_error": false,
+    "abstained": true,
+    "image_path": "eval\\outputs\\robustness\\fixtures\\smartphone_compressed\\healthy\\healthy_012.png",
+    "observed": {
+      "fact": "Predicted 'yellow_rust' (conf=0.526) for true label 'healthy' in domain 'smartphone_compressed' (clean).",
+      "is_high_confidence_error": false
+    },
+    "hypothesized_cause": {
+      "status": "HYPOTHESIZED_UNVERIFIED",
+      "possible_causes": [
+        "Possible domain-shift effect on 'smartphone_compressed' relative to training distribution.",
+        "Low-confidence error: ambiguous visual features or borderline class boundary."
+      ]
+    }
+  },
+  {
+    "image_id": "field_lighting_049",
+    "domain": "field_lighting",
+    "corruption": "clean",
+    "true_label": "late_blight",
+    "pred_label": "early_blight",
+    "confidence": 0.4815,
+    "high_confidence_error": false,
+    "abstained": true,
+    "image_path": "eval\\outputs\\robustness\\fixtures\\field_lighting\\late_blight\\late_blight_001.png",
+    "observed": {
+      "fact": "Predicted 'early_blight' (conf=0.481) for true label 'late_blight' in domain 'field_lighting' (clean).",
+      "is_high_confidence_error": false
+    },
+    "hypothesized_cause": {
+      "status": "HYPOTHESIZED_UNVERIFIED",
+      "possible_causes": [
+        "Possible domain-shift effect on 'field_lighting' relative to training distribution.",
+        "Low-confidence error: ambiguous visual features or borderline class boundary."
+      ]
+    }
+  }
+]

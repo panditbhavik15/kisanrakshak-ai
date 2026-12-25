@@ -1,0 +1,1390 @@
+{
+  "data_origin": "SYNTHETIC_IMAGE_FIXTURE",
+  "data_warning": "Executed on deterministic synthetic RGB leaf-image fixtures saved under eval/outputs/robustness/fixtures/ for offline reproducibility. Supply --dataset-dir with real field datasets (e.g. PlantVillage/Field) before making empirical agronomic claims.",
+  "primary_model": "ColorTextureLogReg v1.0.0",
+  "baseline_model": "RGBCentroidBaseline v1.0.0",
+  "abstention_threshold": 0.65,
+  "corruption_suite": {
+    "clean": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "mean_confidence": 0.9688,
+      "n": 96
+    },
+    "corruptions": [
+      {
+        "name": "brightness_low",
+        "family": "brightness",
+        "params": {
+          "factor": 0.5
+        },
+        "accuracy": 0.25,
+        "macro_f1": 0.1,
+        "mean_confidence": 0.9903,
+        "accuracy_drop": 0.75,
+        "macro_f1_drop": 0.9,
+        "relative_retention": 0.25,
+        "n": 96
+      },
+      {
+        "name": "brightness_high",
+        "family": "brightness",
+        "params": {
+          "factor": 1.5
+        },
+        "accuracy": 0.7083,
+        "macro_f1": 0.6278,
+        "mean_confidence": 0.9646,
+        "accuracy_drop": 0.2917,
+        "macro_f1_drop": 0.3722,
+        "relative_retention": 0.7083,
+        "n": 96
+      },
+      {
+        "name": "contrast_low",
+        "family": "contrast",
+        "params": {
+          "factor": 0.5
+        },
+        "accuracy": 0.25,
+        "macro_f1": 0.1,
+        "mean_confidence": 0.9718,
+        "accuracy_drop": 0.75,
+        "macro_f1_drop": 0.9,
+        "relative_retention": 0.25,
+        "n": 96
+      },
+      {
+        "name": "contrast_high",
+        "family": "contrast",
+        "params": {
+          "factor": 1.5
+        },
+        "accuracy": 0.5312,
+        "macro_f1": 0.4797,
+        "mean_confidence": 0.9122,
+        "accuracy_drop": 0.4688,
+        "macro_f1_drop": 0.5203,
+        "relative_retention": 0.5312,
+        "n": 96
+      },
+      {
+        "name": "blur_mild",
+        "family": "gaussian_blur",
+        "params": {
+          "radius": 1.5
+        },
+        "accuracy": 0.7188,
+        "macro_f1": 0.658,
+        "mean_confidence": 0.9091,
+        "accuracy_drop": 0.2812,
+        "macro_f1_drop": 0.342,
+        "relative_retention": 0.7188,
+        "n": 96
+      },
+      {
+        "name": "blur_strong",
+        "family": "gaussian_blur",
+        "params": {
+          "radius": 3.0
+        },
+        "accuracy": 0.5521,
+        "macro_f1": 0.5075,
+        "mean_confidence": 0.9084,
+        "accuracy_drop": 0.4479,
+        "macro_f1_drop": 0.4925,
+        "relative_retention": 0.5521,
+        "n": 96
+      },
+      {
+        "name": "noise_mild",
+        "family": "gaussian_noise",
+        "params": {
+          "sigma": 12.0
+        },
+        "accuracy": 1.0,
+        "macro_f1": 1.0,
+        "mean_confidence": 0.9139,
+        "accuracy_drop": 0.0,
+        "macro_f1_drop": 0.0,
+        "relative_retention": 1.0,
+        "n": 96
+      },
+      {
+        "name": "noise_strong",
+        "family": "gaussian_noise",
+        "params": {
+          "sigma": 28.0
+        },
+        "accuracy": 0.7083,
+        "macro_f1": 0.6332,
+        "mean_confidence": 0.9067,
+        "accuracy_drop": 0.2917,
+        "macro_f1_drop": 0.3668,
+        "relative_retention": 0.7083,
+        "n": 96
+      },
+      {
+        "name": "jpeg_q40",
+        "family": "jpeg_compression",
+        "params": {
+          "quality": 40
+        },
+        "accuracy": 0.9896,
+        "macro_f1": 0.9896,
+        "mean_confidence": 0.9166,
+        "accuracy_drop": 0.0104,
+        "macro_f1_drop": 0.0104,
+        "relative_retention": 0.9896,
+        "n": 96
+      },
+      {
+        "name": "jpeg_q15",
+        "family": "jpeg_compression",
+        "params": {
+          "quality": 15
+        },
+        "accuracy": 0.9688,
+        "macro_f1": 0.9687,
+        "mean_confidence": 0.8824,
+        "accuracy_drop": 0.0312,
+        "macro_f1_drop": 0.0313,
+        "relative_retention": 0.9688,
+        "n": 96
+      },
+      {
+        "name": "rotate_pos15",
+        "family": "rotation",
+        "params": {
+          "angle": 15.0
+        },
+        "accuracy": 1.0,
+        "macro_f1": 1.0,
+        "mean_confidence": 0.9529,
+        "accuracy_drop": 0.0,
+        "macro_f1_drop": 0.0,
+        "relative_retention": 1.0,
+        "n": 96
+      },
+      {
+        "name": "rotate_neg15",
+        "family": "rotation",
+        "params": {
+          "angle": -15.0
+        },
+        "accuracy": 1.0,
+        "macro_f1": 1.0,
+        "mean_confidence": 0.9572,
+        "accuracy_drop": 0.0,
+        "macro_f1_drop": 0.0,
+        "relative_retention": 1.0,
+        "n": 96
+      },
+      {
+        "name": "crop_80",
+        "family": "center_crop",
+        "params": {
+          "ratio": 0.8
+        },
+        "accuracy": 1.0,
+        "macro_f1": 1.0,
+        "mean_confidence": 0.9759,
+        "accuracy_drop": 0.0,
+        "macro_f1_drop": 0.0,
+        "relative_retention": 1.0,
+        "n": 96
+      },
+      {
+        "name": "crop_65",
+        "family": "center_crop",
+        "params": {
+          "ratio": 0.65
+        },
+        "accuracy": 0.9792,
+        "macro_f1": 0.9794,
+        "mean_confidence": 0.9657,
+        "accuracy_drop": 0.0208,
+        "macro_f1_drop": 0.0206,
+        "relative_retention": 0.9792,
+        "n": 96
+      },
+      {
+        "name": "bg_shift_mild",
+        "family": "background_variation",
+        "params": {
+          "strength": 0.4
+        },
+        "accuracy": 1.0,
+        "macro_f1": 1.0,
+        "mean_confidence": 0.9683,
+        "accuracy_drop": 0.0,
+        "macro_f1_drop": 0.0,
+        "relative_retention": 1.0,
+        "n": 96
+      },
+      {
+        "name": "bg_shift_strong",
+        "family": "background_variation",
+        "params": {
+          "strength": 0.75
+        },
+        "accuracy": 0.9792,
+        "macro_f1": 0.9791,
+        "mean_confidence": 0.9494,
+        "accuracy_drop": 0.0208,
+        "macro_f1_drop": 0.0209,
+        "relative_retention": 0.9792,
+        "n": 96
+      }
+    ],
+    "summary": {
+      "num_corruptions": 16,
+      "mean_corrupted_accuracy": 0.7897,
+      "mean_accuracy_drop": 0.2103,
+      "mean_relative_retention": 0.7897,
+      "worst_corruption": "brightness_low"
+    }
+  },
+  "domain_shift": {
+    "source_domain": "lab_source",
+    "domains": [
+      {
+        "domain": "lab_source",
+        "description": "Domain 'lab_source' (SYNTHETIC_IMAGE_FIXTURE)",
+        "n": 96,
+        "accuracy": 1.0,
+        "macro_f1": 1.0,
+        "mean_confidence": 0.9688,
+        "ece": 0.0312,
+        "brier_score": 0.0041,
+        "abstention_rate": 0.0104,
+        "luminance_mean": 0.7265,
+        "saturation_mean": 0.2491,
+        "sharpness": 0.0282
+      },
+      {
+        "domain": "field_lighting",
+        "description": "Domain 'field_lighting' (SYNTHETIC_IMAGE_FIXTURE)",
+        "n": 96,
+        "accuracy": 0.8229,
+        "macro_f1": 0.8279,
+        "mean_confidence": 0.9113,
+        "ece": 0.0945,
+        "brier_score": 0.1383,
+        "abstention_rate": 0.0625,
+        "luminance_mean": 0.3821,
+        "saturation_mean": 0.4253,
+        "sharpness": 0.0113
+      },
+      {
+        "domain": "smartphone_compressed",
+        "description": "Domain 'smartphone_compressed' (SYNTHETIC_IMAGE_FIXTURE)",
+        "n": 96,
+        "accuracy": 0.9583,
+        "macro_f1": 0.9583,
+        "mean_confidence": 0.8936,
+        "ece": 0.0647,
+        "brier_score": 0.0384,
+        "abstention_rate": 0.0938,
+        "luminance_mean": 0.5706,
+        "saturation_mean": 0.3168,
+        "sharpness": 0.0222
+      }
+    ],
+    "shifts": [
+      {
+        "source": "lab_source",
+        "target": "field_lighting",
+        "accuracy_gap": 0.1771,
+        "retention_ratio": 0.8229,
+        "mean_wasserstein": 0.2671,
+        "mean_psi": 22.7113,
+        "class_cosine_similarity": 1.0,
+        "feature_wasserstein": {
+          "luminance_mean": 0.3444,
+          "saturation_mean": 0.1762,
+          "sharpness": 0.0169,
+          "r_mean": 0.3244,
+          "g_mean": 0.3445,
+          "b_mean": 0.3963
+        },
+        "feature_psi": {
+          "luminance_mean": 25.5309,
+          "saturation_mean": 9.9953,
+          "sharpness": 24.3983,
+          "r_mean": 25.177,
+          "g_mean": 25.3887,
+          "b_mean": 25.7774
+        }
+      },
+      {
+        "source": "lab_source",
+        "target": "smartphone_compressed",
+        "accuracy_gap": 0.0417,
+        "retention_ratio": 0.9583,
+        "mean_wasserstein": 0.1188,
+        "mean_psi": 16.5517,
+        "class_cosine_similarity": 1.0,
+        "feature_wasserstein": {
+          "luminance_mean": 0.1558,
+          "saturation_mean": 0.0676,
+          "sharpness": 0.006,
+          "r_mean": 0.1429,
+          "g_mean": 0.1571,
+          "b_mean": 0.1834
+        },
+        "feature_psi": {
+          "luminance_mean": 25.0745,
+          "saturation_mean": 4.3848,
+          "sharpness": 5.8602,
+          "r_mean": 15.9371,
+          "g_mean": 24.0183,
+          "b_mean": 24.0353
+        }
+      }
+    ],
+    "limitations": [
+      "Visual shift metrics (Wasserstein, PSI) summarize low-level RGB/luminance/gradient statistics only and do not capture semantic crop pathology differences.",
+      "Synthetic or proxy domains indicate pipeline sensitivity, not verified field generalization across real agro-climatic regions."
+    ]
+  },
+  "calibration": {
+    "overall": {
+      "n": 288,
+      "ece": 0.0207,
+      "mce": 0.2004,
+      "brier_score": 0.0603,
+      "mean_confidence": 0.9246,
+      "accuracy": 0.9271,
+      "overconfidence_gap": -0.0025,
+      "reliability_bins": [
+        {
+          "bin": "0.0-0.1",
+          "low": 0.0,
+          "high": 0.1,
+          "count": 0,
+          "weight": 0.0,
+          "avg_confidence": 0.05,
+          "avg_accuracy": 0.0,
+          "gap": 0.0
+        },
+        {
+          "bin": "0.1-0.2",
+          "low": 0.1,
+          "high": 0.2,
+          "count": 0,
+          "weight": 0.0,
+          "avg_confidence": 0.15,
+          "avg_accuracy": 0.0,
+          "gap": 0.0
+        },
+        {
+          "bin": "0.2-0.3",
+          "low": 0.2,
+          "high": 0.3,
+          "count": 0,
+          "weight": 0.0,
+          "avg_confidence": 0.25,
+          "avg_accuracy": 0.0,
+          "gap": 0.0
+        },
+        {
+          "bin": "0.3-0.4",
+          "low": 0.3,
+          "high": 0.4,
+          "count": 0,
+          "weight": 0.0,
+          "avg_confidence": 0.35,
+          "avg_accuracy": 0.0,
+          "gap": 0.0
+        },
+        {
+          "bin": "0.4-0.5",
+          "low": 0.4,
+          "high": 0.5,
+          "count": 3,
+          "weight": 0.0104,
+          "avg_confidence": 0.4662,
+          "avg_accuracy": 0.6667,
+          "gap": -0.2004
+        },
+        {
+          "bin": "0.5-0.6",
+          "low": 0.5,
+          "high": 0.6,
+          "count": 8,
+          "weight": 0.0278,
+          "avg_confidence": 0.5558,
+          "avg_accuracy": 0.625,
+          "gap": -0.0692
+        },
+        {
+          "bin": "0.6-0.7",
+          "low": 0.6,
+          "high": 0.7,
+          "count": 8,
+          "weight": 0.0278,
+          "avg_confidence": 0.6479,
+          "avg_accuracy": 0.5,
+          "gap": 0.1479
+        },
+        {
+          "bin": "0.7-0.8",
+          "low": 0.7,
+          "high": 0.8,
+          "count": 12,
+          "weight": 0.0417,
+          "avg_confidence": 0.7668,
+          "avg_accuracy": 0.8333,
+          "gap": -0.0665
+        },
+        {
+          "bin": "0.8-0.9",
+          "low": 0.8,
+          "high": 0.9,
+          "count": 35,
+          "weight": 0.1215,
+          "avg_confidence": 0.8461,
+          "avg_accuracy": 0.8857,
+          "gap": -0.0396
+        },
+        {
+          "bin": "0.9-1.0",
+          "low": 0.9,
+          "high": 1.0,
+          "count": 222,
+          "weight": 0.7708,
+          "avg_confidence": 0.9749,
+          "avg_accuracy": 0.9685,
+          "gap": 0.0065
+        }
+      ],
+      "confidence_accuracy_curve": [
+        {
+          "threshold": 0.3,
+          "coverage": 1.0,
+          "selective_accuracy": 0.9271,
+          "selective_risk": 0.0729,
+          "accepted_count": 288,
+          "abstained_count": 0
+        },
+        {
+          "threshold": 0.4,
+          "coverage": 1.0,
+          "selective_accuracy": 0.9271,
+          "selective_risk": 0.0729,
+          "accepted_count": 288,
+          "abstained_count": 0
+        },
+        {
+          "threshold": 0.5,
+          "coverage": 0.9896,
+          "selective_accuracy": 0.9298,
+          "selective_risk": 0.0702,
+          "accepted_count": 285,
+          "abstained_count": 3
+        },
+        {
+          "threshold": 0.6,
+          "coverage": 0.9618,
+          "selective_accuracy": 0.9386,
+          "selective_risk": 0.0614,
+          "accepted_count": 277,
+          "abstained_count": 11
+        },
+        {
+          "threshold": 0.7,
+          "coverage": 0.934,
+          "selective_accuracy": 0.9517,
+          "selective_risk": 0.0483,
+          "accepted_count": 269,
+          "abstained_count": 19
+        },
+        {
+          "threshold": 0.8,
+          "coverage": 0.8924,
+          "selective_accuracy": 0.9572,
+          "selective_risk": 0.0428,
+          "accepted_count": 257,
+          "abstained_count": 31
+        },
+        {
+          "threshold": 0.9,
+          "coverage": 0.7708,
+          "selective_accuracy": 0.9685,
+          "selective_risk": 0.0315,
+          "accepted_count": 222,
+          "abstained_count": 66
+        }
+      ],
+      "temperature_scaling": {
+        "temperature": 1.2,
+        "ece_after": 0.0307,
+        "brier_after": 0.0617
+      }
+    },
+    "comparison": [
+      {
+        "name": "LogReg \u00b7 lab_source",
+        "n": 96,
+        "accuracy": 1.0,
+        "mean_confidence": 0.9688,
+        "ece": 0.0312,
+        "mce": 0.3506,
+        "brier_score": 0.0041,
+        "overconfidence_gap": -0.0312,
+        "ece_after_ts": 0.0
+      },
+      {
+        "name": "LogReg \u00b7 field_lighting",
+        "n": 96,
+        "accuracy": 0.8229,
+        "mean_confidence": 0.9113,
+        "ece": 0.0945,
+        "mce": 0.6703,
+        "brier_score": 0.1383,
+        "overconfidence_gap": 0.0884,
+        "ece_after_ts": 0.101
+      },
+      {
+        "name": "LogReg \u00b7 smartphone_compressed",
+        "n": 96,
+        "accuracy": 0.9583,
+        "mean_confidence": 0.8936,
+        "ece": 0.0647,
+        "mce": 0.5812,
+        "brier_score": 0.0384,
+        "overconfidence_gap": -0.0647,
+        "ece_after_ts": 0.0261
+      },
+      {
+        "name": "Centroid \u00b7 pooled",
+        "n": 288,
+        "accuracy": 0.5556,
+        "mean_confidence": 0.3607,
+        "ece": 0.2024,
+        "mce": 0.4894,
+        "brier_score": 0.2676,
+        "overconfidence_gap": -0.1949,
+        "ece_after_ts": 0.0714
+      }
+    ]
+  },
+  "failure_analysis": {
+    "total_records": 288,
+    "total_failures": 21,
+    "error_rate": 0.0729,
+    "high_confidence_errors": 12,
+    "high_confidence_threshold": 0.75,
+    "classes": [
+      "early_blight",
+      "healthy",
+      "late_blight",
+      "yellow_rust"
+    ],
+    "confusion_matrix": {
+      "early_blight": {
+        "early_blight": 71,
+        "healthy": 0,
+        "late_blight": 1,
+        "yellow_rust": 0
+      },
+      "healthy": {
+        "early_blight": 5,
+        "healthy": 66,
+        "late_blight": 0,
+        "yellow_rust": 1
+      },
+      "late_blight": {
+        "early_blight": 3,
+        "healthy": 2,
+        "late_blight": 67,
+        "yellow_rust": 0
+      },
+      "yellow_rust": {
+        "early_blight": 7,
+        "healthy": 2,
+        "late_blight": 0,
+        "yellow_rust": 63
+      }
+    },
+    "errors_by_class": [
+      {
+        "class_name": "early_blight",
+        "total": 72,
+        "errors": 1,
+        "error_rate": 0.0139
+      },
+      {
+        "class_name": "healthy",
+        "total": 72,
+        "errors": 6,
+        "error_rate": 0.0833
+      },
+      {
+        "class_name": "late_blight",
+        "total": 72,
+        "errors": 5,
+        "error_rate": 0.0694
+      },
+      {
+        "class_name": "yellow_rust",
+        "total": 72,
+        "errors": 9,
+        "error_rate": 0.125
+      }
+    ],
+    "top_confusion_pairs": [
+      {
+        "true_label": "yellow_rust",
+        "pred_label": "early_blight",
+        "count": 7,
+        "mean_confidence": 0.925
+      },
+      {
+        "true_label": "healthy",
+        "pred_label": "early_blight",
+        "count": 5,
+        "mean_confidence": 0.8151
+      },
+      {
+        "true_label": "late_blight",
+        "pred_label": "early_blight",
+        "count": 3,
+        "mean_confidence": 0.6686
+      },
+      {
+        "true_label": "yellow_rust",
+        "pred_label": "healthy",
+        "count": 2,
+        "mean_confidence": 0.7215
+      },
+      {
+        "true_label": "late_blight",
+        "pred_label": "healthy",
+        "count": 2,
+        "mean_confidence": 0.5834
+      },
+      {
+        "true_label": "early_blight",
+        "pred_label": "late_blight",
+        "count": 1,
+        "mean_confidence": 0.8827
+      },
+      {
+        "true_label": "healthy",
+        "pred_label": "yellow_rust",
+        "count": 1,
+        "mean_confidence": 0.5262
+      }
+    ],
+    "gallery": [
+      {
+        "image_id": "field_lighting_077",
+        "domain": "field_lighting",
+        "corruption": "clean",
+        "true_label": "yellow_rust",
+        "pred_label": "early_blight",
+        "confidence": 0.9999,
+        "high_confidence_error": true,
+        "abstained": false,
+        "image_path": "eval\\outputs\\robustness\\fixtures\\field_lighting\\yellow_rust\\yellow_rust_005.png",
+        "observed": {
+          "fact": "Predicted 'early_blight' (conf=1.000) for true label 'yellow_rust' in domain 'field_lighting' (clean).",
+          "is_high_confidence_error": true
+        },
+        "hypothesized_cause": {
+          "status": "HYPOTHESIZED_UNVERIFIED",
+          "possible_causes": [
+            "Possible domain-shift effect on 'field_lighting' relative to training distribution.",
+            "High-confidence misclassification: possible overlapping visual cues or miscalibration."
+          ]
+        }
+      },
+      {
+        "image_id": "field_lighting_010",
+        "domain": "field_lighting",
+        "corruption": "clean",
+        "true_label": "healthy",
+        "pred_label": "early_blight",
+        "confidence": 0.9976,
+        "high_confidence_error": true,
+        "abstained": false,
+        "image_path": "eval\\outputs\\robustness\\fixtures\\field_lighting\\healthy\\healthy_010.png",
+        "observed": {
+          "fact": "Predicted 'early_blight' (conf=0.998) for true label 'healthy' in domain 'field_lighting' (clean).",
+          "is_high_confidence_error": true
+        },
+        "hypothesized_cause": {
+          "status": "HYPOTHESIZED_UNVERIFIED",
+          "possible_causes": [
+            "Possible domain-shift effect on 'field_lighting' relative to training distribution.",
+            "High-confidence misclassification: possible overlapping visual cues or miscalibration."
+          ]
+        }
+      },
+      {
+        "image_id": "field_lighting_090",
+        "domain": "field_lighting",
+        "corruption": "clean",
+        "true_label": "yellow_rust",
+        "pred_label": "early_blight",
+        "confidence": 0.9963,
+        "high_confidence_error": true,
+        "abstained": false,
+        "image_path": "eval\\outputs\\robustness\\fixtures\\field_lighting\\yellow_rust\\yellow_rust_018.png",
+        "observed": {
+          "fact": "Predicted 'early_blight' (conf=0.996) for true label 'yellow_rust' in domain 'field_lighting' (clean).",
+          "is_high_confidence_error": true
+        },
+        "hypothesized_cause": {
+          "status": "HYPOTHESIZED_UNVERIFIED",
+          "possible_causes": [
+            "Possible domain-shift effect on 'field_lighting' relative to training distribution.",
+            "High-confidence misclassification: possible overlapping visual cues or miscalibration."
+          ]
+        }
+      },
+      {
+        "image_id": "field_lighting_072",
+        "domain": "field_lighting",
+        "corruption": "clean",
+        "true_label": "yellow_rust",
+        "pred_label": "early_blight",
+        "confidence": 0.991,
+        "high_confidence_error": true,
+        "abstained": false,
+        "image_path": "eval\\outputs\\robustness\\fixtures\\field_lighting\\yellow_rust\\yellow_rust_000.png",
+        "observed": {
+          "fact": "Predicted 'early_blight' (conf=0.991) for true label 'yellow_rust' in domain 'field_lighting' (clean).",
+          "is_high_confidence_error": true
+        },
+        "hypothesized_cause": {
+          "status": "HYPOTHESIZED_UNVERIFIED",
+          "possible_causes": [
+            "Possible domain-shift effect on 'field_lighting' relative to training distribution.",
+            "High-confidence misclassification: possible overlapping visual cues or miscalibration."
+          ]
+        }
+      },
+      {
+        "image_id": "field_lighting_073",
+        "domain": "field_lighting",
+        "corruption": "clean",
+        "true_label": "yellow_rust",
+        "pred_label": "early_blight",
+        "confidence": 0.9896,
+        "high_confidence_error": true,
+        "abstained": false,
+        "image_path": "eval\\outputs\\robustness\\fixtures\\field_lighting\\yellow_rust\\yellow_rust_001.png",
+        "observed": {
+          "fact": "Predicted 'early_blight' (conf=0.990) for true label 'yellow_rust' in domain 'field_lighting' (clean).",
+          "is_high_confidence_error": true
+        },
+        "hypothesized_cause": {
+          "status": "HYPOTHESIZED_UNVERIFIED",
+          "possible_causes": [
+            "Possible domain-shift effect on 'field_lighting' relative to training distribution.",
+            "High-confidence misclassification: possible overlapping visual cues or miscalibration."
+          ]
+        }
+      },
+      {
+        "image_id": "field_lighting_087",
+        "domain": "field_lighting",
+        "corruption": "clean",
+        "true_label": "yellow_rust",
+        "pred_label": "early_blight",
+        "confidence": 0.9854,
+        "high_confidence_error": true,
+        "abstained": false,
+        "image_path": "eval\\outputs\\robustness\\fixtures\\field_lighting\\yellow_rust\\yellow_rust_015.png",
+        "observed": {
+          "fact": "Predicted 'early_blight' (conf=0.985) for true label 'yellow_rust' in domain 'field_lighting' (clean).",
+          "is_high_confidence_error": true
+        },
+        "hypothesized_cause": {
+          "status": "HYPOTHESIZED_UNVERIFIED",
+          "possible_causes": [
+            "Possible domain-shift effect on 'field_lighting' relative to training distribution.",
+            "High-confidence misclassification: possible overlapping visual cues or miscalibration."
+          ]
+        }
+      },
+      {
+        "image_id": "field_lighting_008",
+        "domain": "field_lighting",
+        "corruption": "clean",
+        "true_label": "healthy",
+        "pred_label": "early_blight",
+        "confidence": 0.933,
+        "high_confidence_error": true,
+        "abstained": false,
+        "image_path": "eval\\outputs\\robustness\\fixtures\\field_lighting\\healthy\\healthy_008.png",
+        "observed": {
+          "fact": "Predicted 'early_blight' (conf=0.933) for true label 'healthy' in domain 'field_lighting' (clean).",
+          "is_high_confidence_error": true
+        },
+        "hypothesized_cause": {
+          "status": "HYPOTHESIZED_UNVERIFIED",
+          "possible_causes": [
+            "Possible domain-shift effect on 'field_lighting' relative to training distribution.",
+            "High-confidence misclassification: possible overlapping visual cues or miscalibration."
+          ]
+        }
+      },
+      {
+        "image_id": "field_lighting_065",
+        "domain": "field_lighting",
+        "corruption": "clean",
+        "true_label": "late_blight",
+        "pred_label": "early_blight",
+        "confidence": 0.8877,
+        "high_confidence_error": true,
+        "abstained": false,
+        "image_path": "eval\\outputs\\robustness\\fixtures\\field_lighting\\late_blight\\late_blight_017.png",
+        "observed": {
+          "fact": "Predicted 'early_blight' (conf=0.888) for true label 'late_blight' in domain 'field_lighting' (clean).",
+          "is_high_confidence_error": true
+        },
+        "hypothesized_cause": {
+          "status": "HYPOTHESIZED_UNVERIFIED",
+          "possible_causes": [
+            "Possible domain-shift effect on 'field_lighting' relative to training distribution.",
+            "High-confidence misclassification: possible overlapping visual cues or miscalibration."
+          ]
+        }
+      },
+      {
+        "image_id": "field_lighting_037",
+        "domain": "field_lighting",
+        "corruption": "clean",
+        "true_label": "early_blight",
+        "pred_label": "late_blight",
+        "confidence": 0.8827,
+        "high_confidence_error": true,
+        "abstained": false,
+        "image_path": "eval\\outputs\\robustness\\fixtures\\field_lighting\\early_blight\\early_blight_013.png",
+        "observed": {
+          "fact": "Predicted 'late_blight' (conf=0.883) for true label 'early_blight' in domain 'field_lighting' (clean).",
+          "is_high_confidence_error": true
+        },
+        "hypothesized_cause": {
+          "status": "HYPOTHESIZED_UNVERIFIED",
+          "possible_causes": [
+            "Possible domain-shift effect on 'field_lighting' relative to training distribution.",
+            "High-confidence misclassification: possible overlapping visual cues or miscalibration."
+          ]
+        }
+      },
+      {
+        "image_id": "field_lighting_005",
+        "domain": "field_lighting",
+        "corruption": "clean",
+        "true_label": "healthy",
+        "pred_label": "early_blight",
+        "confidence": 0.8293,
+        "high_confidence_error": true,
+        "abstained": false,
+        "image_path": "eval\\outputs\\robustness\\fixtures\\field_lighting\\healthy\\healthy_005.png",
+        "observed": {
+          "fact": "Predicted 'early_blight' (conf=0.829) for true label 'healthy' in domain 'field_lighting' (clean).",
+          "is_high_confidence_error": true
+        },
+        "hypothesized_cause": {
+          "status": "HYPOTHESIZED_UNVERIFIED",
+          "possible_causes": [
+            "Possible domain-shift effect on 'field_lighting' relative to training distribution.",
+            "High-confidence misclassification: possible overlapping visual cues or miscalibration."
+          ]
+        }
+      },
+      {
+        "image_id": "smartphone_compressed_077",
+        "domain": "smartphone_compressed",
+        "corruption": "clean",
+        "true_label": "yellow_rust",
+        "pred_label": "early_blight",
+        "confidence": 0.8241,
+        "high_confidence_error": true,
+        "abstained": false,
+        "image_path": "eval\\outputs\\robustness\\fixtures\\smartphone_compressed\\yellow_rust\\yellow_rust_005.png",
+        "observed": {
+          "fact": "Predicted 'early_blight' (conf=0.824) for true label 'yellow_rust' in domain 'smartphone_compressed' (clean).",
+          "is_high_confidence_error": true
+        },
+        "hypothesized_cause": {
+          "status": "HYPOTHESIZED_UNVERIFIED",
+          "possible_causes": [
+            "Possible domain-shift effect on 'smartphone_compressed' relative to training distribution.",
+            "High-confidence misclassification: possible overlapping visual cues or miscalibration."
+          ]
+        }
+      },
+      {
+        "image_id": "field_lighting_079",
+        "domain": "field_lighting",
+        "corruption": "clean",
+        "true_label": "yellow_rust",
+        "pred_label": "healthy",
+        "confidence": 0.7573,
+        "high_confidence_error": true,
+        "abstained": false,
+        "image_path": "eval\\outputs\\robustness\\fixtures\\field_lighting\\yellow_rust\\yellow_rust_007.png",
+        "observed": {
+          "fact": "Predicted 'healthy' (conf=0.757) for true label 'yellow_rust' in domain 'field_lighting' (clean).",
+          "is_high_confidence_error": true
+        },
+        "hypothesized_cause": {
+          "status": "HYPOTHESIZED_UNVERIFIED",
+          "possible_causes": [
+            "Possible domain-shift effect on 'field_lighting' relative to training distribution.",
+            "High-confidence misclassification: possible overlapping visual cues or miscalibration."
+          ]
+        }
+      },
+      {
+        "image_id": "field_lighting_022",
+        "domain": "field_lighting",
+        "corruption": "clean",
+        "true_label": "healthy",
+        "pred_label": "early_blight",
+        "confidence": 0.7401,
+        "high_confidence_error": false,
+        "abstained": false,
+        "image_path": "eval\\outputs\\robustness\\fixtures\\field_lighting\\healthy\\healthy_022.png",
+        "observed": {
+          "fact": "Predicted 'early_blight' (conf=0.740) for true label 'healthy' in domain 'field_lighting' (clean).",
+          "is_high_confidence_error": false
+        },
+        "hypothesized_cause": {
+          "status": "HYPOTHESIZED_UNVERIFIED",
+          "possible_causes": [
+            "Possible domain-shift effect on 'field_lighting' relative to training distribution.",
+            "Low-confidence error: ambiguous visual features or borderline class boundary."
+          ]
+        }
+      },
+      {
+        "image_id": "field_lighting_080",
+        "domain": "field_lighting",
+        "corruption": "clean",
+        "true_label": "yellow_rust",
+        "pred_label": "early_blight",
+        "confidence": 0.6886,
+        "high_confidence_error": false,
+        "abstained": false,
+        "image_path": "eval\\outputs\\robustness\\fixtures\\field_lighting\\yellow_rust\\yellow_rust_008.png",
+        "observed": {
+          "fact": "Predicted 'early_blight' (conf=0.689) for true label 'yellow_rust' in domain 'field_lighting' (clean).",
+          "is_high_confidence_error": false
+        },
+        "hypothesized_cause": {
+          "status": "HYPOTHESIZED_UNVERIFIED",
+          "possible_causes": [
+            "Possible domain-shift effect on 'field_lighting' relative to training distribution.",
+            "Low-confidence error: ambiguous visual features or borderline class boundary."
+          ]
+        }
+      },
+      {
+        "image_id": "field_lighting_085",
+        "domain": "field_lighting",
+        "corruption": "clean",
+        "true_label": "yellow_rust",
+        "pred_label": "healthy",
+        "confidence": 0.6857,
+        "high_confidence_error": false,
+        "abstained": false,
+        "image_path": "eval\\outputs\\robustness\\fixtures\\field_lighting\\yellow_rust\\yellow_rust_013.png",
+        "observed": {
+          "fact": "Predicted 'healthy' (conf=0.686) for true label 'yellow_rust' in domain 'field_lighting' (clean).",
+          "is_high_confidence_error": false
+        },
+        "hypothesized_cause": {
+          "status": "HYPOTHESIZED_UNVERIFIED",
+          "possible_causes": [
+            "Possible domain-shift effect on 'field_lighting' relative to training distribution.",
+            "Low-confidence error: ambiguous visual features or borderline class boundary."
+          ]
+        }
+      },
+      {
+        "image_id": "field_lighting_048",
+        "domain": "field_lighting",
+        "corruption": "clean",
+        "true_label": "late_blight",
+        "pred_label": "early_blight",
+        "confidence": 0.6367,
+        "high_confidence_error": false,
+        "abstained": true,
+        "image_path": "eval\\outputs\\robustness\\fixtures\\field_lighting\\late_blight\\late_blight_000.png",
+        "observed": {
+          "fact": "Predicted 'early_blight' (conf=0.637) for true label 'late_blight' in domain 'field_lighting' (clean).",
+          "is_high_confidence_error": false
+        },
+        "hypothesized_cause": {
+          "status": "HYPOTHESIZED_UNVERIFIED",
+          "possible_causes": [
+            "Possible domain-shift effect on 'field_lighting' relative to training distribution.",
+            "Low-confidence error: ambiguous visual features or borderline class boundary."
+          ]
+        }
+      },
+      {
+        "image_id": "smartphone_compressed_058",
+        "domain": "smartphone_compressed",
+        "corruption": "clean",
+        "true_label": "late_blight",
+        "pred_label": "healthy",
+        "confidence": 0.6216,
+        "high_confidence_error": false,
+        "abstained": true,
+        "image_path": "eval\\outputs\\robustness\\fixtures\\smartphone_compressed\\late_blight\\late_blight_010.png",
+        "observed": {
+          "fact": "Predicted 'healthy' (conf=0.622) for true label 'late_blight' in domain 'smartphone_compressed' (clean).",
+          "is_high_confidence_error": false
+        },
+        "hypothesized_cause": {
+          "status": "HYPOTHESIZED_UNVERIFIED",
+          "possible_causes": [
+            "Possible domain-shift effect on 'smartphone_compressed' relative to training distribution.",
+            "Low-confidence error: ambiguous visual features or borderline class boundary."
+          ]
+        }
+      },
+      {
+        "image_id": "field_lighting_017",
+        "domain": "field_lighting",
+        "corruption": "clean",
+        "true_label": "healthy",
+        "pred_label": "early_blight",
+        "confidence": 0.5756,
+        "high_confidence_error": false,
+        "abstained": true,
+        "image_path": "eval\\outputs\\robustness\\fixtures\\field_lighting\\healthy\\healthy_017.png",
+        "observed": {
+          "fact": "Predicted 'early_blight' (conf=0.576) for true label 'healthy' in domain 'field_lighting' (clean).",
+          "is_high_confidence_error": false
+        },
+        "hypothesized_cause": {
+          "status": "HYPOTHESIZED_UNVERIFIED",
+          "possible_causes": [
+            "Possible domain-shift effect on 'field_lighting' relative to training distribution.",
+            "Low-confidence error: ambiguous visual features or borderline class boundary."
+          ]
+        }
+      },
+      {
+        "image_id": "smartphone_compressed_068",
+        "domain": "smartphone_compressed",
+        "corruption": "clean",
+        "true_label": "late_blight",
+        "pred_label": "healthy",
+        "confidence": 0.5452,
+        "high_confidence_error": false,
+        "abstained": true,
+        "image_path": "eval\\outputs\\robustness\\fixtures\\smartphone_compressed\\late_blight\\late_blight_020.png",
+        "observed": {
+          "fact": "Predicted 'healthy' (conf=0.545) for true label 'late_blight' in domain 'smartphone_compressed' (clean).",
+          "is_high_confidence_error": false
+        },
+        "hypothesized_cause": {
+          "status": "HYPOTHESIZED_UNVERIFIED",
+          "possible_causes": [
+            "Possible domain-shift effect on 'smartphone_compressed' relative to training distribution.",
+            "Low-confidence error: ambiguous visual features or borderline class boundary."
+          ]
+        }
+      },
+      {
+        "image_id": "smartphone_compressed_012",
+        "domain": "smartphone_compressed",
+        "corruption": "clean",
+        "true_label": "healthy",
+        "pred_label": "yellow_rust",
+        "confidence": 0.5262,
+        "high_confidence_error": false,
+        "abstained": true,
+        "image_path": "eval\\outputs\\robustness\\fixtures\\smartphone_compressed\\healthy\\healthy_012.png",
+        "observed": {
+          "fact": "Predicted 'yellow_rust' (conf=0.526) for true label 'healthy' in domain 'smartphone_compressed' (clean).",
+          "is_high_confidence_error": false
+        },
+        "hypothesized_cause": {
+          "status": "HYPOTHESIZED_UNVERIFIED",
+          "possible_causes": [
+            "Possible domain-shift effect on 'smartphone_compressed' relative to training distribution.",
+            "Low-confidence error: ambiguous visual features or borderline class boundary."
+          ]
+        }
+      },
+      {
+        "image_id": "field_lighting_049",
+        "domain": "field_lighting",
+        "corruption": "clean",
+        "true_label": "late_blight",
+        "pred_label": "early_blight",
+        "confidence": 0.4815,
+        "high_confidence_error": false,
+        "abstained": true,
+        "image_path": "eval\\outputs\\robustness\\fixtures\\field_lighting\\late_blight\\late_blight_001.png",
+        "observed": {
+          "fact": "Predicted 'early_blight' (conf=0.481) for true label 'late_blight' in domain 'field_lighting' (clean).",
+          "is_high_confidence_error": false
+        },
+        "hypothesized_cause": {
+          "status": "HYPOTHESIZED_UNVERIFIED",
+          "possible_causes": [
+            "Possible domain-shift effect on 'field_lighting' relative to training distribution.",
+            "Low-confidence error: ambiguous visual features or borderline class boundary."
+          ]
+        }
+      }
+    ],
+    "methodology_note": "Observed failure records reflect actual model predictions and metadata. Hypothesized causes are automated heuristics marked HYPOTHESIZED_UNVERIFIED and require human/agronomic inspection before drawing causal conclusions."
+  },
+  "scorecard": {
+    "composite_score": 0.9072,
+    "ranking_disclaimer": "Weights are explicit research defaults for side-by-side comparison only. No arbitrary letter grade, certification, or scientific ranking is assigned.",
+    "components": [
+      {
+        "key": "clean_performance",
+        "label": "Clean-data Performance",
+        "formula": "0.5 * accuracy + 0.5 * macro_f1",
+        "raw_metrics": {
+          "accuracy": 1.0,
+          "macro_f1": 1.0
+        },
+        "score": 1.0,
+        "weight": 0.25,
+        "weighted_contribution": 0.25
+      },
+      {
+        "key": "corruption_robustness",
+        "label": "Corruption Robustness",
+        "formula": "clamp01(mean(corrupted_acc / clean_acc))",
+        "raw_metrics": {
+          "mean_relative_retention": 0.7897
+        },
+        "score": 0.7897,
+        "weight": 0.25,
+        "weighted_contribution": 0.1974
+      },
+      {
+        "key": "domain_generalization",
+        "label": "Cross-Dataset Generalization",
+        "formula": "clamp01(target_acc / source_acc)",
+        "raw_metrics": {
+          "domain_retention_ratio": 0.8906
+        },
+        "score": 0.8906,
+        "weight": 0.2,
+        "weighted_contribution": 0.1781
+      },
+      {
+        "key": "calibration_quality",
+        "label": "Calibration Quality",
+        "formula": "0.5 * (1 - ECE) + 0.5 * (1 - Brier)",
+        "raw_metrics": {
+          "ece": 0.0207,
+          "brier_score": 0.0603
+        },
+        "score": 0.9595,
+        "weight": 0.15,
+        "weighted_contribution": 0.1439
+      },
+      {
+        "key": "abstention_performance",
+        "label": "Abstention Performance",
+        "formula": "selective_accuracy * (0.5 + 0.5 * coverage)",
+        "raw_metrics": {
+          "selective_accuracy": 0.9449,
+          "coverage": 0.9444
+        },
+        "score": 0.9186,
+        "weight": 0.15,
+        "weighted_contribution": 0.1378
+      }
+    ],
+    "limitations": [
+      "Composite score depends directly on chosen weights; inspect individual component metrics.",
+      "Results reflect the evaluated dataset/fixtures only and do not establish field deployment readiness."
+    ]
+  },
+  "scorecard_baseline": {
+    "composite_score": 0.6607,
+    "ranking_disclaimer": "Weights are explicit research defaults for side-by-side comparison only. No arbitrary letter grade, certification, or scientific ranking is assigned.",
+    "components": [
+      {
+        "key": "clean_performance",
+        "label": "Clean-data Performance",
+        "formula": "0.5 * accuracy + 0.5 * macro_f1",
+        "raw_metrics": {
+          "accuracy": 0.625,
+          "macro_f1": 0.6099
+        },
+        "score": 0.6175,
+        "weight": 0.25,
+        "weighted_contribution": 0.1544
+      },
+      {
+        "key": "corruption_robustness",
+        "label": "Corruption Robustness",
+        "formula": "clamp01(mean(corrupted_acc / clean_acc))",
+        "raw_metrics": {
+          "mean_relative_retention": 0.8552
+        },
+        "score": 0.8552,
+        "weight": 0.25,
+        "weighted_contribution": 0.2138
+      },
+      {
+        "key": "domain_generalization",
+        "label": "Cross-Dataset Generalization",
+        "formula": "clamp01(target_acc / source_acc)",
+        "raw_metrics": {
+          "domain_retention_ratio": 0.8889
+        },
+        "score": 0.8889,
+        "weight": 0.2,
+        "weighted_contribution": 0.1778
+      },
+      {
+        "key": "calibration_quality",
+        "label": "Calibration Quality",
+        "formula": "0.5 * (1 - ECE) + 0.5 * (1 - Brier)",
+        "raw_metrics": {
+          "ece": 0.2024,
+          "brier_score": 0.2676
+        },
+        "score": 0.765,
+        "weight": 0.15,
+        "weighted_contribution": 0.1147
+      },
+      {
+        "key": "abstention_performance",
+        "label": "Abstention Performance",
+        "formula": "selective_accuracy * (0.5 + 0.5 * coverage)",
+        "raw_metrics": {
+          "selective_accuracy": 0.0,
+          "coverage": 0.0
+        },
+        "score": 0.0,
+        "weight": 0.15,
+        "weighted_contribution": 0.0
+      }
+    ],
+    "limitations": [
+      "Composite score depends directly on chosen weights; inspect individual component metrics.",
+      "Results reflect the evaluated dataset/fixtures only and do not establish field deployment readiness."
+    ]
+  },
+  "statistics": {
+    "seed": 42,
+    "accuracy_ci_model_a": {
+      "estimate": 0.9271,
+      "ci_low": 0.8958,
+      "ci_high": 0.9567,
+      "std_error": 0.0156,
+      "n": 288,
+      "n_resamples": 500,
+      "confidence_level": 0.95
+    },
+    "macro_f1_ci_model_a": {
+      "estimate": 0.928,
+      "ci_low": 0.8952,
+      "ci_high": 0.9579,
+      "std_error": 0.0156,
+      "n": 288,
+      "n_resamples": 500,
+      "confidence_level": 0.95
+    },
+    "accuracy_ci_model_b": {
+      "estimate": 0.5556,
+      "ci_low": 0.5035,
+      "ci_high": 0.606,
+      "std_error": 0.0274,
+      "n": 288,
+      "n_resamples": 500,
+      "confidence_level": 0.95
+    },
+    "per_class_counts": [
+      {
+        "class_name": "early_blight",
+        "count": 72,
+        "low_sample_warning": false
+      },
+      {
+        "class_name": "healthy",
+        "count": 72,
+        "low_sample_warning": false
+      },
+      {
+        "class_name": "late_blight",
+        "count": 72,
+        "low_sample_warning": false
+      },
+      {
+        "class_name": "yellow_rust",
+        "count": 72,
+        "low_sample_warning": false
+      }
+    ],
+    "paired_mcnemar_a_vs_b": {
+      "test_used": "mcnemar_chi2_continuity_corrected",
+      "assumptions_satisfied": true,
+      "a_only_correct": 110,
+      "b_only_correct": 3,
+      "both_correct": 157,
+      "both_wrong": 18,
+      "discordant_pairs": 113,
+      "statistic": 99.4336,
+      "p_value": 0.0,
+      "note": "Used continuity-corrected McNemar chi-square (discordant >= threshold)."
+    },
+    "paired_bootstrap_acc_diff_a_minus_b": {
+      "diff": 0.3715,
+      "ci_low": 0.3194,
+      "ci_high": 0.4306,
+      "n": 288,
+      "n_resamples": 500
+    }
+  },
+  "experiments": [
+    {
+      "experiment_id": "exp_logreg_v1",
+      "model_name": "ColorTextureLogReg",
+      "model_version": "1.0.0",
+      "dataset_name": "SYNTHETIC_IMAGE_FIXTURE",
+      "dataset_version": "phase2-v1",
+      "seed": 42,
+      "timestamp_utc": "2026-12-25T07:25:02.240605+00:00",
+      "git_commit": "7f279aa",
+      "clean_accuracy": 1.0,
+      "clean_macro_f1": 1.0,
+      "mean_corrupted_accuracy": 0.7897,
+      "domain_accuracy": 0.9271,
+      "ece": 0.0207,
+      "brier_score": 0.0603,
+      "scorecard_composite": 0.9072
+    },
+    {
+      "experiment_id": "exp_centroid_v1",
+      "model_name": "RGBCentroidBaseline",
+      "model_version": "1.0.0",
+      "dataset_name": "SYNTHETIC_IMAGE_FIXTURE",
+      "dataset_version": "phase2-v1",
+      "seed": 42,
+      "timestamp_utc": "2026-12-25T07:25:02.739014+00:00",
+      "git_commit": "7f279aa",
+      "clean_accuracy": 0.625,
+      "clean_macro_f1": 0.6099,
+      "mean_corrupted_accuracy": 0.5345,
+      "domain_accuracy": 0.5556,
+      "ece": 0.2024,
+      "brier_score": 0.2676,
+      "scorecard_composite": 0.6607
+    }
+  ]
+}

@@ -12,3 +12,6 @@
 10. Assumption A2 is FALSE: no leaf-image classification model exists; detection is simulated. Consequence: inference interfaces are documented from mock data only.
 11. Assumption A3 is TRUE with caveat: pest-trap pathway exists as UI and mock counts only, with no image analysis model.
 12. Assumption A10 is TRUE: no evaluation harness or benchmark script exists.
+13. Phase 2 robustness default dataset: `robustness/runner.py` defaults to deterministic synthetic RGB leaf-image fixtures (`SYNTHETIC_IMAGE_FIXTURE`) saved on disk when `--dataset-dir` is omitted. Consequence: built-in robustness outputs validate the evaluation engine only and must not be cited as real agronomic field accuracy.
+14. Phase 2 baseline classifiers: default offline predictors (`ColorTextureLogReg`, `RGBCentroidBaseline`) operate on compact color/gradient features, not fine-tuned deep vision models.
+15. Phase 2 failure hypotheses: automated cause hints are explicitly tagged `HYPOTHESIZED_UNVERIFIED` and require human/agronomic inspection.

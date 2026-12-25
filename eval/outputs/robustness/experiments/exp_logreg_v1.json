@@ -1,0 +1,30 @@
+{
+  "experiment_id": "exp_logreg_v1",
+  "model_name": "ColorTextureLogReg",
+  "model_version": "1.0.0",
+  "dataset_name": "SYNTHETIC_IMAGE_FIXTURE",
+  "dataset_version": "phase2-v1",
+  "config": {
+    "seed": 42,
+    "abstention_threshold": 0.65,
+    "n_bins": 10
+  },
+  "metrics": {
+    "clean_accuracy": 1.0,
+    "clean_macro_f1": 1.0,
+    "mean_corrupted_accuracy": 0.7897,
+    "domain_accuracy": 0.9271,
+    "ece": 0.0207,
+    "brier_score": 0.0603,
+    "scorecard_composite": 0.9072
+  },
+  "reproducibility": {
+    "timestamp_utc": "2026-12-25T07:25:02.240605+00:00",
+    "seed": 42,
+    "git_commit": "7f279aa",
+    "python_version": "3.14.3",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "numpy_version": "2.4.6",
+    "pillow_version": "11.3.0"
+  }
+}
