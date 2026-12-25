@@ -6,8 +6,8 @@ Design and architecture research platform for early crop-health detection, risk 
 
 Design and architecture research phase; no hardware validation, no field trials, no peer-reviewed publication yet. Economic parameters are illustrative; no farm-budget or market-price field data is included.
 
-- Complete phases: 0 (architecture baseline), 1 (data contracts), 2 (fusion layer), 3 (calibrated uncertainty and escalation), 4 (digital twin and causal explainability), 5 (economics and decision urgency).
-- Complete phases: 0-7.
+- Complete phases: 0-7 (architecture baseline, data contracts, fusion, calibrated uncertainty and escalation, digital twin and causal explainability, economics and decision urgency, advisory, federated edge).
+- Phase 9 research intelligence engine added: cross-dataset evaluation, explainability, calibration and abstention, model comparison, reproducible reports, research dashboard and local API.
 - Planned phases: none.
 
 ## Architecture
@@ -38,13 +38,16 @@ Detailed diagrams live in docs/architecture/.
 | benchmark | Benchmark harness | benchmark/ |
 | sim | Scenario runners | sim/README.md |
 | eval | Sweeps and outputs | eval/outputs/ |
+| kisanrakshak | Research engine: datasets, baselines, metrics, calibration, attribution, reports, CLI, local API | docs/architecture/research_engine.md |
+| configs | Evaluation configuration | configs/evaluation.yaml |
+| data | Small pinned public leaf-image sample | data/README.md |
 
 ## Quickstart
 
-Install Python dependencies (already used by the repo):
+Install Python dependencies:
 
 ```
-pip install pyyaml matplotlib numpy
+pip install -r requirements.txt
 ```
 
 Run the test suite:
@@ -83,6 +86,28 @@ Run one Phase 5 sim scenario:
 python -m sim.p5_runner --scenario p5_full_pipeline_typical --out eval/outputs/phase5/p5_full_pipeline_typical
 ```
 
+### Research engine (Phase 9)
+
+Run the reproducible evaluation and generate JSON, CSV, HTML and PDF reports:
+
+```
+python -m kisanrakshak.evaluate --config configs/evaluation.yaml
+```
+
+Outputs go to `eval/outputs/phase9/` and static copies go to `public/research/`. The run evaluates `nearest_centroid` and `softmax_linear` baselines on the bundled real public sample (PlantVillage train/test and PlantDoc test).
+
+Start the local prediction and explanation API:
+
+```
+python -m kisanrakshak.server --model eval/outputs/phase9/models/softmax_linear.json
+```
+
+The API binds to `127.0.0.1:8765` and exposes `/health`, `/api/report`, `/api/predict` and `/api/explain`. It uses only the Python standard library.
+
+Research dashboard routes (after `npm run dev`): `/research`, `/research/predict`, `/research/explain`, `/research/datasets`, `/research/models`, `/research/reports`, `/research/settings`.
+
+See `docs/architecture/research_engine.md`, `data/README.md` and `docs/limitations.md` for method, provenance and limits. Results are computed from a small public sample and are not benchmark or field claims.
+
 ### Frontend (dashboard)
 
 1. Clone the repository
@@ -97,6 +122,7 @@ python -m sim.p5_runner --scenario p5_full_pipeline_typical --out eval/outputs/p
    VITE_API_BASE_URL=
    VITE_MAP_API_KEY=
    VITE_WEATHER_API_KEY=
+   VITE_RESEARCH_API_URL=http://127.0.0.1:8765
 
    Never commit real API keys or secrets to GitHub.
 
@@ -115,10 +141,11 @@ python -m sim.p5_runner --scenario p5_full_pipeline_typical --out eval/outputs/p
 | Crop stage | MOCK | Stage selected from a fixed list; no live crop model |
 | Location / geospatial | MOCK | Browser geolocation used in form only; positions and hotspots are mock |
 | Historical outbreak data | MOCK | Synthetic trend and hotspot records |
+| Research leaf-image sample | REAL PUBLIC SAMPLE | Small pinned PlantVillage/PlantDoc subset for offline pipeline verification; not a benchmark |
 
 ## Limitations
 
-See docs/limitations.md. Summary: no hardware, no field validation, synthetic calibration, synthetic causal rules, illustrative parameters.
+See docs/limitations.md. Summary: no hardware, no field validation, synthetic calibration, synthetic causal rules, illustrative parameters. The Phase 9 research sample is small, has two PlantDoc classes, uses baseline feature models, and does not establish field validity or robustness.
 
 ## Research artifacts map
 
@@ -126,6 +153,7 @@ See docs/limitations.md. Summary: no hardware, no field validation, synthetic ca
 |---|---|
 | P5 | economics/, sim/ (Phase 5 scenarios), eval/outputs/phase5/ |
 | P7 | federated/, benchmark/, eval/outputs/phase7/ |
+| P9 | kisanrakshak/, configs/evaluation.yaml, data/, src/pages/research/, eval/outputs/phase9/, public/research/ |
 
 ## Manuscripts
 
