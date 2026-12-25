@@ -1,0 +1,37 @@
+# Reproducible cross-dataset evaluation config.
+# Run from the repository root:
+#   python -m kisanrakshak.evaluate --config configs/evaluation.yaml
+run_label: phase9-public-sample-v1
+seed: 42
+image_size: 64
+calibration_fraction: 0.2
+abstain_threshold: 0.6
+explain_grid: 8
+output_dir: eval/outputs/phase9
+public_dir: public/research
+
+train:
+  name: plantvillage_tomato
+  root: data/plantvillage_tomato/train
+  domain: controlled-background
+  source: "PlantVillage (Mohanty, Hughes & Salathe, 2016), raw/color, commit 7f7ecc7e1eaca78107e3affe7cb5abd9427e139a"
+  license: "Open-access research dataset; see upstream terms"
+
+evaluation_datasets:
+  - name: plantvillage_tomato
+    root: data/plantvillage_tomato/test
+    domain: controlled-background
+    role: in_domain
+    source: "PlantVillage (Mohanty, Hughes & Salathe, 2016), raw/color, commit 7f7ecc7e1eaca78107e3affe7cb5abd9427e139a"
+    license: "Open-access research dataset; see upstream terms"
+
+  - name: plantdoc_tomato
+    root: data/plantdoc_tomato/test
+    domain: field
+    role: cross_domain
+    source: "PlantDoc (Singh et al., 2020), test split, commit 5467f6012d78d1c446145d5f582da6096f852ae8"
+    license: "CC BY 4.0"
+
+models:
+  - nearest_centroid
+  - softmax_linear

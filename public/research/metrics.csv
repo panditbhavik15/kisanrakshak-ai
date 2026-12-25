@@ -1,0 +1,5 @@
+model,dataset,role,domain,samples,accuracy,macro_precision,macro_recall,macro_f1,ece_before,ece_after,nll_before,nll_after,brier_before,brier_after,temperature,threshold,abstention_rate,coverage,selective_accuracy,inference_ms_per_image,fit_seconds,model_size_bytes,calibration_fit_peak_memory_bytes
+nearest_centroid,plantvillage_tomato,in_domain,controlled-background,60,0.616667,0.621472,0.616667,0.586826,0.215499,0.240129,0.755839,0.737218,0.278701,0.2658,0.397241,0.6,0.416667,0.583333,0.628571,1.487,0.0003,18486,159536
+nearest_centroid,plantdoc_tomato,cross_domain,field,17,0.529412,0.708333,0.520833,0.583333,0.223221,0.399411,0.838408,0.814205,0.315365,0.306072,0.397241,0.6,0.823529,0.176471,0.333333,16.263,0.0003,18486,159536
+softmax_linear,plantvillage_tomato,in_domain,controlled-background,60,0.766667,0.804631,0.766667,0.751305,0.154569,0.135837,0.647854,0.521902,0.178785,0.17225,1.72701,0.6,0.233333,0.766667,0.826087,1.525,0.0283,19014,225085
+softmax_linear,plantdoc_tomato,cross_domain,field,17,0.352941,0.392857,0.347222,0.368627,0.460601,0.450599,1.497968,0.946181,0.395721,0.313223,1.72701,0.6,0.294118,0.705882,0.5,16.236,0.0283,19014,225085

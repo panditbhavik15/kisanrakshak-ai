@@ -14,6 +14,13 @@ const ExpertValidation = lazy(() => import("@/pages/ExpertValidation"));
 const Alerts = lazy(() => import("@/pages/Alerts"));
 const FarmHistory = lazy(() => import("@/pages/FarmHistory"));
 const AdminDashboard = lazy(() => import("@/pages/AdminDashboard"));
+const ResearchOverview = lazy(() => import("@/pages/research/Overview"));
+const DiseasePrediction = lazy(() => import("@/pages/research/DiseasePrediction"));
+const Explainability = lazy(() => import("@/pages/research/Explainability"));
+const DatasetEvaluation = lazy(() => import("@/pages/research/DatasetEvaluation"));
+const ModelComparison = lazy(() => import("@/pages/research/ModelComparison"));
+const ResearchReports = lazy(() => import("@/pages/research/ResearchReports"));
+const ResearchSettings = lazy(() => import("@/pages/research/Settings"));
 
 function PageFallback() {
   return (
@@ -39,6 +46,13 @@ export default function App() {
           <Route path="/alerts" element={<Alerts />} />
           <Route path="/history" element={<FarmHistory />} />
           <Route path="/admin" element={<AdminDashboard />} />
+          <Route path="/research" element={<ResearchOverview />} />
+          <Route path="/research/predict" element={<DiseasePrediction />} />
+          <Route path="/research/explain" element={<Explainability />} />
+          <Route path="/research/datasets" element={<DatasetEvaluation />} />
+          <Route path="/research/models" element={<ModelComparison />} />
+          <Route path="/research/reports" element={<ResearchReports />} />
+          <Route path="/research/settings" element={<ResearchSettings />} />
         </Route>
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>

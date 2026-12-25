@@ -1,0 +1,1296 @@
+{
+  "schema_version": "1.0",
+  "engine_version": "0.9.0",
+  "run_label": "phase9-public-sample-v1",
+  "generated_at_utc": "2026-12-25T08:16:35+00:00",
+  "config": {
+    "path": "configs/evaluation.yaml",
+    "sha256": "dd13f3ef9fcb1f33f0e6d4efea846be35365f07289ef5573df80855ff9b17017",
+    "seed": 42,
+    "image_size": 64,
+    "calibration_fraction": 0.2,
+    "abstain_threshold": 0.6,
+    "explain_grid": 8,
+    "models": [
+      "nearest_centroid",
+      "softmax_linear"
+    ]
+  },
+  "reproducibility": {
+    "command": "python -m kisanrakshak.evaluate --config configs/evaluation.yaml",
+    "seed": 42,
+    "config_sha256": "dd13f3ef9fcb1f33f0e6d4efea846be35365f07289ef5573df80855ff9b17017",
+    "git": {
+      "commit": "7f279aa5392eb78a7c4578044d464a05ac23bddc",
+      "dirty": true
+    },
+    "versions": {
+      "python": "3.14.3",
+      "platform": "Windows-11-10.0.26300-SP0",
+      "numpy": "2.4.6",
+      "pillow": "unavailable",
+      "matplotlib": "3.11.0",
+      "pyyaml": "6.0.3"
+    },
+    "feature_version": "spatial_color_texture_v1",
+    "note": "Re-run the CLI from the repository root to reproduce these numbers. CPU timing varies by machine."
+  },
+  "summary": {
+    "models": 2,
+    "evaluation_datasets": 2,
+    "evaluation_images": 77,
+    "training_images": 120,
+    "calibration_images": 30,
+    "classes": [
+      "bacterial_spot",
+      "early_blight",
+      "healthy",
+      "late_blight",
+      "septoria_leaf_spot"
+    ],
+    "best_model_by_sample_mean_macro_f1": "nearest_centroid",
+    "headline_disclaimer": "Computed from a small real public sample. This verifies the pipeline; it is not a benchmark, field validation, or clinical/agricultural diagnostic claim."
+  },
+  "datasets": {
+    "train": {
+      "name": "plantvillage_tomato",
+      "domain": "controlled-background",
+      "source": "PlantVillage (Mohanty, Hughes & Salathe, 2016), raw/color, commit 7f7ecc7e1eaca78107e3affe7cb5abd9427e139a",
+      "license": "Open-access research dataset; see upstream terms",
+      "root": "data/plantvillage_tomato/train",
+      "images_available": 150,
+      "fit": {
+        "images": 120,
+        "classes": [
+          "bacterial_spot",
+          "early_blight",
+          "healthy",
+          "late_blight",
+          "septoria_leaf_spot"
+        ],
+        "class_counts": {
+          "bacterial_spot": 24,
+          "early_blight": 24,
+          "healthy": 24,
+          "late_blight": 24,
+          "septoria_leaf_spot": 24
+        },
+        "class_count": 5,
+        "largest_class": 24,
+        "smallest_class": 24,
+        "imbalance_ratio": 1.0,
+        "imbalanced": false,
+        "imbalance_threshold": 2.0
+      },
+      "calibration": {
+        "images": 30,
+        "classes": [
+          "bacterial_spot",
+          "early_blight",
+          "healthy",
+          "late_blight",
+          "septoria_leaf_spot"
+        ],
+        "class_counts": {
+          "bacterial_spot": 6,
+          "early_blight": 6,
+          "healthy": 6,
+          "late_blight": 6,
+          "septoria_leaf_spot": 6
+        },
+        "class_count": 5,
+        "largest_class": 6,
+        "smallest_class": 6,
+        "imbalance_ratio": 1.0,
+        "imbalanced": false,
+        "imbalance_threshold": 2.0
+      },
+      "fit_duplicates_removed": 0,
+      "calibration_duplicates_removed": 0
+    },
+    "evaluation": [
+      {
+        "name": "plantvillage_tomato",
+        "role": "in_domain",
+        "domain": "controlled-background",
+        "source": "PlantVillage (Mohanty, Hughes & Salathe, 2016), raw/color, commit 7f7ecc7e1eaca78107e3affe7cb5abd9427e139a",
+        "license": "Open-access research dataset; see upstream terms",
+        "root": "data/plantvillage_tomato/test",
+        "images": 60,
+        "classes": [
+          "bacterial_spot",
+          "early_blight",
+          "healthy",
+          "late_blight",
+          "septoria_leaf_spot"
+        ],
+        "class_counts": {
+          "bacterial_spot": 12,
+          "early_blight": 12,
+          "healthy": 12,
+          "late_blight": 12,
+          "septoria_leaf_spot": 12
+        },
+        "class_count": 5,
+        "largest_class": 12,
+        "smallest_class": 12,
+        "imbalance_ratio": 1.0,
+        "imbalanced": false,
+        "imbalance_threshold": 2.0,
+        "duplicates_removed": 0,
+        "leakage_removed": 0,
+        "missing_classes": []
+      },
+      {
+        "name": "plantdoc_tomato",
+        "role": "cross_domain",
+        "domain": "field",
+        "source": "PlantDoc (Singh et al., 2020), test split, commit 5467f6012d78d1c446145d5f582da6096f852ae8",
+        "license": "CC BY 4.0",
+        "root": "data/plantdoc_tomato/test",
+        "images": 17,
+        "classes": [
+          "early_blight",
+          "late_blight"
+        ],
+        "class_counts": {
+          "early_blight": 9,
+          "late_blight": 8
+        },
+        "class_count": 2,
+        "largest_class": 9,
+        "smallest_class": 8,
+        "imbalance_ratio": 1.125,
+        "imbalanced": false,
+        "imbalance_threshold": 2.0,
+        "duplicates_removed": 0,
+        "leakage_removed": 0,
+        "missing_classes": [
+          "bacterial_spot",
+          "healthy",
+          "septoria_leaf_spot"
+        ]
+      }
+    ]
+  },
+  "leakage": {
+    "exact_duplicate_files_removed": 0,
+    "items": [],
+    "rule": "Evaluation images with the same SHA-256 as a training/calibration image are excluded."
+  },
+  "evaluations": [
+    {
+      "model": "nearest_centroid",
+      "dataset": "plantvillage_tomato",
+      "role": "in_domain",
+      "domain": "controlled-background",
+      "challenge": "controlled-background",
+      "model_size_bytes": 18486,
+      "inference_ms_per_image": 1.487,
+      "fit_seconds": 0.0003,
+      "calibration_fit_peak_memory_bytes": 159536,
+      "temperature": 0.397241,
+      "samples": 60,
+      "metrics": {
+        "accuracy": 0.616667,
+        "macro_precision": 0.621472,
+        "macro_recall": 0.616667,
+        "macro_f1": 0.586826,
+        "predictions_outside_labels": 0,
+        "labels": [
+          "bacterial_spot",
+          "early_blight",
+          "healthy",
+          "late_blight",
+          "septoria_leaf_spot"
+        ],
+        "per_class": [
+          {
+            "label": "bacterial_spot",
+            "support": 12,
+            "precision": 0.666667,
+            "recall": 0.833333,
+            "f1": 0.740741
+          },
+          {
+            "label": "early_blight",
+            "support": 12,
+            "precision": 0.666667,
+            "recall": 0.333333,
+            "f1": 0.444444
+          },
+          {
+            "label": "healthy",
+            "support": 12,
+            "precision": 0.545455,
+            "recall": 1.0,
+            "f1": 0.705882
+          },
+          {
+            "label": "late_blight",
+            "support": 12,
+            "precision": 0.428571,
+            "recall": 0.25,
+            "f1": 0.315789
+          },
+          {
+            "label": "septoria_leaf_spot",
+            "support": 12,
+            "precision": 0.8,
+            "recall": 0.666667,
+            "f1": 0.727273
+          }
+        ]
+      },
+      "confusion_matrix": [
+        [
+          10,
+          0,
+          0,
+          2,
+          0
+        ],
+        [
+          5,
+          4,
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          0,
+          12,
+          0,
+          0
+        ],
+        [
+          0,
+          2,
+          7,
+          3,
+          0
+        ],
+        [
+          0,
+          0,
+          3,
+          1,
+          8
+        ]
+      ],
+      "confusion_matrix_labels": [
+        "bacterial_spot",
+        "early_blight",
+        "healthy",
+        "late_blight",
+        "septoria_leaf_spot"
+      ],
+      "calibration_before": {
+        "samples": 60,
+        "ece": 0.215499,
+        "nll": 0.755839,
+        "brier": 0.278701,
+        "reliability": [
+          {
+            "bin": 2,
+            "lower": 0.2,
+            "upper": 0.3,
+            "count": 8,
+            "mean_confidence": 0.280343,
+            "accuracy": 0.75,
+            "gap": 0.469657
+          },
+          {
+            "bin": 3,
+            "lower": 0.3,
+            "upper": 0.4,
+            "count": 26,
+            "mean_confidence": 0.347191,
+            "accuracy": 0.5,
+            "gap": 0.152809
+          },
+          {
+            "bin": 4,
+            "lower": 0.4,
+            "upper": 0.5,
+            "count": 12,
+            "mean_confidence": 0.457512,
+            "accuracy": 0.75,
+            "gap": 0.292488
+          },
+          {
+            "bin": 5,
+            "lower": 0.5,
+            "upper": 0.6,
+            "count": 10,
+            "mean_confidence": 0.537835,
+            "accuracy": 0.5,
+            "gap": 0.037835
+          },
+          {
+            "bin": 6,
+            "lower": 0.6,
+            "upper": 0.7,
+            "count": 2,
+            "mean_confidence": 0.634924,
+            "accuracy": 1.0,
+            "gap": 0.365076
+          },
+          {
+            "bin": 7,
+            "lower": 0.7,
+            "upper": 0.8,
+            "count": 2,
+            "mean_confidence": 0.709357,
+            "accuracy": 1.0,
+            "gap": 0.290643
+          }
+        ]
+      },
+      "calibration_after": {
+        "samples": 60,
+        "ece": 0.240129,
+        "nll": 0.737218,
+        "brier": 0.2658,
+        "reliability": [
+          {
+            "bin": 3,
+            "lower": 0.3,
+            "upper": 0.4,
+            "count": 6,
+            "mean_confidence": 0.363977,
+            "accuracy": 0.666667,
+            "gap": 0.302689
+          },
+          {
+            "bin": 4,
+            "lower": 0.4,
+            "upper": 0.5,
+            "count": 12,
+            "mean_confidence": 0.437042,
+            "accuracy": 0.75,
+            "gap": 0.312958
+          },
+          {
+            "bin": 5,
+            "lower": 0.5,
+            "upper": 0.6,
+            "count": 7,
+            "mean_confidence": 0.542589,
+            "accuracy": 0.285714,
+            "gap": 0.256875
+          },
+          {
+            "bin": 6,
+            "lower": 0.6,
+            "upper": 0.7,
+            "count": 11,
+            "mean_confidence": 0.646258,
+            "accuracy": 0.454545,
+            "gap": 0.191713
+          },
+          {
+            "bin": 7,
+            "lower": 0.7,
+            "upper": 0.8,
+            "count": 5,
+            "mean_confidence": 0.755414,
+            "accuracy": 0.8,
+            "gap": 0.044586
+          },
+          {
+            "bin": 8,
+            "lower": 0.8,
+            "upper": 0.9,
+            "count": 12,
+            "mean_confidence": 0.859624,
+            "accuracy": 0.5,
+            "gap": 0.359624
+          },
+          {
+            "bin": 9,
+            "lower": 0.9,
+            "upper": 1.0,
+            "count": 7,
+            "mean_confidence": 0.944179,
+            "accuracy": 1.0,
+            "gap": 0.055821
+          }
+        ]
+      },
+      "abstention": {
+        "threshold": 0.6,
+        "abstention_rate": 0.416667,
+        "coverage": 0.583333,
+        "selective_accuracy": 0.628571,
+        "accepted_samples": 35,
+        "abstained_samples": 25
+      },
+      "missing_classes": [],
+      "predicted_missing_classes": [],
+      "raw_prediction_agreement": 1.0
+    },
+    {
+      "model": "nearest_centroid",
+      "dataset": "plantdoc_tomato",
+      "role": "cross_domain",
+      "domain": "field",
+      "challenge": "field",
+      "model_size_bytes": 18486,
+      "inference_ms_per_image": 16.263,
+      "fit_seconds": 0.0003,
+      "calibration_fit_peak_memory_bytes": 159536,
+      "temperature": 0.397241,
+      "samples": 17,
+      "metrics": {
+        "accuracy": 0.529412,
+        "macro_precision": 0.708333,
+        "macro_recall": 0.520833,
+        "macro_f1": 0.583333,
+        "predictions_outside_labels": 4,
+        "labels": [
+          "early_blight",
+          "late_blight"
+        ],
+        "per_class": [
+          {
+            "label": "early_blight",
+            "support": 9,
+            "precision": 0.666667,
+            "recall": 0.666667,
+            "f1": 0.666667
+          },
+          {
+            "label": "late_blight",
+            "support": 8,
+            "precision": 0.75,
+            "recall": 0.375,
+            "f1": 0.5
+          }
+        ]
+      },
+      "confusion_matrix": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          6,
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          3,
+          0,
+          3,
+          2
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "confusion_matrix_labels": [
+        "bacterial_spot",
+        "early_blight",
+        "healthy",
+        "late_blight",
+        "septoria_leaf_spot"
+      ],
+      "calibration_before": {
+        "samples": 17,
+        "ece": 0.223221,
+        "nll": 0.838408,
+        "brier": 0.315365,
+        "reliability": [
+          {
+            "bin": 2,
+            "lower": 0.2,
+            "upper": 0.3,
+            "count": 9,
+            "mean_confidence": 0.26279,
+            "accuracy": 0.666667,
+            "gap": 0.403877
+          },
+          {
+            "bin": 3,
+            "lower": 0.3,
+            "upper": 0.4,
+            "count": 6,
+            "mean_confidence": 0.337563,
+            "accuracy": 0.333333,
+            "gap": 0.00423
+          },
+          {
+            "bin": 4,
+            "lower": 0.4,
+            "upper": 0.5,
+            "count": 2,
+            "mean_confidence": 0.432759,
+            "accuracy": 0.5,
+            "gap": 0.067241
+          }
+        ]
+      },
+      "calibration_after": {
+        "samples": 17,
+        "ece": 0.399411,
+        "nll": 0.814205,
+        "brier": 0.306072,
+        "reliability": [
+          {
+            "bin": 2,
+            "lower": 0.2,
+            "upper": 0.3,
+            "count": 1,
+            "mean_confidence": 0.285956,
+            "accuracy": 0.0,
+            "gap": 0.285956
+          },
+          {
+            "bin": 3,
+            "lower": 0.3,
+            "upper": 0.4,
+            "count": 6,
+            "mean_confidence": 0.330041,
+            "accuracy": 0.666667,
+            "gap": 0.336625
+          },
+          {
+            "bin": 4,
+            "lower": 0.4,
+            "upper": 0.5,
+            "count": 3,
+            "mean_confidence": 0.450351,
+            "accuracy": 1.0,
+            "gap": 0.549649
+          },
+          {
+            "bin": 5,
+            "lower": 0.5,
+            "upper": 0.6,
+            "count": 4,
+            "mean_confidence": 0.538022,
+            "accuracy": 0.25,
+            "gap": 0.288022
+          },
+          {
+            "bin": 6,
+            "lower": 0.6,
+            "upper": 0.7,
+            "count": 1,
+            "mean_confidence": 0.622288,
+            "accuracy": 0.0,
+            "gap": 0.622288
+          },
+          {
+            "bin": 7,
+            "lower": 0.7,
+            "upper": 0.8,
+            "count": 1,
+            "mean_confidence": 0.740735,
+            "accuracy": 1.0,
+            "gap": 0.259265
+          },
+          {
+            "bin": 8,
+            "lower": 0.8,
+            "upper": 0.9,
+            "count": 1,
+            "mean_confidence": 0.801702,
+            "accuracy": 0.0,
+            "gap": 0.801702
+          }
+        ]
+      },
+      "abstention": {
+        "threshold": 0.6,
+        "abstention_rate": 0.823529,
+        "coverage": 0.176471,
+        "selective_accuracy": 0.333333,
+        "accepted_samples": 3,
+        "abstained_samples": 14
+      },
+      "missing_classes": [
+        "bacterial_spot",
+        "healthy",
+        "septoria_leaf_spot"
+      ],
+      "predicted_missing_classes": [
+        "healthy",
+        "septoria_leaf_spot"
+      ],
+      "raw_prediction_agreement": 1.0
+    },
+    {
+      "model": "softmax_linear",
+      "dataset": "plantvillage_tomato",
+      "role": "in_domain",
+      "domain": "controlled-background",
+      "challenge": "controlled-background",
+      "model_size_bytes": 19014,
+      "inference_ms_per_image": 1.525,
+      "fit_seconds": 0.0283,
+      "calibration_fit_peak_memory_bytes": 225085,
+      "temperature": 1.72701,
+      "samples": 60,
+      "metrics": {
+        "accuracy": 0.766667,
+        "macro_precision": 0.804631,
+        "macro_recall": 0.766667,
+        "macro_f1": 0.751305,
+        "predictions_outside_labels": 0,
+        "labels": [
+          "bacterial_spot",
+          "early_blight",
+          "healthy",
+          "late_blight",
+          "septoria_leaf_spot"
+        ],
+        "per_class": [
+          {
+            "label": "bacterial_spot",
+            "support": 12,
+            "precision": 0.857143,
+            "recall": 1.0,
+            "f1": 0.923077
+          },
+          {
+            "label": "early_blight",
+            "support": 12,
+            "precision": 1.0,
+            "recall": 0.416667,
+            "f1": 0.588235
+          },
+          {
+            "label": "healthy",
+            "support": 12,
+            "precision": 0.8,
+            "recall": 1.0,
+            "f1": 0.888889
+          },
+          {
+            "label": "late_blight",
+            "support": 12,
+            "precision": 0.588235,
+            "recall": 0.833333,
+            "f1": 0.689655
+          },
+          {
+            "label": "septoria_leaf_spot",
+            "support": 12,
+            "precision": 0.777778,
+            "recall": 0.583333,
+            "f1": 0.666667
+          }
+        ]
+      },
+      "confusion_matrix": [
+        [
+          12,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          2,
+          5,
+          0,
+          3,
+          2
+        ],
+        [
+          0,
+          0,
+          12,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          2,
+          10,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          4,
+          7
+        ]
+      ],
+      "confusion_matrix_labels": [
+        "bacterial_spot",
+        "early_blight",
+        "healthy",
+        "late_blight",
+        "septoria_leaf_spot"
+      ],
+      "calibration_before": {
+        "samples": 60,
+        "ece": 0.154569,
+        "nll": 0.647854,
+        "brier": 0.178785,
+        "reliability": [
+          {
+            "bin": 4,
+            "lower": 0.4,
+            "upper": 0.5,
+            "count": 3,
+            "mean_confidence": 0.441509,
+            "accuracy": 1.0,
+            "gap": 0.558491
+          },
+          {
+            "bin": 5,
+            "lower": 0.5,
+            "upper": 0.6,
+            "count": 6,
+            "mean_confidence": 0.541917,
+            "accuracy": 0.333333,
+            "gap": 0.208584
+          },
+          {
+            "bin": 6,
+            "lower": 0.6,
+            "upper": 0.7,
+            "count": 3,
+            "mean_confidence": 0.633593,
+            "accuracy": 0.333333,
+            "gap": 0.30026
+          },
+          {
+            "bin": 7,
+            "lower": 0.7,
+            "upper": 0.8,
+            "count": 3,
+            "mean_confidence": 0.758447,
+            "accuracy": 0.666667,
+            "gap": 0.091781
+          },
+          {
+            "bin": 8,
+            "lower": 0.8,
+            "upper": 0.9,
+            "count": 6,
+            "mean_confidence": 0.856498,
+            "accuracy": 0.833333,
+            "gap": 0.023164
+          },
+          {
+            "bin": 9,
+            "lower": 0.9,
+            "upper": 1.0,
+            "count": 39,
+            "mean_confidence": 0.975182,
+            "accuracy": 0.846154,
+            "gap": 0.129028
+          }
+        ]
+      },
+      "calibration_after": {
+        "samples": 60,
+        "ece": 0.135837,
+        "nll": 0.521902,
+        "brier": 0.17225,
+        "reliability": [
+          {
+            "bin": 3,
+            "lower": 0.3,
+            "upper": 0.4,
+            "count": 3,
+            "mean_confidence": 0.353542,
+            "accuracy": 1.0,
+            "gap": 0.646458
+          },
+          {
+            "bin": 4,
+            "lower": 0.4,
+            "upper": 0.5,
+            "count": 7,
+            "mean_confidence": 0.448673,
+            "accuracy": 0.285714,
+            "gap": 0.162959
+          },
+          {
+            "bin": 5,
+            "lower": 0.5,
+            "upper": 0.6,
+            "count": 4,
+            "mean_confidence": 0.547246,
+            "accuracy": 0.75,
+            "gap": 0.202754
+          },
+          {
+            "bin": 6,
+            "lower": 0.6,
+            "upper": 0.7,
+            "count": 3,
+            "mean_confidence": 0.647728,
+            "accuracy": 0.666667,
+            "gap": 0.018939
+          },
+          {
+            "bin": 7,
+            "lower": 0.7,
+            "upper": 0.8,
+            "count": 9,
+            "mean_confidence": 0.742183,
+            "accuracy": 0.888889,
+            "gap": 0.146706
+          },
+          {
+            "bin": 8,
+            "lower": 0.8,
+            "upper": 0.9,
+            "count": 12,
+            "mean_confidence": 0.833583,
+            "accuracy": 0.666667,
+            "gap": 0.166916
+          },
+          {
+            "bin": 9,
+            "lower": 0.9,
+            "upper": 1.0,
+            "count": 22,
+            "mean_confidence": 0.949043,
+            "accuracy": 0.909091,
+            "gap": 0.039952
+          }
+        ]
+      },
+      "abstention": {
+        "threshold": 0.6,
+        "abstention_rate": 0.233333,
+        "coverage": 0.766667,
+        "selective_accuracy": 0.826087,
+        "accepted_samples": 46,
+        "abstained_samples": 14
+      },
+      "missing_classes": [],
+      "predicted_missing_classes": [],
+      "raw_prediction_agreement": 1.0
+    },
+    {
+      "model": "softmax_linear",
+      "dataset": "plantdoc_tomato",
+      "role": "cross_domain",
+      "domain": "field",
+      "challenge": "field",
+      "model_size_bytes": 19014,
+      "inference_ms_per_image": 16.236,
+      "fit_seconds": 0.0283,
+      "calibration_fit_peak_memory_bytes": 225085,
+      "temperature": 1.72701,
+      "samples": 17,
+      "metrics": {
+        "accuracy": 0.352941,
+        "macro_precision": 0.392857,
+        "macro_recall": 0.347222,
+        "macro_f1": 0.368627,
+        "predictions_outside_labels": 2,
+        "labels": [
+          "early_blight",
+          "late_blight"
+        ],
+        "per_class": [
+          {
+            "label": "early_blight",
+            "support": 9,
+            "precision": 0.5,
+            "recall": 0.444444,
+            "f1": 0.470588
+          },
+          {
+            "label": "late_blight",
+            "support": 8,
+            "precision": 0.285714,
+            "recall": 0.25,
+            "f1": 0.266667
+          }
+        ]
+      },
+      "confusion_matrix": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          4,
+          0,
+          5,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          4,
+          1,
+          2,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "confusion_matrix_labels": [
+        "bacterial_spot",
+        "early_blight",
+        "healthy",
+        "late_blight",
+        "septoria_leaf_spot"
+      ],
+      "calibration_before": {
+        "samples": 17,
+        "ece": 0.460601,
+        "nll": 1.497968,
+        "brier": 0.395721,
+        "reliability": [
+          {
+            "bin": 4,
+            "lower": 0.4,
+            "upper": 0.5,
+            "count": 3,
+            "mean_confidence": 0.445959,
+            "accuracy": 0.0,
+            "gap": 0.445959
+          },
+          {
+            "bin": 7,
+            "lower": 0.7,
+            "upper": 0.8,
+            "count": 3,
+            "mean_confidence": 0.730253,
+            "accuracy": 0.0,
+            "gap": 0.730253
+          },
+          {
+            "bin": 8,
+            "lower": 0.8,
+            "upper": 0.9,
+            "count": 4,
+            "mean_confidence": 0.862974,
+            "accuracy": 0.75,
+            "gap": 0.112974
+          },
+          {
+            "bin": 9,
+            "lower": 0.9,
+            "upper": 1.0,
+            "count": 7,
+            "mean_confidence": 0.978526,
+            "accuracy": 0.428571,
+            "gap": 0.549954
+          }
+        ]
+      },
+      "calibration_after": {
+        "samples": 17,
+        "ece": 0.450599,
+        "nll": 0.946181,
+        "brier": 0.313223,
+        "reliability": [
+          {
+            "bin": 3,
+            "lower": 0.3,
+            "upper": 0.4,
+            "count": 2,
+            "mean_confidence": 0.351137,
+            "accuracy": 0.0,
+            "gap": 0.351137
+          },
+          {
+            "bin": 4,
+            "lower": 0.4,
+            "upper": 0.5,
+            "count": 1,
+            "mean_confidence": 0.45516,
+            "accuracy": 0.0,
+            "gap": 0.45516
+          },
+          {
+            "bin": 5,
+            "lower": 0.5,
+            "upper": 0.6,
+            "count": 2,
+            "mean_confidence": 0.574151,
+            "accuracy": 0.0,
+            "gap": 0.574151
+          },
+          {
+            "bin": 6,
+            "lower": 0.6,
+            "upper": 0.7,
+            "count": 2,
+            "mean_confidence": 0.625222,
+            "accuracy": 0.0,
+            "gap": 0.625222
+          },
+          {
+            "bin": 7,
+            "lower": 0.7,
+            "upper": 0.8,
+            "count": 3,
+            "mean_confidence": 0.728276,
+            "accuracy": 1.0,
+            "gap": 0.271724
+          },
+          {
+            "bin": 8,
+            "lower": 0.8,
+            "upper": 0.9,
+            "count": 3,
+            "mean_confidence": 0.833347,
+            "accuracy": 0.333333,
+            "gap": 0.500014
+          },
+          {
+            "bin": 9,
+            "lower": 0.9,
+            "upper": 1.0,
+            "count": 4,
+            "mean_confidence": 0.9472,
+            "accuracy": 0.5,
+            "gap": 0.4472
+          }
+        ]
+      },
+      "abstention": {
+        "threshold": 0.6,
+        "abstention_rate": 0.294118,
+        "coverage": 0.705882,
+        "selective_accuracy": 0.5,
+        "accepted_samples": 12,
+        "abstained_samples": 5
+      },
+      "missing_classes": [
+        "bacterial_spot",
+        "healthy",
+        "septoria_leaf_spot"
+      ],
+      "predicted_missing_classes": [
+        "bacterial_spot",
+        "healthy"
+      ],
+      "raw_prediction_agreement": 1.0
+    }
+  ],
+  "model_comparison": [
+    {
+      "model": "nearest_centroid",
+      "mean_macro_f1": 0.585079,
+      "mean_accuracy": 0.573039,
+      "mean_ece_before": 0.21936,
+      "mean_ece_after": 0.31977,
+      "mean_nll_before": 0.797124,
+      "mean_nll_after": 0.775711,
+      "mean_inference_ms_per_image": 8.875,
+      "fit_seconds": 0.0003,
+      "model_size_bytes": 18486,
+      "calibration_fit_peak_memory_bytes": 159536,
+      "temperature": 0.397241,
+      "evaluated_datasets": [
+        "plantvillage_tomato",
+        "plantdoc_tomato"
+      ],
+      "rank_by_mean_macro_f1": 1
+    },
+    {
+      "model": "softmax_linear",
+      "mean_macro_f1": 0.559966,
+      "mean_accuracy": 0.559804,
+      "mean_ece_before": 0.307585,
+      "mean_ece_after": 0.293218,
+      "mean_nll_before": 1.072911,
+      "mean_nll_after": 0.734042,
+      "mean_inference_ms_per_image": 8.88,
+      "fit_seconds": 0.0283,
+      "model_size_bytes": 19014,
+      "calibration_fit_peak_memory_bytes": 225085,
+      "temperature": 1.72701,
+      "evaluated_datasets": [
+        "plantvillage_tomato",
+        "plantdoc_tomato"
+      ],
+      "rank_by_mean_macro_f1": 2
+    }
+  ],
+  "explanation_example": {
+    "model": "nearest_centroid",
+    "sample_path": "data/plantvillage_tomato/test/early_blight/0d3642f1d28a.jpg",
+    "sample_label": "early_blight",
+    "original_path": "explanation_original.png",
+    "overlay_path": "explanation_overlay.png",
+    "method": "occlusion sensitivity (model-agnostic region attribution)",
+    "grid": 8,
+    "target_class": "bacterial_spot",
+    "base_probability": 0.627315,
+    "max_probability_drop": 0.091812,
+    "total_probability_drop": 1.23246,
+    "heatmap": [
+      [
+        0.0,
+        0.0028,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0245,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.3915,
+        0.0663,
+        0.0291,
+        0.0226,
+        0.0284
+      ],
+      [
+        0.0,
+        0.0,
+        0.3746,
+        0.9146,
+        0.534,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0801,
+        0.2258,
+        0.4618,
+        1.0,
+        0.5572,
+        0.1503,
+        0.0,
+        0.0
+      ],
+      [
+        0.3726,
+        0.565,
+        0.2792,
+        0.7916,
+        0.9263,
+        0.981,
+        0.3455,
+        0.0
+      ],
+      [
+        0.2015,
+        0.4029,
+        0.574,
+        0.3627,
+        0.9291,
+        0.7582,
+        0.0649,
+        0.0
+      ],
+      [
+        0.0,
+        0.0134,
+        0.4027,
+        0.1578,
+        0.0869,
+        0.0,
+        0.0987,
+        0.0748
+      ],
+      [
+        0.0,
+        0.0,
+        0.0273,
+        0.0,
+        0.0,
+        0.0,
+        0.1441,
+        0.0
+      ]
+    ],
+    "top_regions": [
+      {
+        "region": "middle-center",
+        "row": 3,
+        "col": 3,
+        "probability_drop": 0.091812,
+        "share": 0.0745
+      },
+      {
+        "region": "middle-center",
+        "row": 4,
+        "col": 5,
+        "probability_drop": 0.090065,
+        "share": 0.0731
+      },
+      {
+        "region": "middle-center",
+        "row": 5,
+        "col": 4,
+        "probability_drop": 0.085303,
+        "share": 0.0692
+      }
+    ],
+    "attribution_note": "Heatmaps show model attribution: regions whose occlusion changed this model's output most. They are not proof of biological causation or a confirmed disease location."
+  },
+  "methodology": [
+    "Images are validated and resized to a fixed RGB size; features are handcrafted color, spatial-color and texture statistics.",
+    "Models are fitted only on the training split. Temperature scaling is fitted only on a held-out calibration part of that split.",
+    "No evaluation image is used for fitting or temperature scaling. Exact duplicate files are removed by SHA-256.",
+    "Classification metrics are computed from predictions and labels. Macro metrics average over classes present in each evaluation split.",
+    "Calibration is reported as ECE, NLL and Brier score before and after temperature scaling.",
+    "Abstention uses a configurable calibrated-confidence threshold; selective accuracy is reported only for accepted samples.",
+    "Attribution uses occlusion sensitivity. It shows which regions change the model output, not biological causation."
+  ],
+  "limitations": [
+    "The bundled public sample is very small: 150 PlantVillage training images, 60 PlantVillage test images, and 17 PlantDoc test images across two classes.",
+    "PlantDoc has only early_blight and late_blight in this sample. Missing classes are reported and are not included in its macro averages.",
+    "PlantVillage train/test splitting is deterministic by filename and is not leaf-group verified. Near-duplicate leaves may appear across splits.",
+    "The models are lightweight feature baselines, not deep CNNs or deployed diagnostic models. The existing frontend mock prediction workflow is unchanged.",
+    "The PlantVillage versus PlantDoc comparison measures one small domain shift. It does not establish general robustness.",
+    "Calibration, uncertainty scores and abstention are not guarantees of correctness and are not validated on farms.",
+    "Inference time is single-machine CPU timing that includes feature extraction; it varies with hardware and load.",
+    "Heatmaps show model attribution by occlusion sensitivity and are not proof of biological causation or a confirmed disease location.",
+    "No retraining of a production model, field trial, expert review or regulatory validation was performed."
+  ],
+  "notes": {
+    "calibration": "Temperature scaling fitted on held-out calibration images only. Raw softmax confidence is not treated as guaranteed correctness.",
+    "attribution": "Heatmaps show model attribution: regions whose occlusion changed this model's output most. They are not proof of biological causation or a confirmed disease location.",
+    "abstention_message": "Unable to provide a reliable disease prediction. Please consult an agricultural expert."
+  }
+}
